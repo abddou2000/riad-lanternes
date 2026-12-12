@@ -107,6 +107,17 @@ class Booking extends Model
         return $this->hasOne(Invoice::class);
     }
 
+    /** @return HasMany<Payment, $this> */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class)->orderBy('id');
+    }
+
+    public function paidCents(): int
+    {
+        return (int) $this->payments()->where('status', 'succeeded')->sum('amount_cents');
+    }
+
     public function period(): StayPeriod
     {
         return new StayPeriod($this->check_in, $this->check_out);

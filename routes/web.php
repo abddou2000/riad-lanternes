@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\Site\BookingController;
 use App\Http\Controllers\Site\ExperienceController;
@@ -31,19 +32,20 @@ $site = function (array $p): void {
     Route::get($p['book'].$p['details'], [BookingController::class, 'details'])->name('booking.details');
     Route::post($p['book'], [BookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
     Route::get($p['booking'].'/{reference}', [BookingController::class, 'show'])->name('booking.show');
+    Route::get($p['booking'].'/{reference}/'.$p['pay'], [PaymentController::class, 'start'])->middleware('throttle:booking')->name('booking.pay');
     Route::get($p['booking'].'/{reference}/'.$p['print'], [PrintController::class, 'confirmation'])->name('booking.print');
 };
 
 Route::middleware('locale:fr')->group(fn () => $site([
     'rooms' => '/chambres', 'table' => '/table', 'explore' => '/explorer', 'infos' => '/infos',
     'legal' => '/mentions-legales', 'privacy' => '/confidentialite',
-    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation', 'print' => 'imprimer', 'xbooking' => '/experience',
+    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation', 'print' => 'imprimer', 'pay' => 'paiement', 'xbooking' => '/experience',
 ]));
 
 Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $site([
     'rooms' => '/rooms', 'table' => '/dining', 'explore' => '/explore', 'infos' => '/info',
     'legal' => '/legal-notice', 'privacy' => '/privacy',
-    'book' => '/book', 'details' => '/details', 'booking' => '/booking', 'print' => 'print', 'xbooking' => '/experience-booking',
+    'book' => '/book', 'details' => '/details', 'booking' => '/booking', 'print' => 'print', 'pay' => 'pay', 'xbooking' => '/experience-booking',
 ]));
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
@@ -56,3 +58,7 @@ Route::middleware('throttle:60,1')->group(function () {
 
 // Factures imprimables (équipe connectée à l'admin)
 Route::middleware(['auth'])->get('/admin/factures/{invoice}', [PrintController::class, 'invoice'])->name('invoice.print');
+
+// Retours des banques (serveur à serveur, signés ; sans CSRF ni session)
+Route::post('/paiement/cmi/callback', [PaymentController::class, 'cmiCallback'])->name('payments.cmi.callback');
+Route::post('/paiement/stripe/webhook', [PaymentController::class, 'stripeWebhook'])->name('payments.stripe.webhook');

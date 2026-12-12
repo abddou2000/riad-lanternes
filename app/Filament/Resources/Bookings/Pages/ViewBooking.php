@@ -43,7 +43,7 @@ class ViewBooking extends ViewRecord
 
     private function reloadRecord(): void
     {
-        $this->record->refresh()->load(['guest', 'rooms.unit', 'extras', 'history.user', 'invoice']);
+        $this->record->refresh()->load(['guest', 'rooms.unit', 'extras', 'history.user', 'invoice', 'payments']);
     }
 
     private function statusAction(BookingStatus $to, string $label, string $color, Heroicon $icon, bool $comment = false): Action

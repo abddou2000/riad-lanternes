@@ -11,6 +11,7 @@ use App\Filament\Resources\Bookings\Pages\CreateBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Models\Booking;
+use App\Models\Payment;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
@@ -103,6 +104,17 @@ class BookingResource extends Resource
                     TextEntry::make('total_cents')->label('Total')->formatStateUsing(fn (int $state) => self::money($state)),
                 ]),
                 TextEntry::make('total_cents')->label('Total du séjour')->formatStateUsing(fn (int $state) => self::money($state))->size('lg')->weight('bold'),
+            ]),
+            Section::make('Paiements en ligne')->columnSpanFull()->visible(fn (Booking $b) => $b->payments()->exists())->schema([
+                RepeatableEntry::make('payments')->hiddenLabel()->columns(4)->schema([
+                    TextEntry::make('created_at')->label('Date')->dateTime('d/m/Y H:i'),
+                    TextEntry::make('provider')->label('Prestataire')->formatStateUsing(fn (string $state) => strtoupper($state)),
+                    TextEntry::make('amount_cents')->label('Montant')->formatStateUsing(fn ($state, $record) => $record->amount()->format()),
+                    TextEntry::make('status')->label('Statut')->badge()->formatStateUsing(fn (string $state) => Payment::STATUSES[$state] ?? $state)
+                        ->color(fn (string $state) => match ($state) {
+                            'succeeded' => 'success', 'failed' => 'danger', default => 'gray'
+                        }),
+                ]),
             ]),
             Section::make('Historique')->columnSpanFull()->collapsed()->schema([
                 RepeatableEntry::make('history')->hiddenLabel()->columns(4)->schema([

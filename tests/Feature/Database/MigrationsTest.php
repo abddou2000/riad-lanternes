@@ -13,12 +13,21 @@ class MigrationsTest extends TestCase
 
     public function test_migrations_are_reversible(): void
     {
-        Artisan::call('migrate:rollback', ['--step' => 4]);
-        $this->assertFalse(Schema::hasTable('room_nights'));
-        $this->assertFalse(Schema::hasTable('rooms'));
-        Artisan::call('migrate');
-        $this->assertTrue(Schema::hasTable('room_nights'));
+        $tables = ['payments', 'experience_bookings', 'invoices', 'ical_feeds', 'room_nights', 'bookings', 'rooms', 'menus'];
+        // chaque down() est exécuté, du plus récent au plus ancien
+        $this->assertSame(0, Artisan::call('migrate:reset'));
+        foreach ($tables as $t) {
+            $this->assertFalse(Schema::hasTable($t), $t);
+        }
+        $this->assertSame(0, Artisan::call('migrate'));
+        foreach ($tables as $t) {
+            $this->assertTrue(Schema::hasTable($t), $t);
+        }
         $this->assertTrue(Schema::hasColumn('users', 'role'));
+        $this->assertTrue(Schema::hasColumn('rooms', 'translations'));
+        // et une deuxième fois : les migrations sont rejouables
+        $this->assertSame(0, Artisan::call('migrate:rollback', ['--step' => 5]));
+        $this->assertSame(0, Artisan::call('migrate'));
     }
 
     public function test_seeders_load_the_theme_content(): void

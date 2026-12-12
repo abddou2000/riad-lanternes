@@ -58,6 +58,9 @@ final class Settings
         'legal_rc' => null,
         'legal_tp' => null,
         'vat_rate' => 10,
+        // Paiement en ligne : none | cmi | stripe (les clés sont dans .env)
+        'payment_provider' => 'none',
+        'deposit_percent' => 30,
 
         // Version anglaise (clé_en) : vide = on affiche le français.
         'tagline_en' => 'A 7-room guesthouse in the Marrakech medina.',

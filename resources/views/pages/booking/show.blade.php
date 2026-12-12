@@ -14,6 +14,14 @@
     @if($booking->status === \App\Enums\BookingStatus::Pending && $booking->expires_at)
       <p class="muted" style="margin-top:14px">{{ __('Sans confirmation de la réception avant le :date, la demande sera libérée.', ['date' => $booking->expires_at->translatedFormat(app()->getLocale() === 'en' ? 'j F, H:i' : 'j F à H\hi')]) }}</p>
     @endif
+    @if(request('paiement') === 'ok')<div class="alert alert--ok" role="status" style="margin-top:14px">{{ __('Merci ! Le paiement est en cours de validation par la banque. Cette page se met à jour dès sa confirmation.') }}</div>@endif
+    @if(session('payment_error') || in_array(request('paiement'), ['echec', 'annule'], true))<div class="alert alert--err" role="alert" style="margin-top:14px">{{ session('payment_error') ?? __('Le paiement n\'a pas abouti. Vous pouvez réessayer ou payer sur place.') }}</div>@endif
+    @php $pay = app(\App\Domain\Payments\PaymentService::class); $paid = $booking->paidCents(); @endphp
+    @if($paid > 0)
+      <p class="acc" style="margin-top:14px">{{ __('Acompte payé : :amount.', ['amount' => \App\Domain\Pricing\Money::mad($paid)->format()]) }}</p>
+    @elseif($pay->canPay($booking))
+      <p style="margin-top:22px"><a class="btn btn--primary" href="{{ lroute('booking.pay', ['reference' => $booking->reference, 't' => $booking->public_token]) }}">{{ __('Payer l\'acompte (:amount) et confirmer tout de suite', ['amount' => \App\Domain\Pricing\Money::mad($pay->depositCents($booking))->format()]) }}</a></p>
+    @endif
     <p style="margin-top:26px"><a class="btn btn--primary" href="https://wa.me/{{ $s->string('whatsapp') }}?text={{ rawurlencode($msg) }}" target="_blank" rel="noopener">{{ __('Écrire à la réception sur WhatsApp') }}</a></p>
     <p class="muted" style="margin-top:16px;font-size:14px">{{ __('Gardez ce lien : il permet de suivre votre demande.') }} <a href="{{ lroute('booking.print', ['reference' => $booking->reference, 't' => $booking->public_token]) }}">{{ __('Version imprimable / PDF') }}</a></p>
   </div>

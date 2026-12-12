@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->alias(['locale' => SetLocale::class]);
         $middleware->redirectGuestsTo(fn () => route('filament.admin.auth.login'));
+        $middleware->preventRequestForgery(except: ['paiement/cmi/callback', 'paiement/stripe/webhook']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

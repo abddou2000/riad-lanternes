@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\Pages;
 
+use App\Domain\Payments\CmiGateway;
+use App\Domain\Payments\StripeGateway;
 use App\Filament\Support\AdminOnly;
 use App\Support\Settings;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
@@ -101,6 +104,15 @@ class SettingsPage extends Page
                     TextInput::make('legal_tp')->label('Taxe professionnelle (TP)')->maxLength(30),
                     TextInput::make('vat_rate')->label('TVA incluse dans les prix')->numeric()->minValue(0)->maxValue(30)->suffix('%')->required()
                         ->helperText('Hébergement au Maroc : 10 % en général. À confirmer avec le comptable.'),
+                ]),
+                Tab::make('Paiement')->columns(2)->schema([
+                    Select::make('payment_provider')->label('Paiement en ligne de l\'acompte')->required()
+                        ->options(['none' => 'Désactivé (paiement sur place)', 'cmi' => 'CMI (cartes marocaines et internationales)', 'stripe' => 'Stripe (cartes internationales)'])
+                        ->helperText(fn () => 'CMI : '.(CmiGateway::fromConfig()->isConfigured() ? 'clés présentes' : 'clés absentes du fichier .env')
+                            .' · Stripe : '.(StripeGateway::fromConfig()->isConfigured() ? 'clés présentes' : 'clés absentes du fichier .env')
+                            .'. Sans clés, le bouton de paiement reste caché.'),
+                    TextInput::make('deposit_percent')->label('Acompte demandé')->numeric()->integer()->minValue(0)->maxValue(100)->suffix('%')->required()
+                        ->helperText('Acompte payé = demande confirmée automatiquement.'),
                 ]),
                 Tab::make('English')->columns(2)->schema([
                     Text::make('Version anglaise du site (/en). Un champ vide affiche le texte français.')->columnSpanFull(),

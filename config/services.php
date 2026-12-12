@@ -14,6 +14,18 @@ return [
     |
     */
 
+    // Paiement en ligne (acompte). Vide = désactivé. Jamais dans la base ni dans Git.
+    'cmi' => [
+        'client_id' => env('CMI_CLIENT_ID', ''),
+        'store_key' => env('CMI_STORE_KEY', ''),
+        'gateway_url' => env('CMI_GATEWAY_URL', 'https://testpayment.cmi.co.ma/fim/est3Dgate'),
+    ],
+
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET', ''),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET', ''),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
