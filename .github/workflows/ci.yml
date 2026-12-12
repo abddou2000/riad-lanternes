@@ -39,3 +39,15 @@ jobs:
       - name: Tests (MariaDB réelle)
         run: php artisan test
       - run: npm ci && npm run build
+      - name: Tests navigateur (Chrome, PC + mobile)
+        env:
+          DB_DATABASE: lanternes_test
+          ADMIN_EMAIL: e2e@riad.local
+          ADMIN_PASSWORD: e2e-ci-password-123
+        run: |
+          php artisan migrate:fresh --seed --force
+          php artisan storage:link
+          (php artisan serve --port=8000 > /tmp/serve.log 2>&1 &)
+          npx playwright install --with-deps chromium
+          sleep 3
+          BASE_URL=http://127.0.0.1:8000 npm run e2e

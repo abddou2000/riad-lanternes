@@ -6,7 +6,7 @@
 <x-layouts.lanternes :title="__('Réservation').' '.$booking->reference">
 <x-slot:head><meta name="robots" content="noindex"></x-slot:head>
 <x-lanternes.page-hero :kick="__('Réservation').' '.$booking->reference" image="nuit" :title="$booking->status === \App\Enums\BookingStatus::Pending ? __('Demande bien reçue.') : $booking->status->label().'.'" :plain="true" />
-<section class="sec" style="padding-top:40px"><div class="wrap room-top" style="grid-template-columns:1.2fr 1fr">
+<section class="sec" style="padding-top:40px"><div class="wrap room-top" style="--cols:1.2fr 1fr">
   <div>
     <x-lanternes.steps :current="4" />
     @if(session('booking_created'))<div class="alert alert--ok" role="status">{{ __('Merci :name ! Votre chambre est bloquée. La réception vous confirme par e-mail ou WhatsApp en moins de 2 h (7 h – 23 h).', ['name' => $booking->guest->first_name]) }}</div>@endif

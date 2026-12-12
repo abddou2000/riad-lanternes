@@ -5,7 +5,7 @@
   <x-lanternes.steps :current="3" />
   @if($errors->any())<div class="alert alert--err" role="alert">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>@endif
 
-  <form method="post" action="{{ lroute('booking.store') }}" data-once class="room-top" style="grid-template-columns:1.4fr 1fr" novalidate>
+  <form method="post" action="{{ lroute('booking.store') }}" data-once class="room-top" style="--cols:1.4fr 1fr" novalidate>
     @csrf
     <input type="hidden" name="idempotency_key" value="{{ old('idempotency_key', $idempotencyKey) }}">
     <input type="hidden" name="room" value="{{ $room->slug }}">

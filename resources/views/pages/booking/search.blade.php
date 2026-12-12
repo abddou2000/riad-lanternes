@@ -6,7 +6,7 @@
   @if($errors->any())<div class="alert alert--err" role="alert">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>@endif
   @if(session('booking_error'))<div class="alert alert--err" role="alert">{{ session('booking_error') }}</div>@endif
 
-  <div class="room-top" style="grid-template-columns:1fr 1.6fr">
+  <div class="room-top" style="--cols:1fr 1.6fr">
     <div class="panel">
       <h2>{{ __('Séjour') }}</h2>
       <form class="fields" method="get" action="{{ lroute('booking.search') }}">

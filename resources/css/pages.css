@@ -33,7 +33,7 @@
 .rc .rc-badge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(12,18,32,.82);border:1px solid var(--line);font-size:13px;white-space:nowrap}
 
 /* Fiche chambre */
-.room-top{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:start}
+.room-top{display:grid;grid-template-columns:var(--cols,1.25fr 1fr);gap:6vw;align-items:start}
 .gallery{display:grid;gap:12px}
 .gallery .g-main{aspect-ratio:4/5;overflow:hidden;border-radius:240px 240px 6px 6px}
 .gallery .g-main img{width:100%;height:100%;object-fit:cover}

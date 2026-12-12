@@ -2,7 +2,7 @@
 <x-layouts.lanternes :title="__('Réservation').' '.$booking->reference">
 <x-slot:head><meta name="robots" content="noindex"></x-slot:head>
 <x-lanternes.page-hero :kick="__('Réservation').' '.$booking->reference" image="hammam" :title="$booking->status === 'pending' ? __('Demande bien reçue.') : $booking->statusLabel().'.'" :plain="true" />
-<section class="sec" style="padding-top:40px"><div class="wrap room-top" style="grid-template-columns:1.2fr 1fr">
+<section class="sec" style="padding-top:40px"><div class="wrap room-top" style="--cols:1.2fr 1fr">
   <div>
     @if(session('booking_created'))<div class="alert alert--ok" role="status">{{ __('Merci :name ! La réception vous confirme par e-mail ou WhatsApp en moins de 2 h (7 h – 23 h).', ['name' => $booking->guest->first_name]) }}</div>@endif
     <p><span class="status">{{ $booking->statusLabel() }}</span></p>
