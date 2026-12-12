@@ -9,6 +9,7 @@ use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\BookingRoom;
 use App\Models\RoomNight;
+use App\Notifications\BookingUpdated;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -45,6 +46,16 @@ final class TransitionBooking
                 'user_id' => $userId,
                 'comment' => $comment,
             ]);
+
+            $kind = match ($to) {
+                BookingStatus::Confirmed => BookingUpdated::CONFIRMED,
+                BookingStatus::Cancelled => BookingUpdated::CANCELLED,
+                BookingStatus::Expired => BookingUpdated::EXPIRED,
+                default => null,
+            };
+            if ($kind !== null) {
+                BookingUpdated::dispatchFor($locked, $kind); // envoyé après le commit
+            }
 
             $booking->setRawAttributes($locked->getAttributes(), true);
 

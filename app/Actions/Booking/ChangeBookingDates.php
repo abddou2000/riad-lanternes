@@ -13,6 +13,7 @@ use App\Models\BookingRoom;
 use App\Models\Room;
 use App\Models\RoomNight;
 use App\Models\RoomUnit;
+use App\Notifications\BookingUpdated;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
@@ -90,6 +91,8 @@ final class ChangeBookingDates
                     $period->checkIn->format('d/m/Y'), $period->checkOut->format('d/m/Y'),
                     $old->checkIn->format('d/m/Y'), $old->checkOut->format('d/m/Y')),
             ]);
+
+            BookingUpdated::dispatchFor($locked, BookingUpdated::DATES_CHANGED); // envoyé après le commit
 
             return $locked;
         });

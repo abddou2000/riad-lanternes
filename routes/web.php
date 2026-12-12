@@ -4,6 +4,7 @@ use App\Http\Controllers\Site\BookingController;
 use App\Http\Controllers\Site\ExperienceController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\RoomController;
+use App\Http\Controllers\Site\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -21,3 +22,6 @@ Route::get('/reserver', [BookingController::class, 'search'])->name('booking.sea
 Route::get('/reserver/coordonnees', [BookingController::class, 'details'])->name('booking.details');
 Route::post('/reserver', [BookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
 Route::get('/reservation/{reference}', [BookingController::class, 'show'])->name('booking.show');
+
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');

@@ -5,18 +5,24 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Bookings\Pages;
 
 use App\Actions\Booking\ChangeBookingDates;
+use App\Actions\Booking\ChangeBookingUnit;
 use App\Actions\Booking\TransitionBooking;
 use App\Domain\Availability\StayPeriod;
 use App\Domain\Booking\BookingException;
 use App\Enums\BookingStatus;
+use App\Enums\UnitStatus;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Models\Booking;
+use App\Models\BookingRoom;
+use App\Models\RoomUnit;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Auth;
 use InvalidArgumentException;
@@ -77,6 +83,32 @@ class ViewBooking extends ViewRecord
                             Notification::make()->title('Dates modifiées')->body('Le prix a été recalculé aux tarifs actuels.')->success()->send();
                         } catch (BookingException|InvalidArgumentException $e) {
                             Notification::make()->title('Modification impossible')->body($e->getMessage())->danger()->send();
+                        }
+                        $this->reloadRecord();
+                    }),
+                Action::make('unit')->label('Changer d\'unité')->icon(Heroicon::OutlinedArrowsRightLeft)
+                    ->visible(fn () => $this->record->status->isActive() && $this->record->status->holdsNights()
+                        && $this->record->rooms->contains(fn (BookingRoom $l) => RoomUnit::query()->where('room_id', $l->unit->room_id)->count() > 1))
+                    ->schema([
+                        Select::make('line')->label('Chambre réservée')->required()->live()
+                            ->options(fn () => $this->record->rooms->mapWithKeys(fn (BookingRoom $l) => [$l->id => $l->room_name.' · unité '.$l->unit->code])->all())
+                            ->default(fn () => $this->record->rooms->first()?->id),
+                        Select::make('unit')->label('Nouvelle unité')->required()
+                            ->options(function (Get $get): array {
+                                $line = $this->record->rooms->firstWhere('id', (int) $get('line'));
+
+                                return $line === null ? [] : RoomUnit::query()->where('room_id', $line->unit->room_id)
+                                    ->where('id', '!=', $line->room_unit_id)->where('status', UnitStatus::Active->value)
+                                    ->orderBy('code')->pluck('code', 'id')->all();
+                            }),
+                    ])
+                    ->action(function (array $data): void {
+                        try {
+                            $line = BookingRoom::query()->where('booking_id', $this->record->id)->findOrFail($data['line']);
+                            app(ChangeBookingUnit::class)->handle($line, RoomUnit::query()->findOrFail($data['unit']), Auth::id());
+                            Notification::make()->title('Unité changée')->success()->send();
+                        } catch (BookingException $e) {
+                            Notification::make()->title('Changement impossible')->body($e->getMessage())->danger()->send();
                         }
                         $this->reloadRecord();
                     }),
