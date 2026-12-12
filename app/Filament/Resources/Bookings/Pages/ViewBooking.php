@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Bookings\Pages;
 
+use App\Actions\Billing\IssueInvoice;
 use App\Actions\Booking\ChangeBookingDates;
 use App\Actions\Booking\ChangeBookingUnit;
 use App\Actions\Booking\TransitionBooking;
@@ -42,7 +43,7 @@ class ViewBooking extends ViewRecord
 
     private function reloadRecord(): void
     {
-        $this->record->refresh()->load(['guest', 'rooms.unit', 'extras', 'history.user']);
+        $this->record->refresh()->load(['guest', 'rooms.unit', 'extras', 'history.user', 'invoice']);
     }
 
     private function statusAction(BookingStatus $to, string $label, string $color, Heroicon $icon, bool $comment = false): Action
@@ -69,6 +70,23 @@ class ViewBooking extends ViewRecord
             $this->statusAction(BookingStatus::Confirmed, 'Confirmer', 'success', Heroicon::OutlinedCheckCircle),
             $this->statusAction(BookingStatus::CheckedIn, 'Client arrivé', 'info', Heroicon::OutlinedArrowRightEndOnRectangle),
             $this->statusAction(BookingStatus::Completed, 'Départ / terminer', 'gray', Heroicon::OutlinedFlag),
+            Action::make('invoiceShow')->label(fn () => 'Facture '.$this->record->invoice?->number)->icon(Heroicon::OutlinedDocumentText)->color('gray')
+                ->visible(fn () => $this->record->invoice !== null)
+                ->url(fn () => route('invoice.print', $this->record->invoice), shouldOpenInNewTab: true),
+            Action::make('invoiceIssue')->label('Émettre la facture')->icon(Heroicon::OutlinedDocumentPlus)->color('gray')
+                ->visible(fn () => $this->record->invoice === null
+                    && in_array($this->record->status, [BookingStatus::Confirmed, BookingStatus::CheckedIn, BookingStatus::Completed], true))
+                ->requiresConfirmation()
+                ->modalDescription('Le numéro de facture est définitif (numérotation continue). Vérifiez les montants et les réglages de facturation avant.')
+                ->action(function (): void {
+                    try {
+                        $invoice = app(IssueInvoice::class)->handle($this->record, Auth::id());
+                        Notification::make()->title('Facture '.$invoice->number.' émise')->success()->send();
+                    } catch (BookingException $e) {
+                        Notification::make()->title('Facture impossible')->body($e->getMessage())->danger()->send();
+                    }
+                    $this->reloadRecord();
+                }),
             ActionGroup::make([
                 Action::make('dates')->label('Modifier les dates')->icon(Heroicon::OutlinedCalendar)
                     ->visible(fn () => $this->record->status->isActive())

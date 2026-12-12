@@ -15,7 +15,7 @@
       <p class="muted" style="margin-top:14px">{{ __('Sans confirmation de la réception avant le :date, la demande sera libérée.', ['date' => $booking->expires_at->translatedFormat(app()->getLocale() === 'en' ? 'j F, H:i' : 'j F à H\hi')]) }}</p>
     @endif
     <p style="margin-top:26px"><a class="btn btn--primary" href="https://wa.me/{{ $s->string('whatsapp') }}?text={{ rawurlencode($msg) }}" target="_blank" rel="noopener">{{ __('Écrire à la réception sur WhatsApp') }}</a></p>
-    <p class="muted" style="margin-top:16px;font-size:14px">{{ __('Gardez ce lien : il permet de suivre votre demande.') }}</p>
+    <p class="muted" style="margin-top:16px;font-size:14px">{{ __('Gardez ce lien : il permet de suivre votre demande.') }} <a href="{{ lroute('booking.print', ['reference' => $booking->reference, 't' => $booking->public_token]) }}">{{ __('Version imprimable / PDF') }}</a></p>
   </div>
   <aside class="panel">
     <h2>{{ __('Récapitulatif') }}</h2>

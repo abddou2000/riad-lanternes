@@ -51,6 +51,13 @@ final class Settings
         'facebook' => null,
         'legal_notice' => null,
         'privacy_policy' => null,
+        // Facturation (Maroc)
+        'legal_name' => null,
+        'legal_ice' => null,
+        'legal_if' => null,
+        'legal_rc' => null,
+        'legal_tp' => null,
+        'vat_rate' => 10,
 
         // Version anglaise (clé_en) : vide = on affiche le français.
         'tagline_en' => 'A 7-room guesthouse in the Marrakech medina.',

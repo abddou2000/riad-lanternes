@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Le statut ne se modifie JAMAIS directement : passer par App\Actions\Booking\TransitionBooking.
@@ -98,6 +99,12 @@ class Booking extends Model
     public function nights(): HasManyThrough
     {
         return $this->hasManyThrough(RoomNight::class, BookingRoom::class);
+    }
+
+    /** @return HasOne<Invoice, $this> */
+    public function invoice(): HasOne
+    {
+        return $this->hasOne(Invoice::class);
     }
 
     public function period(): StayPeriod

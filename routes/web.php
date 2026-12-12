@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PrintController;
 use App\Http\Controllers\Site\BookingController;
 use App\Http\Controllers\Site\ExperienceController;
 use App\Http\Controllers\Site\IcalController;
@@ -28,18 +29,19 @@ $site = function (array $p): void {
     Route::get($p['book'].$p['details'], [BookingController::class, 'details'])->name('booking.details');
     Route::post($p['book'], [BookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
     Route::get($p['booking'].'/{reference}', [BookingController::class, 'show'])->name('booking.show');
+    Route::get($p['booking'].'/{reference}/'.$p['print'], [PrintController::class, 'confirmation'])->name('booking.print');
 };
 
 Route::middleware('locale:fr')->group(fn () => $site([
     'rooms' => '/chambres', 'table' => '/table', 'explore' => '/explorer', 'infos' => '/infos',
     'legal' => '/mentions-legales', 'privacy' => '/confidentialite',
-    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation',
+    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation', 'print' => 'imprimer',
 ]));
 
 Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $site([
     'rooms' => '/rooms', 'table' => '/dining', 'explore' => '/explore', 'infos' => '/info',
     'legal' => '/legal-notice', 'privacy' => '/privacy',
-    'book' => '/book', 'details' => '/details', 'booking' => '/booking',
+    'book' => '/book', 'details' => '/details', 'booking' => '/booking', 'print' => 'print',
 ]));
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
@@ -49,3 +51,6 @@ Route::middleware('throttle:60,1')->group(function () {
     Route::get('/ical/unite/{token}.ics', [IcalController::class, 'unit'])->where('token', '[A-Za-z0-9]{40}')->name('ical.unit');
     Route::get('/ical/calendrier/{token}.ics', [IcalController::class, 'feed'])->where('token', '[A-Za-z0-9]{40}')->name('ical.feed');
 });
+
+// Factures imprimables (équipe connectée à l'admin)
+Route::middleware(['auth'])->get('/admin/factures/{invoice}', [PrintController::class, 'invoice'])->name('invoice.print');

@@ -93,6 +93,15 @@ class SettingsPage extends Page
                         ->helperText('Après ce délai sans confirmation, la demande expire et la chambre est libérée.'),
                     Textarea::make('cancellation_policy')->label('Conditions d\'annulation')->rows(2)->maxLength(500)->columnSpanFull(),
                 ]),
+                Tab::make('Facturation')->columns(3)->schema([
+                    TextInput::make('legal_name')->label('Raison sociale')->maxLength(120)->helperText('Vide = nom du riad.'),
+                    TextInput::make('legal_ice')->label('ICE')->maxLength(20),
+                    TextInput::make('legal_if')->label('Identifiant fiscal (IF)')->maxLength(20),
+                    TextInput::make('legal_rc')->label('Registre de commerce (RC)')->maxLength(30),
+                    TextInput::make('legal_tp')->label('Taxe professionnelle (TP)')->maxLength(30),
+                    TextInput::make('vat_rate')->label('TVA incluse dans les prix')->numeric()->minValue(0)->maxValue(30)->suffix('%')->required()
+                        ->helperText('Hébergement au Maroc : 10 % en général. À confirmer avec le comptable.'),
+                ]),
                 Tab::make('English')->columns(2)->schema([
                     Text::make('Version anglaise du site (/en). Un champ vide affiche le texte français.')->columnSpanFull(),
                     TextInput::make('tagline_en')->label('Tagline')->maxLength(160),
