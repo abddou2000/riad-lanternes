@@ -11,6 +11,7 @@ use App\Filament\Resources\Experiences\Pages\EditExperience;
 use App\Filament\Resources\Experiences\Pages\ListExperiences;
 use App\Filament\Support\AdminOnly;
 use App\Filament\Support\Fields;
+use App\Filament\Support\FrenchLabels;
 use App\Filament\Support\PhotoUploads;
 use App\Models\Experience;
 use BackedEnum;
@@ -36,6 +37,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class ExperienceResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = Experience::class;
 

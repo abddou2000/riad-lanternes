@@ -10,6 +10,7 @@ use App\Enums\BookingStatus;
 use App\Filament\Resources\Bookings\Pages\CreateBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
+use App\Filament\Support\FrenchLabels;
 use App\Models\Booking;
 use App\Models\Payment;
 use BackedEnum;
@@ -34,6 +35,8 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class BookingResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Booking::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;

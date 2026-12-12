@@ -9,6 +9,7 @@ use App\Filament\Resources\Reviews\Pages\EditReview;
 use App\Filament\Resources\Reviews\Pages\ListReviews;
 use App\Filament\Support\AdminOnly;
 use App\Filament\Support\Fields;
+use App\Filament\Support\FrenchLabels;
 use App\Models\Review;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -27,6 +28,7 @@ use Filament\Tables\Table;
 class ReviewResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = Review::class;
 

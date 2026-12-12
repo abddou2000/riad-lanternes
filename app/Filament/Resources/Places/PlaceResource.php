@@ -10,6 +10,7 @@ use App\Filament\Resources\Places\Pages\EditPlace;
 use App\Filament\Resources\Places\Pages\ListPlaces;
 use App\Filament\Support\AdminOnly;
 use App\Filament\Support\Fields;
+use App\Filament\Support\FrenchLabels;
 use App\Models\Place;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -27,6 +28,7 @@ use Filament\Tables\Table;
 class PlaceResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = Place::class;
 

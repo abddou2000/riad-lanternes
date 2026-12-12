@@ -9,6 +9,7 @@ use App\Filament\Resources\Faqs\Pages\EditFaq;
 use App\Filament\Resources\Faqs\Pages\ListFaqs;
 use App\Filament\Support\AdminOnly;
 use App\Filament\Support\Fields;
+use App\Filament\Support\FrenchLabels;
 use App\Models\Faq;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -26,6 +27,7 @@ use Filament\Tables\Table;
 class FaqResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = Faq::class;
 

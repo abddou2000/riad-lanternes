@@ -9,6 +9,7 @@ use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Support\AdminOnly;
+use App\Filament\Support\FrenchLabels;
 use App\Models\User;
 use BackedEnum;
 use Filament\Actions\EditAction;
@@ -26,6 +27,7 @@ use Illuminate\Support\Facades\Auth;
 class UserResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = User::class;
 

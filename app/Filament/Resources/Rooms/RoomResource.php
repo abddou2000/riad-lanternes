@@ -15,6 +15,7 @@ use App\Filament\Resources\Rooms\RelationManagers\RatesRelationManager;
 use App\Filament\Resources\Rooms\RelationManagers\UnitsRelationManager;
 use App\Filament\Support\AdminOnly;
 use App\Filament\Support\Fields;
+use App\Filament\Support\FrenchLabels;
 use App\Filament\Support\PhotoUploads;
 use App\Models\Room;
 use BackedEnum;
@@ -44,6 +45,7 @@ use Illuminate\Support\Str;
 class RoomResource extends Resource
 {
     use AdminOnly;
+    use FrenchLabels;
 
     protected static ?string $model = Room::class;
 

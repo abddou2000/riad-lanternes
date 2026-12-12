@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Guests;
 use App\Filament\Resources\Guests\Pages\CreateGuest;
 use App\Filament\Resources\Guests\Pages\EditGuest;
 use App\Filament\Resources\Guests\Pages\ListGuests;
+use App\Filament\Support\FrenchLabels;
 use App\Models\Guest;
 use BackedEnum;
 use Filament\Actions\EditAction;
@@ -20,6 +21,8 @@ use Filament\Tables\Table;
 
 class GuestResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Guest::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;

@@ -8,6 +8,7 @@ use App\Actions\Rooms\UnblockRoomUnit;
 use App\Enums\UnitStatus;
 use App\Filament\Resources\RoomBlocks\Pages\CreateRoomBlock;
 use App\Filament\Resources\RoomBlocks\Pages\ListRoomBlocks;
+use App\Filament\Support\FrenchLabels;
 use App\Models\RoomBlock;
 use App\Models\RoomUnit;
 use BackedEnum;
@@ -27,6 +28,8 @@ use Filament\Tables\Table;
  */
 class RoomBlockResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = RoomBlock::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNoSymbol;

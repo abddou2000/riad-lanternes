@@ -61,7 +61,10 @@
   <p class="ft-small">© <span data-year>{{ date('Y') }}</span> {{ $riad }} · <a href="{{ lroute('legal') }}">{{ __('Mentions légales') }}</a> · <a href="{{ lroute('privacy') }}">{{ __('Confidentialité') }}</a></p>
 </footer>
 @unless(request()->routeIs('booking.*', 'en.booking.*'))
+{{-- bouton fixe « Vérifier mes dates » : masqué là où l'on réserve déjà (il cachait le formulaire sur mobile) --}}
+@unless(request()->routeIs('booking.*', 'en.booking.*', 'experiences.show', 'en.experiences.show', 'experience-booking.*', 'en.experience-booking.*'))
 <a class="sticky-cta btn btn--primary" href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }} · {{ __('dès') }} {{ \App\Domain\Pricing\Money::mad((int) (\App\Models\Room::query()->published()->min('base_price_cents') ?? 0))->format() }}</a>
+@endunless
 @endunless
 </body>
 </html>
