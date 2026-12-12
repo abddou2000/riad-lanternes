@@ -1,0 +1,2 @@
+@props(['name', 'alt' => '', 'sizes' => '100vw', 'class' => '', 'lazy' => true, 'priority' => false, 'w' => 1536, 'h' => 1024])
+<img class="{{ $class }}" src="{{ asset('images/lanternes/'.$name.'.webp') }}" srcset="{{ asset('images/lanternes/'.$name.'-s.webp') }} 800w, {{ asset('images/lanternes/'.$name.'.webp') }} 1600w" sizes="{{ $sizes }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $alt }}" @if($priority) fetchpriority="high" @elseif($lazy) loading="lazy" @endif decoding="async" {{ $attributes }}>

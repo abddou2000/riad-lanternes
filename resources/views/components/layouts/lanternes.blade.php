@@ -1,0 +1,61 @@
+@props(['title' => null, 'description' => null, 'ogImage' => null, 'home' => false])
+@php
+    /** @var \App\Support\Settings $s */
+    $s = app(\App\Support\Settings::class);
+    $riad = $s->string('riad_name');
+    $fullTitle = $title ? $title.' | '.$riad : 'Riad à '.$s->string('city').' médina, '.$s->string('district').' | '.$riad;
+    $desc = $description ?? $s->string('hero_lead');
+    $anchor = fn (string $id) => $home ? '#'.$id : route('home').'#'.$id;
+@endphp
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ $fullTitle }}</title>
+<meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($desc), 160) }}">
+<link rel="canonical" href="{{ url()->current() }}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{ $fullTitle }}">
+<meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($desc), 200) }}">
+<meta property="og:image" content="{{ $ogImage ?? asset('images/lanternes/og.jpg') }}">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b5562e%22/%3E%3Cpath%20d%3D%22M54.0%2C32.0%20L43.8%2C36.9%20L47.6%2C47.6%20L36.9%2C43.8%20L32.0%2C54.0%20L27.1%2C43.8%20L16.4%2C47.6%20L20.2%2C36.9%20L10.0%2C32.0%20L20.2%2C27.1%20L16.4%2C16.4%20L27.1%2C20.2%20L32.0%2C10.0%20L36.9%2C20.2%20L47.6%2C16.4%20L43.8%2C27.1%20Z%22%20fill%3D%22%23f4eee2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+@vite(['resources/css/lanternes.css', 'resources/js/app.js'])
+{{ $head ?? '' }}
+</head>
+<body id="top">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <a class="brand" href="{{ route('home') }}">{{ $riad }}</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-nav-toggle><span class="sr">Menu</span><span aria-hidden="true">Menu</span></button>
+  <nav id="nav" class="nav">
+    <a href="{{ route('rooms.index') }}">Chambres</a>
+    <a href="{{ route('table') }}">La table</a>
+    <a href="{{ route('experiences.index') }}">Expériences</a>
+    <a href="{{ route('explore') }}">Explorer</a>
+    <a href="{{ route('infos') }}">Infos</a>
+    <a class="btn btn--primary" data-magnetic href="{{ route('booking.search') }}">Vérifier mes dates</a>
+  </nav>
+</header>
+<main id="main">
+{{ $slot }}
+</main>
+<footer class="site-footer">
+  <div class="ft-grid">
+    <div><p class="ft-brand">{{ $riad }}</p><p>{{ $s->string('tagline') }}</p></div>
+    <address>{{ $s->string('address') }}<br><a href="tel:{{ preg_replace('/[^+\d]/', '', $s->string('phone')) }}">{{ $s->string('phone') }}</a><br><a href="mailto:{{ $s->string('email') }}">{{ $s->string('email') }}</a></address>
+    <div>
+      <p>{{ $s->string('reception_hours') }}</p>
+      <p>Arrivée dès {{ str_replace(':00', ' h', $s->string('check_in_from')) }} · départ {{ str_replace(':00', ' h', $s->string('check_out_until')) }}</p>
+      <p><a href="https://wa.me/{{ $s->string('whatsapp') }}?text={{ rawurlencode('Bonjour '.$riad.', je prépare un séjour à Marrakech et j\'ai une question : ') }}">Écrire sur WhatsApp</a></p>
+    </div>
+  </div>
+  <p class="ft-small">© <span data-year>{{ date('Y') }}</span> {{ $riad }} · <a href="{{ route('legal') }}">Mentions légales</a> · <a href="{{ route('privacy') }}">Confidentialité</a></p>
+</footer>
+@unless(request()->routeIs('booking.*'))
+<a class="sticky-cta btn btn--primary" href="{{ route('booking.search') }}">Vérifier mes dates · dès {{ \App\Domain\Pricing\Money::mad((int) (\App\Models\Room::query()->published()->min('base_price_cents') ?? 0))->format() }}</a>
+@endunless
+</body>
+</html>

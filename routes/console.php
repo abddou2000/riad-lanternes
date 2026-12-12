@@ -8,3 +8,8 @@ Schedule::call(fn () => app(ExpirePendingBookings::class)->handle())
     ->name('bookings:expire')
     ->everyFiveMinutes()
     ->withoutOverlapping();
+
+// Hébergement mutualisé (Hostinger) : pas de worker permanent, on vide la file chaque minute.
+Schedule::command('queue:work --stop-when-empty --tries=3 --max-time=50')
+    ->everyMinute()
+    ->withoutOverlapping();

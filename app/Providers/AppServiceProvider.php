@@ -6,9 +6,12 @@ namespace App\Providers;
 
 use App\Support\Settings;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,5 +31,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Migrations destructrices interdites en production.
         DB::prohibitDestructiveCommands($this->app->isProduction());
+
+        // Anti-spam du formulaire de réservation.
+        RateLimiter::for('booking', fn (Request $r) => Limit::perMinute(6)->by((string) $r->ip()));
     }
 }
