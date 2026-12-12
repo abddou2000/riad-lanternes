@@ -35,9 +35,7 @@ jobs:
       - name: Style (Pint)
         run: vendor/bin/pint --test
       - name: Analyse statique (Larastan)
-        run: |
-          composer require --dev --no-interaction larastan/larastan
-          vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
       - name: Tests (MariaDB réelle)
         run: php artisan test
       - run: npm ci && npm run build

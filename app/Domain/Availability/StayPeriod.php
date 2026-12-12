@@ -20,7 +20,7 @@ final readonly class StayPeriod
 
     public CarbonImmutable $checkOut;
 
-    public function __construct(CarbonInterface|string $checkIn, CarbonInterface|string $checkOut)
+    public function __construct(CarbonInterface|string $checkIn, CarbonInterface|string $checkOut, int $maxNights = self::MAX_NIGHTS)
     {
         $in = CarbonImmutable::parse($checkIn)->startOfDay();
         $out = CarbonImmutable::parse($checkOut)->startOfDay();
@@ -28,8 +28,8 @@ final readonly class StayPeriod
         if ($out->lessThanOrEqualTo($in)) {
             throw new InvalidArgumentException('La date de départ doit être après la date d\'arrivée.');
         }
-        if ($in->diffInDays($out) > self::MAX_NIGHTS) {
-            throw new InvalidArgumentException('Un séjour ne peut pas dépasser '.self::MAX_NIGHTS.' nuits.');
+        if ($in->diffInDays($out) > $maxNights) {
+            throw new InvalidArgumentException('La période ne peut pas dépasser '.$maxNights.' nuits.');
         }
 
         $this->checkIn = $in;
