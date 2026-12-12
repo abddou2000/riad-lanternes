@@ -64,6 +64,11 @@ class GuestResource extends Resource
         return false; // l'historique des séjours doit rester complet
     }
 
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     public static function getPages(): array
     {
         return ['index' => ListGuests::route('/'), 'create' => CreateGuest::route('/create'), 'edit' => EditGuest::route('/{record}/edit')];
