@@ -68,6 +68,7 @@ class MenuResource extends Resource
                 Fields::position(),
                 Toggle::make('is_published')->label('Publié sur le site'),
             ]),
+            Fields::english(['name' => ['Nom du menu', 'text', 160], 'intro' => ['Introduction', 'textarea', 1000], 'booking_note' => ['Note de réservation', 'text', 255]]),
             Section::make('Rubriques et plats')->schema([
                 Repeater::make('sections')->label('')->relationship('sections')
                     ->orderColumn('position')->reorderableWithButtons()->collapsible()->cloneable()
@@ -75,6 +76,7 @@ class MenuResource extends Resource
                     ->addActionLabel('Ajouter une rubrique')
                     ->schema([
                         TextInput::make('name')->label('Rubrique')->required()->maxLength(120)->placeholder('Entrées, Plats, Douceurs…'),
+                        TextInput::make('translations.en.name')->label('Rubrique (EN)')->maxLength(120)->placeholder('Starters, Mains, Sweets…'),
                         Repeater::make('items')->label('Plats')->relationship('items')
                             ->orderColumn('position')->reorderableWithButtons()->collapsed(false)
                             ->itemLabel(fn (array $state) => $state['name'] ?? null)
@@ -86,6 +88,8 @@ class MenuResource extends Resource
                                 Fields::money('price_cents', 'Prix', required: false),
                                 TextInput::make('description')->label('Description')->maxLength(500)->columnSpan(3),
                                 Toggle::make('is_available')->label('Disponible')->default(true)->inline(false),
+                                TextInput::make('translations.en.name')->label('Plat (EN)')->maxLength(160)->columnSpan(2),
+                                TextInput::make('translations.en.description')->label('Description (EN)')->maxLength(500)->columnSpan(2),
                                 CheckboxList::make('tags')->label('Mentions')->options(MenuItem::TAGS)->columns(3)->columnSpanFull(),
                             ]),
                     ]),

@@ -8,21 +8,39 @@ use App\Http\Controllers\Site\RoomController;
 use App\Http\Controllers\Site\SeoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/chambres', [RoomController::class, 'index'])->name('rooms.index');
-Route::get('/chambres/{room:slug}', [RoomController::class, 'show'])->name('rooms.show');
-Route::get('/table', [PageController::class, 'table'])->name('table');
-Route::get('/experiences', [ExperienceController::class, 'index'])->name('experiences.index');
-Route::get('/experiences/{experience:slug}', [ExperienceController::class, 'show'])->name('experiences.show');
-Route::get('/explorer', [PageController::class, 'explore'])->name('explore');
-Route::get('/infos', [PageController::class, 'infos'])->name('infos');
-Route::get('/mentions-legales', [PageController::class, 'legal'])->name('legal');
-Route::get('/confidentialite', [PageController::class, 'privacy'])->name('privacy');
+/*
+ * Pages du site, en français (sans préfixe) et en anglais (/en, routes « en.* »).
+ * Dans les vues, toujours lroute('nom') : la bonne langue est choisie automatiquement.
+ */
+$site = function (array $p): void {
+    Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get($p['rooms'], [RoomController::class, 'index'])->name('rooms.index');
+    Route::get($p['rooms'].'/{room:slug}', [RoomController::class, 'show'])->name('rooms.show');
+    Route::get($p['table'], [PageController::class, 'table'])->name('table');
+    Route::get('/experiences', [ExperienceController::class, 'index'])->name('experiences.index');
+    Route::get('/experiences/{experience:slug}', [ExperienceController::class, 'show'])->name('experiences.show');
+    Route::get($p['explore'], [PageController::class, 'explore'])->name('explore');
+    Route::get($p['infos'], [PageController::class, 'infos'])->name('infos');
+    Route::get($p['legal'], [PageController::class, 'legal'])->name('legal');
+    Route::get($p['privacy'], [PageController::class, 'privacy'])->name('privacy');
 
-Route::get('/reserver', [BookingController::class, 'search'])->name('booking.search');
-Route::get('/reserver/coordonnees', [BookingController::class, 'details'])->name('booking.details');
-Route::post('/reserver', [BookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
-Route::get('/reservation/{reference}', [BookingController::class, 'show'])->name('booking.show');
+    Route::get($p['book'], [BookingController::class, 'search'])->name('booking.search');
+    Route::get($p['book'].$p['details'], [BookingController::class, 'details'])->name('booking.details');
+    Route::post($p['book'], [BookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
+    Route::get($p['booking'].'/{reference}', [BookingController::class, 'show'])->name('booking.show');
+};
+
+Route::middleware('locale:fr')->group(fn () => $site([
+    'rooms' => '/chambres', 'table' => '/table', 'explore' => '/explorer', 'infos' => '/infos',
+    'legal' => '/mentions-legales', 'privacy' => '/confidentialite',
+    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation',
+]));
+
+Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $site([
+    'rooms' => '/rooms', 'table' => '/dining', 'explore' => '/explore', 'infos' => '/info',
+    'legal' => '/legal-notice', 'privacy' => '/privacy',
+    'book' => '/book', 'details' => '/details', 'booking' => '/booking',
+]));
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');

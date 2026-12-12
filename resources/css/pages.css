@@ -156,3 +156,4 @@
     .fields .f-3 label:first-child{grid-column:1/-1}
     .explore .map-facade{min-height:320px}
 }
+.nav a.lang{font-size:.8rem;letter-spacing:.08em;border:1px solid currentColor;border-radius:999px;padding:0 .7em;min-height:32px}

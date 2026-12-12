@@ -66,6 +66,10 @@ class ExperienceResource extends Resource
                 TextInput::make('max_people')->label('Personnes max')->numeric()->integer()->minValue(1),
                 Toggle::make('is_bookable_as_extra')->label('Proposée en option à la réservation')->default(true)->columnSpan(2),
             ]),
+            Fields::english([
+                'title' => ['Titre', 'text', 160], 'duration_label' => ['Durée (texte libre)', 'text', 40],
+                'summary' => ['Résumé', 'textarea', 300], 'description' => ['Description', 'textarea', 5000],
+            ]),
             Section::make('Photo et affichage')->columns(2)->schema([
                 PhotoUploads::field(false, 'Photo (remplace l\'actuelle)'),
                 Fields::position(),

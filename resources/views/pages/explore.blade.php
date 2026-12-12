@@ -1,6 +1,6 @@
 @php $s = app(\App\Support\Settings::class); @endphp
-<x-layouts.lanternes title="Explorer la médina" description="Souks, Jemaa el-Fna, Jardin Secret : tout est à pied depuis le riad.">
-<x-lanternes.page-hero kick="L'adresse" image="derb" :title="'La médina, à pied.'" :crumbs="['Explorer' => null]">
+<x-layouts.lanternes :title="__('Explorer la médina')" :description="__('Souks, Jemaa el-Fna, Jardin Secret : tout est à pied depuis le riad.')">
+<x-lanternes.page-hero :kick="__('L\'adresse')" image="derb" :title="__('La médina, à pied.')" :crumbs="[__('Explorer') => null]">
   <x-slot:lead>{{ $s->string('medina_intro') }}</x-slot:lead>
 </x-lanternes.page-hero>
 <section class="sec"><div class="wrap explore">
@@ -13,6 +13,6 @@
       </li>
     @endforeach
   </ul>
-  <div class="map-facade" data-lat="{{ $s->string('map_lat') }}" data-lng="{{ $s->string('map_lng') }}" data-title="Plan d'accès au {{ $s->string('riad_name') }}"><button type="button">Afficher le plan Google Maps</button></div>
+  <div class="map-facade" data-lat="{{ $s->string('map_lat') }}" data-lng="{{ $s->string('map_lng') }}" data-title="{{ __('Plan d\'accès au :riad', ['riad' => $s->string('riad_name')]) }}"><button type="button">{{ __('Afficher le plan Google Maps') }}</button></div>
 </div></section>
 </x-layouts.lanternes>

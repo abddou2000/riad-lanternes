@@ -7,17 +7,17 @@ namespace App\Domain\Booking;
 use RuntimeException;
 
 /**
- * Erreur métier affichable au client ou à la réception (message en français).
+ * Erreur métier affichable au client ou à la réception (message traduit avec __()).
  */
 class BookingException extends RuntimeException
 {
     public static function unavailable(string $roomName): self
     {
-        return new self("La chambre {$roomName} n'est plus disponible pour ces dates.");
+        return new self(__('La chambre :room n\'est plus disponible pour ces dates.', ['room' => $roomName]));
     }
 
     public static function invalidTransition(string $from, string $to): self
     {
-        return new self("Impossible de passer une réservation « {$from} » à « {$to} ».");
+        return new self(__('Impossible de passer une réservation « :from » à « :to ».', ['from' => $from, 'to' => $to]));
     }
 }

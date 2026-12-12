@@ -50,6 +50,7 @@ class PlaceResource extends Resource
             Select::make('travel_mode')->label('Mode')->options(TravelMode::options())->required()->default('walk'),
             TextInput::make('map_url')->label('Lien Google Maps')->url()->maxLength(500),
             TextInput::make('description')->label('Description courte')->maxLength(500)->columnSpanFull(),
+            Fields::english(['name' => ['Nom', 'text', 120], 'category' => ['Catégorie', 'text', 40], 'description' => ['Description courte', 'textarea', 500]])->columnSpanFull(),
             Fields::position(),
             Toggle::make('is_published')->label('Publié')->default(true),
         ]);

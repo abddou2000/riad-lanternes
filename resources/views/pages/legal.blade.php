@@ -4,7 +4,7 @@
   @if($body)
     @foreach(preg_split('/\n{2,}/', $body) as $para)<p>{{ $para }}</p>@endforeach
   @else
-    <p>Ce texte sera complété depuis l'administration (Réglages).</p>
+    <p>{{ __('Ce texte sera complété depuis l\'administration (Réglages).') }}</p>
   @endif
 </div></section>
 </x-layouts.lanternes>

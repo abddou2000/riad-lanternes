@@ -24,7 +24,7 @@ final class SearchAvailabilityRequest extends FormRequest
     /** @return array<string,string> */
     public function attributes(): array
     {
-        return ['check_in' => 'date d\'arrivée', 'nights' => 'nombre de nuits', 'adults' => 'adultes', 'children' => 'enfants'];
+        return ['check_in' => __('date d\'arrivée'), 'nights' => __('nombre de nuits'), 'adults' => __('adultes'), 'children' => __('enfants')];
     }
 
     public function period(): ?StayPeriod

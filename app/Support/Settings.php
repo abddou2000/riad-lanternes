@@ -51,6 +51,33 @@ final class Settings
         'facebook' => null,
         'legal_notice' => null,
         'privacy_policy' => null,
+
+        // Version anglaise (clé_en) : vide = on affiche le français.
+        'tagline_en' => 'A 7-room guesthouse in the Marrakech medina.',
+        'reception_hours_en' => 'Reception 7 am – 11 pm',
+        'hero_title_en' => 'At dusk, we light',
+        'hero_title_em_en' => 'a hundred lanterns.',
+        'hero_lead_en' => 'Seven rooms around an orange-tree patio, a 9-minute walk from Jemaa el-Fna. Candlelit dinners, a private hammam, silence.',
+        'intro_title_en' => 'A house from 1932,',
+        'intro_title_em_en' => 'restored by hand.',
+        'intro_text_en' => 'Tadelakt, carved cedar, zellige cut by the craftsmen of the neighbourhood.',
+        'intro_text_em_en' => 'And at night, lantern light on the walls.',
+        'medina_intro_en' => 'Take a taxi to Bab Doukkala: Hassan meets you and carries your bags to the door.',
+        'direct_perks_en' => [
+            ['title' => '−10%', 'text' => 'compared with the price shown on Booking'],
+            ['title' => 'Free transfer', 'text' => 'airport ↔ riad from 3 nights'],
+            ['title' => 'Free cancellation', 'text' => 'up to 7 days before arrival'],
+            ['title' => 'Reply within 2 hours', 'text' => 'on WhatsApp, 7 am to 11 pm'],
+        ],
+        'cancellation_policy_en' => 'Free cancellation up to 7 days before arrival.',
+        'legal_notice_en' => null,
+        'privacy_policy_en' => null,
+    ];
+
+    /** Réglages qui ont une version anglaise (« clé_en »). */
+    public const TRANSLATABLE = [
+        'tagline', 'reception_hours', 'hero_title', 'hero_title_em', 'hero_lead', 'intro_title', 'intro_title_em',
+        'intro_text', 'intro_text_em', 'medina_intro', 'direct_perks', 'cancellation_policy', 'legal_notice', 'privacy_policy',
     ];
 
     /** @var array<string,mixed>|null */
@@ -59,6 +86,14 @@ final class Settings
     public function get(string $key, mixed $default = null): mixed
     {
         $all = $this->all();
+
+        $locale = app()->getLocale();
+        if ($locale !== 'fr' && in_array($key, self::TRANSLATABLE, true)) {
+            $t = $all[$key.'_'.$locale] ?? null;
+            if ($t !== null && $t !== '' && $t !== []) {
+                return $t;
+            }
+        }
 
         return array_key_exists($key, $all) && $all[$key] !== null ? $all[$key] : ($default ?? (self::DEFAULTS[$key] ?? null));
     }

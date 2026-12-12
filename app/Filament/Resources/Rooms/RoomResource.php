@@ -89,6 +89,11 @@ class RoomResource extends Resource
                     }]),
                 Fields::money('base_price_cents', 'Prix de base / nuit'),
             ]),
+            Fields::english([
+                'name' => ['Nom', 'text', 80], 'type' => ['Type', 'text', 80], 'bed_setup' => ['Literie', 'text', 120],
+                'photo_alt' => ['Texte de la photo', 'text', 160],
+                'short_description' => ['Description courte', 'textarea', 300], 'description' => ['Description', 'textarea', 5000],
+            ]),
             Section::make('Équipements')->schema([
                 CheckboxList::make('amenities')->hiddenLabel()->relationship('amenities', 'name')->columns(3)->bulkToggleable(),
             ])->collapsible(),

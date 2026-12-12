@@ -64,10 +64,10 @@ final class BookingController extends Controller
         $period = $request->period();
         $room = Room::query()->published()->where('slug', (string) $request->validated('room'))->first();
         if ($period === null || $room === null) {
-            return redirect()->route('booking.search', $request->query());
+            return redirect()->to(lroute('booking.search', $request->query()));
         }
         if (! $this->availability->isAvailable($room, $period)) {
-            return redirect()->route('booking.search', $request->query())
+            return redirect()->to(lroute('booking.search', $request->query()))
                 ->with('booking_error', BookingException::unavailable($room->name)->getMessage());
         }
         $room->load('media');
@@ -98,7 +98,7 @@ final class BookingController extends Controller
                 roomIds: [$room->id],
                 guest: [
                     'first_name' => $data['first_name'], 'last_name' => $data['last_name'], 'email' => $data['email'],
-                    'phone' => $data['phone'], 'country' => $data['country'] ?? null, 'locale' => 'fr',
+                    'phone' => $data['phone'], 'country' => $data['country'] ?? null, 'locale' => app()->getLocale(),
                 ],
                 extras: $request->extras(),
                 idempotencyKey: $data['idempotency_key'],
@@ -106,16 +106,16 @@ final class BookingController extends Controller
                 arrivalTime: $data['arrival_time'] ?? null,
             ));
         } catch (BookingException $e) {
-            return redirect()->route('booking.search', [
+            return redirect()->to(lroute('booking.search', [
                 'check_in' => $data['check_in'], 'nights' => $data['nights'], 'adults' => $data['adults'], 'children' => $data['children'],
-            ])->with('booking_error', $e->getMessage().' Voici les chambres encore libres.');
+            ]))->with('booking_error', $e->getMessage().' '.__('Voici les chambres encore libres.'));
         }
 
         if ($booking->wasRecentlyCreated) {
             BookingReceived::dispatchFor($booking);
         }
 
-        return redirect()->route('booking.show', ['reference' => $booking->reference, 't' => $booking->public_token])
+        return redirect()->to(lroute('booking.show', ['reference' => $booking->reference, 't' => $booking->public_token]))
             ->with('booking_created', true);
     }
 

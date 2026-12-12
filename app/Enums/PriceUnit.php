@@ -13,9 +13,9 @@ enum PriceUnit: string
     public function label(): string
     {
         return match ($this) {
-            self::PerPerson => '/ pers.',
-            self::PerGroup => '/ groupe',
-            self::PerVehicle => '/ voiture',
+            self::PerPerson => __('/ pers.'),
+            self::PerGroup => __('/ groupe'),
+            self::PerVehicle => __('/ voiture'),
         };
     }
 

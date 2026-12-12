@@ -49,13 +49,13 @@ enum BookingStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Pending => 'En attente',
-            self::Confirmed => 'Confirmée',
-            self::CheckedIn => 'Arrivé',
-            self::Completed => 'Terminée',
-            self::Cancelled => 'Annulée',
-            self::Expired => 'Expirée',
-            self::NoShow => 'Non présenté',
+            self::Pending => __('En attente'),
+            self::Confirmed => __('Confirmée'),
+            self::CheckedIn => __('Arrivé'),
+            self::Completed => __('Terminée'),
+            self::Cancelled => __('Annulée'),
+            self::Expired => __('Expirée'),
+            self::NoShow => __('Non présenté'),
         };
     }
 

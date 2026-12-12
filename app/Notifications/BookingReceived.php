@@ -29,8 +29,8 @@ final class BookingReceived extends Notification implements ShouldQueue
     {
         $settings = app(Settings::class);
         $booking->loadMissing('guest');
-        Notifier::route('mail', $booking->guest->email)->notify(new self($booking, true));
-        Notifier::route('mail', $settings->string('email'))->notify(new self($booking, false));
+        Notifier::route('mail', $booking->guest->email)->notify((new self($booking, true))->locale(in_array($booking->guest->locale, ['fr', 'en'], true) ? $booking->guest->locale : 'fr'));
+        Notifier::route('mail', $settings->string('email'))->notify((new self($booking, false))->locale('fr'));
     }
 
     /** @return list<string> */
@@ -48,13 +48,13 @@ final class BookingReceived extends Notification implements ShouldQueue
 
         if ($this->forGuest) {
             return (new MailMessage)
-                ->subject("{$riad} · demande {$b->reference} bien reçue")
-                ->greeting('Bonjour '.$b->guest->first_name.',')
-                ->line("Votre demande pour {$rooms} ({$dates}) est bien reçue. La chambre est bloquée pour vous.")
-                ->line('Total : '.$b->total()->format().'. Paiement sur place.')
-                ->line('La réception vous confirme en moins de 2 h (7 h – 23 h).')
-                ->action('Suivre ma demande', route('booking.show', ['reference' => $b->reference, 't' => $b->public_token]))
-                ->salutation("À bientôt au {$riad}");
+                ->subject(__(':riad · demande :ref bien reçue', ['riad' => $riad, 'ref' => $b->reference]))
+                ->greeting(__('Bonjour :name,', ['name' => $b->guest->first_name]))
+                ->line(__('Votre demande pour :rooms (:dates) est bien reçue. La chambre est bloquée pour vous.', ['rooms' => $rooms, 'dates' => $dates]))
+                ->line(__('Total : :total. Paiement sur place.', ['total' => $b->total()->format()]))
+                ->line(__('La réception vous confirme en moins de 2 h (7 h – 23 h).'))
+                ->action(__('Suivre ma demande'), lroute('booking.show', ['reference' => $b->reference, 't' => $b->public_token]))
+                ->salutation(__('À bientôt au :riad', ['riad' => $riad]));
         }
 
         return (new MailMessage)

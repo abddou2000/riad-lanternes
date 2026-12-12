@@ -26,10 +26,10 @@ final readonly class StayPeriod
         $out = CarbonImmutable::parse($checkOut)->startOfDay();
 
         if ($out->lessThanOrEqualTo($in)) {
-            throw new InvalidArgumentException('La date de départ doit être après la date d\'arrivée.');
+            throw new InvalidArgumentException(self::t('La date de départ doit être après la date d\'arrivée.'));
         }
         if ($in->diffInDays($out) > $maxNights) {
-            throw new InvalidArgumentException('La période ne peut pas dépasser '.$maxNights.' nuits.');
+            throw new InvalidArgumentException(self::t('La période ne peut pas dépasser :n nuits.', ['n' => $maxNights]));
         }
 
         $this->checkIn = $in;
@@ -73,5 +73,22 @@ final readonly class StayPeriod
     public function equals(self $other): bool
     {
         return $this->checkIn->equalTo($other->checkIn) && $this->checkOut->equalTo($other->checkOut);
+    }
+
+    /**
+     * Message traduit quand l'application tourne ; texte français brut hors Laravel (tests unitaires purs).
+     *
+     * @param  array<string, int|string>  $replace
+     */
+    private static function t(string $key, array $replace = []): string
+    {
+        if (function_exists('app') && app()->bound('translator')) {
+            return (string) __($key, $replace);
+        }
+        foreach ($replace as $k => $v) {
+            $key = str_replace(':'.$k, (string) $v, $key);
+        }
+
+        return $key;
     }
 }

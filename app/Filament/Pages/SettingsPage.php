@@ -19,6 +19,7 @@ use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Text;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -91,6 +92,26 @@ class SettingsPage extends Page
                     TextInput::make('pending_hold_hours')->label('Délai de confirmation')->numeric()->integer()->minValue(1)->maxValue(168)->suffix('heures')->required()
                         ->helperText('Après ce délai sans confirmation, la demande expire et la chambre est libérée.'),
                     Textarea::make('cancellation_policy')->label('Conditions d\'annulation')->rows(2)->maxLength(500)->columnSpanFull(),
+                ]),
+                Tab::make('English')->columns(2)->schema([
+                    Text::make('Version anglaise du site (/en). Un champ vide affiche le texte français.')->columnSpanFull(),
+                    TextInput::make('tagline_en')->label('Tagline')->maxLength(160),
+                    TextInput::make('reception_hours_en')->label('Reception hours')->maxLength(80),
+                    TextInput::make('hero_title_en')->label('Hero title')->maxLength(80),
+                    TextInput::make('hero_title_em_en')->label('Hero title (gold part)')->maxLength(80),
+                    Textarea::make('hero_lead_en')->label('Hero text')->rows(2)->maxLength(300)->columnSpanFull(),
+                    TextInput::make('intro_title_en')->label('The house: title')->maxLength(80),
+                    TextInput::make('intro_title_em_en')->label('The house: gold part')->maxLength(80),
+                    TextInput::make('intro_text_en')->label('The house: text')->maxLength(255),
+                    TextInput::make('intro_text_em_en')->label('The house: gold text')->maxLength(255),
+                    Textarea::make('medina_intro_en')->label('“The medina, on foot” text')->rows(2)->maxLength(300)->columnSpanFull(),
+                    Repeater::make('direct_perks_en')->label('Direct booking perks')->columns(2)->maxItems(6)->columnSpanFull()->schema([
+                        TextInput::make('title')->label('Title')->required()->maxLength(40),
+                        TextInput::make('text')->label('Detail')->required()->maxLength(120),
+                    ]),
+                    Textarea::make('cancellation_policy_en')->label('Cancellation policy')->rows(2)->maxLength(500)->columnSpanFull(),
+                    Textarea::make('legal_notice_en')->label('Legal notice')->rows(6)->columnSpanFull(),
+                    Textarea::make('privacy_policy_en')->label('Privacy policy')->rows(6)->columnSpanFull(),
                 ]),
                 Tab::make('Pages légales')->schema([
                     Textarea::make('legal_notice')->label('Mentions légales')->rows(10),

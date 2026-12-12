@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -14,6 +15,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Amenity extends Model
 {
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['name'];
+
     protected $fillable = ['name', 'position'];
 
     /** @return BelongsToMany<Room, $this> */

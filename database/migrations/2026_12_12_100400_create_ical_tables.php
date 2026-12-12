@@ -44,9 +44,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('room_blocks', function (Blueprint $table) {
+            $table->dropForeign(['ical_feed_id']);
             $table->dropUnique(['ical_feed_id', 'external_uid']);
-            $table->dropConstrainedForeignId('ical_feed_id');
-            $table->dropColumn('external_uid');
+            $table->dropColumn(['ical_feed_id', 'external_uid']);
         });
         Schema::dropIfExists('ical_feeds');
         Schema::table('room_units', function (Blueprint $table) {

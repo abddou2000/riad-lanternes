@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\MealType;
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -26,7 +27,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Menu extends Model
 {
-    use LogsActivity, SoftDeletes;
+    use HasTranslations, LogsActivity, SoftDeletes;
+
+    /** @var list<string> */
+    protected array $translatable = ['name', 'intro', 'booking_note'];
 
     protected $fillable = [
         'meal_type', 'name', 'intro', 'served_from', 'served_until', 'price_cents', 'is_included_in_stay',

@@ -160,7 +160,7 @@ final class CreateBooking
         foreach ($req->extras as $x) {
             $exp = Experience::query()->published()->where('is_bookable_as_extra', true)->find($x['experience_id']);
             if ($exp === null) {
-                throw new BookingException('Cette option n\'est plus proposée.');
+                throw new BookingException(__('Cette option n\'est plus proposée.'));
             }
             $qty = $exp->price_unit === PriceUnit::PerPerson ? max(1, (int) $x['quantity']) : 1;
             $line = $exp->price_cents * $qty;
@@ -181,17 +181,17 @@ final class CreateBooking
     private function assertRules(BookingRequest $req): void
     {
         if ($req->roomIds === []) {
-            throw new BookingException('Choisissez au moins une chambre.');
+            throw new BookingException(__('Choisissez au moins une chambre.'));
         }
         if ($req->adults < 1) {
-            throw new BookingException('Au moins un adulte est requis.');
+            throw new BookingException(__('Au moins un adulte est requis.'));
         }
         $today = CarbonImmutable::today();
         if ($req->source === BookingSource::Website && $req->period->checkIn->lessThan($today)) {
-            throw new BookingException('La date d\'arrivée est déjà passée.');
+            throw new BookingException(__('La date d\'arrivée est déjà passée.'));
         }
         if ($req->period->checkIn->greaterThan($today->addMonths(self::MAX_MONTHS_AHEAD))) {
-            throw new BookingException('Les réservations sont ouvertes '.self::MAX_MONTHS_AHEAD.' mois à l\'avance.');
+            throw new BookingException(__('Les réservations sont ouvertes :n mois à l\'avance.', ['n' => self::MAX_MONTHS_AHEAD]));
         }
 
         $rooms = Room::query()->whereIn('id', array_unique($req->roomIds))->get()->keyBy('id');
@@ -200,17 +200,17 @@ final class CreateBooking
         foreach ($req->roomIds as $id) {
             $room = $rooms->get($id);
             if ($room === null || ($req->source === BookingSource::Website && ! $room->is_published)) {
-                throw new BookingException('Cette chambre n\'est pas réservable.');
+                throw new BookingException(__('Cette chambre n\'est pas réservable.'));
             }
             $capAdults += $room->max_adults;
             $capGuests += $room->max_guests;
             $quote = $this->pricing->quote($room, $req->period);
             if ($req->period->nightsCount() < $quote->minNights) {
-                throw new BookingException("La chambre {$room->name} demande au moins {$quote->minNights} nuits à ces dates.");
+                throw new BookingException(__('La chambre :room demande au moins :n nuits à ces dates.', ['room' => $room->name, 'n' => $quote->minNights]));
             }
         }
         if ($req->adults > $capAdults || $req->adults + $req->children > $capGuests) {
-            throw new BookingException('Le nombre de personnes dépasse la capacité des chambres choisies.');
+            throw new BookingException(__('Le nombre de personnes dépasse la capacité des chambres choisies.'));
         }
     }
 

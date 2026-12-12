@@ -44,6 +44,7 @@ class FaqResource extends Resource
         return $schema->components([
             TextInput::make('question')->label('Question')->required()->maxLength(255),
             Textarea::make('answer')->label('Réponse')->required()->rows(4),
+            Fields::english(['question' => ['Question', 'text', 255], 'answer' => ['Réponse', 'textarea', 5000]]),
             Fields::position(),
             Toggle::make('is_published')->label('Publiée')->default(true),
         ])->columns(1);

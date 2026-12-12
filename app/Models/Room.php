@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Domain\Pricing\Money;
 use App\Enums\UnitStatus;
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -38,7 +39,10 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  */
 class Room extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
+    use HasFactory, HasTranslations, InteractsWithMedia, LogsActivity, SoftDeletes;
+
+    /** @var list<string> */
+    protected array $translatable = ['name', 'type', 'bed_setup', 'short_description', 'description', 'photo_alt'];
 
     protected $fillable = [
         'slug', 'name', 'name_ar', 'type', 'surface_m2', 'bed_setup', 'max_adults', 'max_children', 'max_guests',

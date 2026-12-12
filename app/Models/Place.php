@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\TravelMode;
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -25,7 +26,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Place extends Model
 {
-    use LogsActivity;
+    use HasTranslations, LogsActivity;
+
+    /** @var list<string> */
+    protected array $translatable = ['name', 'category', 'description'];
 
     protected $fillable = ['key', 'name', 'category', 'travel_minutes', 'travel_mode', 'map_url', 'description', 'is_published', 'position'];
 

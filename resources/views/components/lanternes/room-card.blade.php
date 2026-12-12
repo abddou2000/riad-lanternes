@@ -6,7 +6,7 @@
     @if($room->name_ar)<span class="rc-ar" lang="ar" aria-hidden="true">{{ $room->name_ar }}</span>@endif
     @if($badge)<span class="rc-badge">{{ $badge }}</span>@endif
   </div>
-  <h3>{{ $room->name }}<small>dès {{ $room->basePrice()->format() }}</small></h3>
+  <h3>{{ $room->name }}<small>{{ __('dès') }} {{ $room->basePrice()->format() }}</small></h3>
   <p>{{ $room->type }}@if($room->surface_m2) · {{ $room->surface_m2 }} m²@endif @if($room->bed_setup)· {{ $room->bed_setup }}@endif. {{ $room->short_description }}</p>
   {{ $slot }}
 </{{ $href ? 'a' : 'article' }}>

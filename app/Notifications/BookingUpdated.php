@@ -39,7 +39,8 @@ final class BookingUpdated extends Notification implements ShouldQueue
         if ($booking->guest->email === '') {
             return;
         }
-        Notifier::route('mail', $booking->guest->email)->notify(new self($booking, $kind));
+        Notifier::route('mail', $booking->guest->email)
+            ->notify((new self($booking, $kind))->locale(in_array($booking->guest->locale, ['fr', 'en'], true) ? $booking->guest->locale : 'fr'));
     }
 
     /** @return list<string> */
@@ -55,34 +56,34 @@ final class BookingUpdated extends Notification implements ShouldQueue
         $riad = $s->string('riad_name');
         $rooms = $b->rooms->pluck('room_name')->implode(', ');
         $dates = $b->check_in->format('d/m/Y').' → '.$b->check_out->format('d/m/Y');
-        $link = route('booking.show', ['reference' => $b->reference, 't' => $b->public_token]);
+        $link = lroute('booking.show', ['reference' => $b->reference, 't' => $b->public_token]);
 
-        $mail = (new MailMessage)->greeting('Bonjour '.$b->guest->first_name.',');
+        $mail = (new MailMessage)->greeting(__('Bonjour :name,', ['name' => $b->guest->first_name]));
 
         return match ($this->kind) {
             self::CONFIRMED => $mail
-                ->subject("{$riad} · réservation {$b->reference} confirmée")
-                ->line("Bonne nouvelle : votre séjour est confirmé. {$rooms}, {$dates}.")
-                ->line('Total : '.$b->total()->format().'. Paiement sur place.')
-                ->line('Arrivée à partir de '.$s->string('check_in_from').', départ avant '.$s->string('check_out_until').'.')
-                ->action('Voir ma réservation', $link)
-                ->salutation("À très vite au {$riad}"),
+                ->subject(__(':riad · réservation :ref confirmée', ['riad' => $riad, 'ref' => $b->reference]))
+                ->line(__('Bonne nouvelle : votre séjour est confirmé. :rooms, :dates.', ['rooms' => $rooms, 'dates' => $dates]))
+                ->line(__('Total : :total. Paiement sur place.', ['total' => $b->total()->format()]))
+                ->line(__('Arrivée à partir de :in, départ avant :out.', ['in' => $s->string('check_in_from'), 'out' => $s->string('check_out_until')]))
+                ->action(__('Voir ma réservation'), $link)
+                ->salutation(__('À très vite au :riad', ['riad' => $riad])),
             self::DATES_CHANGED => $mail
-                ->subject("{$riad} · nouvelles dates pour {$b->reference}")
-                ->line("Vos dates ont été modifiées : {$dates} ({$rooms}).")
-                ->line('Nouveau total : '.$b->total()->format().'.')
-                ->action('Voir ma réservation', $link)
-                ->salutation("À bientôt au {$riad}"),
+                ->subject(__(':riad · nouvelles dates pour :ref', ['riad' => $riad, 'ref' => $b->reference]))
+                ->line(__('Vos dates ont été modifiées : :dates (:rooms).', ['dates' => $dates, 'rooms' => $rooms]))
+                ->line(__('Nouveau total : :total.', ['total' => $b->total()->format()]))
+                ->action(__('Voir ma réservation'), $link)
+                ->salutation(__('À bientôt au :riad', ['riad' => $riad])),
             self::EXPIRED => $mail
-                ->subject("{$riad} · demande {$b->reference} expirée")
-                ->line("Votre demande pour {$dates} n'a pas pu être confirmée à temps et a expiré. Aucun montant n'est dû.")
-                ->line('Écrivez-nous si vous souhaitez une autre date : '.$s->string('email').'.')
-                ->salutation("L'équipe du {$riad}"),
+                ->subject(__(':riad · demande :ref expirée', ['riad' => $riad, 'ref' => $b->reference]))
+                ->line(__('Votre demande pour :dates n\'a pas pu être confirmée à temps et a expiré. Aucun montant n\'est dû.', ['dates' => $dates]))
+                ->line(__('Écrivez-nous si vous souhaitez une autre date : :email.', ['email' => $s->string('email')]))
+                ->salutation(__('L\'équipe du :riad', ['riad' => $riad])),
             default => $mail
-                ->subject("{$riad} · réservation {$b->reference} annulée")
-                ->line("Votre réservation pour {$dates} ({$rooms}) est annulée. Aucun montant n'est dû.")
-                ->line('Une question ? '.$s->string('email').'.')
-                ->salutation("L'équipe du {$riad}"),
+                ->subject(__(':riad · réservation :ref annulée', ['riad' => $riad, 'ref' => $b->reference]))
+                ->line(__('Votre réservation pour :dates (:rooms) est annulée. Aucun montant n\'est dû.', ['dates' => $dates, 'rooms' => $rooms]))
+                ->line(__('Une question ? :email.', ['email' => $s->string('email')]))
+                ->salutation(__('L\'équipe du :riad', ['riad' => $riad])),
         };
     }
 }

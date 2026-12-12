@@ -12,8 +12,8 @@ enum TravelMode: string
     public function label(): string
     {
         return match ($this) {
-            self::Walk => 'à pied',
-            self::Taxi => 'en taxi',
+            self::Walk => __('à pied'),
+            self::Taxi => __('en taxi'),
         };
     }
 

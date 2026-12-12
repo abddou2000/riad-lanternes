@@ -13,9 +13,9 @@ enum MealType: string
     public function label(): string
     {
         return match ($this) {
-            self::Breakfast => 'Petit-déjeuner',
-            self::Lunch => 'Déjeuner',
-            self::Dinner => 'Dîner',
+            self::Breakfast => __('Petit-déjeuner'),
+            self::Lunch => __('Déjeuner'),
+            self::Dinner => __('Dîner'),
         };
     }
 

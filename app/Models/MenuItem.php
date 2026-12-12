@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,7 +23,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class MenuItem extends Model
 {
-    use LogsActivity, SoftDeletes;
+    use HasTranslations, LogsActivity, SoftDeletes;
+
+    /** @var list<string> */
+    protected array $translatable = ['name', 'description'];
 
     public const TAGS = ['vegetarien' => 'Végétarien', 'vegan' => 'Végan', 'sans_gluten' => 'Sans gluten', 'epice' => 'Épicé', 'maison' => 'Fait maison'];
 

@@ -38,15 +38,15 @@ final class StoreBookingRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'first_name' => 'prénom', 'last_name' => 'nom', 'email' => 'e-mail', 'phone' => 'téléphone',
-            'check_in' => 'date d\'arrivée', 'accept' => 'conditions',
+            'first_name' => __('prénom'), 'last_name' => __('nom'), 'email' => __('e-mail'), 'phone' => __('téléphone'),
+            'check_in' => __('date d\'arrivée'), 'accept' => __('conditions'),
         ];
     }
 
     /** @return array<string,string> */
     public function messages(): array
     {
-        return ['accept.accepted' => 'Merci d\'accepter les conditions.', 'phone.regex' => 'Numéro de téléphone invalide.'];
+        return ['accept.accepted' => __('Merci d\'accepter les conditions.'), 'phone.regex' => __('Numéro de téléphone invalide.')];
     }
 
     /** @return list<array{experience_id:int,quantity:int}> */

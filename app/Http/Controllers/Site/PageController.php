@@ -53,11 +53,11 @@ final class PageController extends Controller
 
     public function legal(Settings $settings): View
     {
-        return view('pages.legal', ['title' => 'Mentions légales', 'body' => $settings->get('legal_notice')]);
+        return view('pages.legal', ['title' => __('Mentions légales'), 'body' => $settings->get('legal_notice')]);
     }
 
     public function privacy(Settings $settings): View
     {
-        return view('pages.legal', ['title' => 'Confidentialité', 'body' => $settings->get('privacy_policy')]);
+        return view('pages.legal', ['title' => __('Confidentialité'), 'body' => $settings->get('privacy_policy')]);
     }
 }

@@ -3,17 +3,22 @@
     /** @var \App\Support\Settings $s */
     $s = app(\App\Support\Settings::class);
     $riad = $s->string('riad_name');
-    $fullTitle = $title ? $title.' | '.$riad : 'Riad à '.$s->string('city').' médina, '.$s->string('district').' | '.$riad;
+    $fullTitle = $title ? $title.' | '.$riad : __('Riad à :city médina, :district', ['city' => $s->string('city'), 'district' => $s->string('district')]).' | '.$riad;
     $desc = $description ?? $s->string('hero_lead');
-    $anchor = fn (string $id) => $home ? '#'.$id : route('home').'#'.$id;
+    $anchor = fn (string $id) => $home ? '#'.$id : lroute('home').'#'.$id;
+    $locale = app()->getLocale();
 @endphp
 <!doctype html>
-<html lang="fr">
+<html lang="{{ $locale }}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ $fullTitle }}</title>
 <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($desc), 160) }}">
 <link rel="canonical" href="{{ url()->current() }}">
+@if(request()->route()?->getName() && ! str_contains((string) request()->route()?->getName(), 'booking.'))
+<link rel="alternate" hreflang="fr" href="{{ switch_locale_url('fr') }}"><link rel="alternate" hreflang="en" href="{{ switch_locale_url('en') }}"><link rel="alternate" hreflang="x-default" href="{{ switch_locale_url('fr') }}">
+@endif
+<meta property="og:locale" content="{{ $locale === 'en' ? 'en_GB' : 'fr_FR' }}">
 <meta property="og:type" content="website"><meta property="og:title" content="{{ $fullTitle }}">
 <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($desc), 200) }}">
 <meta property="og:image" content="{{ $ogImage ?? asset('images/lanternes/og.jpg') }}">
@@ -26,17 +31,18 @@
 {{ $head ?? '' }}
 </head>
 <body id="top">
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">{{ __('Aller au contenu') }}</a>
 <header class="site-header">
-  <a class="brand" href="{{ route('home') }}">{{ $riad }}</a>
+  <a class="brand" href="{{ lroute('home') }}">{{ $riad }}</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-nav-toggle><span class="sr">Menu</span><span aria-hidden="true">Menu</span></button>
   <nav id="nav" class="nav">
-    <a href="{{ route('rooms.index') }}">Chambres</a>
-    <a href="{{ route('table') }}">La table</a>
-    <a href="{{ route('experiences.index') }}">Expériences</a>
-    <a href="{{ route('explore') }}">Explorer</a>
-    <a href="{{ route('infos') }}">Infos</a>
-    <a class="btn btn--primary" data-magnetic href="{{ route('booking.search') }}">Vérifier mes dates</a>
+    <a href="{{ lroute('rooms.index') }}">{{ __('Chambres') }}</a>
+    <a href="{{ lroute('table') }}">{{ __('La table') }}</a>
+    <a href="{{ lroute('experiences.index') }}">{{ __('Expériences') }}</a>
+    <a href="{{ lroute('explore') }}">{{ __('Explorer') }}</a>
+    <a href="{{ lroute('infos') }}">{{ __('Infos') }}</a>
+    <a class="btn btn--primary" data-magnetic href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }}</a>
+    <a class="lang" href="{{ switch_locale_url($locale === 'en' ? 'fr' : 'en') }}" hreflang="{{ $locale === 'en' ? 'fr' : 'en' }}" lang="{{ $locale === 'en' ? 'fr' : 'en' }}" aria-label="{{ $locale === 'en' ? 'Version française' : 'English version' }}">{{ $locale === 'en' ? 'FR' : 'EN' }}</a>
   </nav>
 </header>
 <main id="main">
@@ -48,14 +54,14 @@
     <address>{{ $s->string('address') }}<br><a href="tel:{{ preg_replace('/[^+\d]/', '', $s->string('phone')) }}">{{ $s->string('phone') }}</a><br><a href="mailto:{{ $s->string('email') }}">{{ $s->string('email') }}</a></address>
     <div>
       <p>{{ $s->string('reception_hours') }}</p>
-      <p>Arrivée dès {{ str_replace(':00', ' h', $s->string('check_in_from')) }} · départ {{ str_replace(':00', ' h', $s->string('check_out_until')) }}</p>
-      <p><a href="https://wa.me/{{ $s->string('whatsapp') }}?text={{ rawurlencode('Bonjour '.$riad.', je prépare un séjour à Marrakech et j\'ai une question : ') }}">Écrire sur WhatsApp</a></p>
+      <p>{{ __('Arrivée dès :in · départ :out', ['in' => str_replace(':00', ' h', $s->string('check_in_from')), 'out' => str_replace(':00', ' h', $s->string('check_out_until'))]) }}</p>
+      <p><a href="https://wa.me/{{ $s->string('whatsapp') }}?text={{ rawurlencode(__('Bonjour :riad, je prépare un séjour à Marrakech et j\'ai une question : ', ['riad' => $riad])) }}">{{ __('Écrire sur WhatsApp') }}</a></p>
     </div>
   </div>
-  <p class="ft-small">© <span data-year>{{ date('Y') }}</span> {{ $riad }} · <a href="{{ route('legal') }}">Mentions légales</a> · <a href="{{ route('privacy') }}">Confidentialité</a></p>
+  <p class="ft-small">© <span data-year>{{ date('Y') }}</span> {{ $riad }} · <a href="{{ lroute('legal') }}">{{ __('Mentions légales') }}</a> · <a href="{{ lroute('privacy') }}">{{ __('Confidentialité') }}</a></p>
 </footer>
-@unless(request()->routeIs('booking.*'))
-<a class="sticky-cta btn btn--primary" href="{{ route('booking.search') }}">Vérifier mes dates · dès {{ \App\Domain\Pricing\Money::mad((int) (\App\Models\Room::query()->published()->min('base_price_cents') ?? 0))->format() }}</a>
+@unless(request()->routeIs('booking.*', 'en.booking.*'))
+<a class="sticky-cta btn btn--primary" href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }} · {{ __('dès') }} {{ \App\Domain\Pricing\Money::mad((int) (\App\Models\Room::query()->published()->min('base_price_cents') ?? 0))->format() }}</a>
 @endunless
 </body>
 </html>

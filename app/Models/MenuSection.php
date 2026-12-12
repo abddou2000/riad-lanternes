@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,6 +17,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class MenuSection extends Model
 {
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['name'];
+
     protected $fillable = ['menu_id', 'name', 'position'];
 
     /** @return BelongsTo<Menu, $this> */

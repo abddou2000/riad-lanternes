@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Domain\Pricing\Money;
 use App\Enums\PriceUnit;
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,7 +34,10 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  */
 class Experience extends Model implements HasMedia
 {
-    use HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
+    use HasFactory, HasTranslations, InteractsWithMedia, LogsActivity, SoftDeletes;
+
+    /** @var list<string> */
+    protected array $translatable = ['title', 'summary', 'description', 'duration_label'];
 
     protected $fillable = [
         'slug', 'title', 'summary', 'description', 'duration_minutes', 'duration_label', 'price_cents', 'price_unit',
