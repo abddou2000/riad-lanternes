@@ -9,6 +9,8 @@ use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\Invoice;
 use App\Support\Settings;
+use Illuminate\Database\DeadlockException;
+use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
@@ -22,15 +24,23 @@ final class IssueInvoice
 
     public function handle(Booking $booking, ?int $userId = null): Invoice
     {
-        for ($attempt = 0; $attempt < 5; $attempt++) {
+        for ($attempt = 0; $attempt < 8; $attempt++) {
             try {
-                return DB::transaction(fn () => $this->issue($booking, $userId));
+                // 3 essais internes : MariaDB peut annuler une des transactions simultanées (verrou mortel), on la rejoue
+                return DB::transaction(fn () => $this->issue($booking, $userId), 3);
             } catch (UniqueConstraintViolationException $e) {
                 if ($existing = Invoice::query()->where('booking_id', $booking->id)->first()) {
                     return $existing; // émise en parallèle
                 }
                 // numéro pris par une autre facture au même instant : on recommence
+            } catch (DeadlockException) {
+                // toujours en conflit : petite pause aléatoire puis nouvel essai
+            } catch (QueryException $e) {
+                if (! in_array($e->errorInfo[1] ?? null, [1213, 1205], true)) { // verrou mortel / attente dépassée
+                    throw $e;
+                }
             }
+            usleep(random_int(5_000, 40_000) * ($attempt + 1));
         }
 
         throw new BookingException('Impossible d\'attribuer un numéro de facture, réessayez.');
@@ -48,8 +58,11 @@ final class IssueInvoice
         }
 
         $year = (int) now()->format('Y');
-        $last = (int) Invoice::query()->where('year', $year)->lockForUpdate()->max('sequence');
+        // une seule ligne verrouillée par année : les émissions simultanées passent l'une après l'autre
+        DB::table('invoice_counters')->insertOrIgnore(['year' => $year, 'last_sequence' => 0]);
+        $last = (int) DB::table('invoice_counters')->where('year', $year)->lockForUpdate()->value('last_sequence');
         $seq = $last + 1;
+        DB::table('invoice_counters')->where('year', $year)->update(['last_sequence' => $seq]);
 
         $lines = [];
         foreach ($b->rooms as $r) {

@@ -56,6 +56,7 @@ trait AssertsInvariants
         foreach (DB::table('invoices')->select('year')->distinct()->pluck('year') as $y) {
             $seq = DB::table('invoices')->where('year', $y)->orderBy('sequence')->pluck('sequence')->map(fn ($v) => (int) $v)->all();
             $this->assertSame(range(1, count($seq)), $seq, "factures {$y}".$ctx);
+            $this->assertSame(count($seq), (int) DB::table('invoice_counters')->where('year', $y)->value('last_sequence'), "compteur de factures {$y}".$ctx);
         }
 
         // 7. On n'encaisse jamais plus que le total.
