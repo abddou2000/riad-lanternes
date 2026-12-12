@@ -35,7 +35,8 @@ Cahier des charges : `cahier-des-charges.md` (dossier projet `sites/riad-lantern
 **164 tests automatiques, 6 997 vérifications, tous réussis** (PHPUnit sur MariaDB réelle) + 5 parcours dans un vrai Chrome.
 
 ```bash
-php artisan test                         # tout
+php artisan config:clear                 # OBLIGATOIRE avant les tests si « optimize » a été lancé
+php artisan test                         # tout (refuse de démarrer hors d'une base *_test)
 php artisan test --testsuite Integration # intégration (base, concurrence, file, planification)
 php artisan test --testsuite Functional  # parcours clients, réception, admin, sécurité
 BASE_URL=http://127.0.0.1:8000 ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run e2e   # navigateur (npx playwright install chromium)
