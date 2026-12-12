@@ -13,10 +13,12 @@ use App\Filament\Resources\Reviews\Pages\CreateReview;
 use App\Filament\Resources\Rooms\Pages\CreateRoom;
 use App\Filament\Resources\Rooms\Pages\EditRoom;
 use App\Models\Experience;
+use App\Models\ExperienceBooking;
 use App\Models\Faq;
 use App\Models\Room;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -79,9 +81,9 @@ class ContentManagementTest extends TestCase
         $x = Experience::query()->where('slug', 'atelier-zellige')->firstOrFail();
         Livewire::test(EditExperience::class, ['record' => $x->getRouteKey()])->fillForm(['is_bookable_alone' => false])->call('save')->assertHasNoFormErrors();
         $this->get('/experiences/atelier-zellige')->assertOk()->assertDontSee('name="people"', false);
-        $this->post('/experiences/atelier-zellige', ['idempotency_key' => (string) \Illuminate\Support\Str::uuid(), 'date' => today()->addDays(9)->toDateString(), 'people' => 2,
+        $this->post('/experiences/atelier-zellige', ['idempotency_key' => (string) Str::uuid(), 'date' => today()->addDays(9)->toDateString(), 'people' => 2,
             'first_name' => 'A', 'last_name' => 'B', 'email' => 'a@example.com', 'phone' => '+212600000000', 'accept' => '1'])->assertSessionHasErrors('date');
-        $this->assertSame(0, \App\Models\ExperienceBooking::query()->count());
+        $this->assertSame(0, ExperienceBooking::query()->count());
 
         Livewire::test(EditExperience::class, ['record' => $x->getRouteKey()])->fillForm(['is_published' => false])->call('save')->assertHasNoFormErrors();
         $this->get('/experiences/atelier-zellige')->assertNotFound();

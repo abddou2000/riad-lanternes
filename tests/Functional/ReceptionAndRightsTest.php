@@ -4,8 +4,8 @@ namespace Tests\Functional;
 
 use App\Actions\Billing\IssueInvoice;
 use App\Enums\BookingStatus;
-use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Filament\Resources\Bookings\BookingResource;
+use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Filament\Resources\Guests\GuestResource;
 use App\Models\Booking;
 use App\Models\BookingStatusHistory;

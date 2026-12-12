@@ -19,10 +19,12 @@ use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\Room;
 use App\Models\RoomBlock;
+use App\Models\RoomNight;
 use App\Models\RoomUnit;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\AssertsInvariants;
 use Tests\TestCase;
 
@@ -41,7 +43,7 @@ class RandomizedOperationsTest extends TestCase
     }
 
     /** @dataProvider seeds */
-    #[\PHPUnit\Framework\Attributes\DataProvider('seeds')]
+    #[DataProvider('seeds')]
     public function test_random_operation_sequences_keep_the_database_consistent(int $seed): void
     {
         Notification::fake();
@@ -164,7 +166,7 @@ class RandomizedOperationsTest extends TestCase
             for ($d = 1; $d <= 40; $d += 3) {
                 $day = CarbonImmutable::today()->addDays($d);
                 $period = new StayPeriod($day, $day->addDay());
-                $taken = \App\Models\RoomNight::query()->whereIn('room_unit_id', $room->units()->pluck('id'))->whereDate('night', $day->toDateString())->count();
+                $taken = RoomNight::query()->whereIn('room_unit_id', $room->units()->pluck('id'))->whereDate('night', $day->toDateString())->count();
                 $this->assertSame($room->units()->where('status', 'active')->count() - $taken, $svc->freeUnits($room, $period)->count(), "dispo {$room->id} {$day->toDateString()}");
             }
         }
