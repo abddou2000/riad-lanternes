@@ -28,6 +28,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property int $price_cents
  * @property PriceUnit $price_unit
  * @property int|null $max_people
+ * @property int|null $daily_capacity
+ * @property bool $is_bookable_alone
  * @property bool $is_bookable_as_extra
  * @property bool $is_published
  * @property int $position
@@ -41,7 +43,7 @@ class Experience extends Model implements HasMedia
 
     protected $fillable = [
         'slug', 'title', 'summary', 'description', 'duration_minutes', 'duration_label', 'price_cents', 'price_unit',
-        'max_people', 'is_bookable_as_extra', 'is_published', 'position',
+        'max_people', 'daily_capacity', 'is_bookable_as_extra', 'is_bookable_alone', 'is_published', 'position',
     ];
 
     protected function casts(): array
@@ -50,6 +52,8 @@ class Experience extends Model implements HasMedia
             'price_unit' => PriceUnit::class,
             'is_bookable_as_extra' => 'boolean',
             'is_published' => 'boolean',
+            'is_bookable_alone' => 'boolean',
+            'daily_capacity' => 'integer',
             'price_cents' => 'integer',
             'duration_minutes' => 'integer',
             'position' => 'integer',

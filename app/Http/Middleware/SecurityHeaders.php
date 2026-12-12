@@ -26,10 +26,10 @@ final class SecurityHeaders
         if ($request->isSecure()) {
             $h->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
-        if ($request->is('reservation/*', 'reserver*', 'en/booking/*', 'en/book*', 'admin*')) {
+        if ($request->is('reservation/*', 'reserver*', 'en/booking/*', 'en/book*', 'experience/*', 'en/experience-booking/*', 'admin*')) {
             $h->set('Cache-Control', 'no-store, private');
         }
-        if ($request->is('reservation/*', 'en/booking/*')) {
+        if ($request->is('reservation/*', 'en/booking/*', 'experience/*', 'en/experience-booking/*')) {
             $h->set('X-Robots-Tag', 'noindex, nofollow');
         }
 

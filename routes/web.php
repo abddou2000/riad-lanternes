@@ -20,6 +20,8 @@ $site = function (array $p): void {
     Route::get($p['table'], [PageController::class, 'table'])->name('table');
     Route::get('/experiences', [ExperienceController::class, 'index'])->name('experiences.index');
     Route::get('/experiences/{experience:slug}', [ExperienceController::class, 'show'])->name('experiences.show');
+    Route::post('/experiences/{experience:slug}', [ExperienceController::class, 'book'])->middleware('throttle:booking')->name('experiences.book');
+    Route::get($p['xbooking'].'/{reference}', [ExperienceController::class, 'booking'])->name('experience-booking.show');
     Route::get($p['explore'], [PageController::class, 'explore'])->name('explore');
     Route::get($p['infos'], [PageController::class, 'infos'])->name('infos');
     Route::get($p['legal'], [PageController::class, 'legal'])->name('legal');
@@ -35,13 +37,13 @@ $site = function (array $p): void {
 Route::middleware('locale:fr')->group(fn () => $site([
     'rooms' => '/chambres', 'table' => '/table', 'explore' => '/explorer', 'infos' => '/infos',
     'legal' => '/mentions-legales', 'privacy' => '/confidentialite',
-    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation', 'print' => 'imprimer',
+    'book' => '/reserver', 'details' => '/coordonnees', 'booking' => '/reservation', 'print' => 'imprimer', 'xbooking' => '/experience',
 ]));
 
 Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $site([
     'rooms' => '/rooms', 'table' => '/dining', 'explore' => '/explore', 'infos' => '/info',
     'legal' => '/legal-notice', 'privacy' => '/privacy',
-    'book' => '/book', 'details' => '/details', 'booking' => '/booking', 'print' => 'print',
+    'book' => '/book', 'details' => '/details', 'booking' => '/booking', 'print' => 'print', 'xbooking' => '/experience-booking',
 ]));
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

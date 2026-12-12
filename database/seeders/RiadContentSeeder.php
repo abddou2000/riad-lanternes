@@ -80,7 +80,7 @@ class RiadContentSeeder extends Seeder
         foreach ($items as $pos => [$slug, $title, $min, $label, $price, $unit, $desc, $img]) {
             $e = Experience::query()->updateOrCreate(['slug' => $slug], [
                 'title' => $title, 'summary' => $desc, 'description' => $desc, 'duration_minutes' => $min, 'duration_label' => $label,
-                'price_cents' => $price, 'price_unit' => $unit, 'is_bookable_as_extra' => true, 'is_published' => true, 'position' => $pos,
+                'price_cents' => $price, 'price_unit' => $unit, 'is_bookable_as_extra' => true, 'is_bookable_alone' => $slug !== 'diner-sur-la-terrasse', 'is_published' => true, 'position' => $pos,
             ]);
             if (! $e->hasMedia('photo')) {
                 $e->addMedia(public_path(self::IMG.$img.'.webp'))->preservingOriginal()->toMediaCollection('photo');

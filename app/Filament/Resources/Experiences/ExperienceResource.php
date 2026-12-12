@@ -65,6 +65,9 @@ class ExperienceResource extends Resource
                 Select::make('price_unit')->label('Unité')->options(PriceUnit::options())->required()->default(PriceUnit::PerPerson->value),
                 TextInput::make('max_people')->label('Personnes max')->numeric()->integer()->minValue(1),
                 Toggle::make('is_bookable_as_extra')->label('Proposée en option à la réservation')->default(true)->columnSpan(2),
+                Toggle::make('is_bookable_alone')->label('Réservable seule (sans séjour)')->default(false)->columnSpan(2)->live(),
+                TextInput::make('daily_capacity')->label('Places par jour')->numeric()->integer()->minValue(1)->suffix('pers.')
+                    ->helperText('Vide = pas de limite.')->visible(fn ($get) => (bool) $get('is_bookable_alone'))->columnSpan(2),
             ]),
             Fields::english([
                 'title' => ['Titre', 'text', 160], 'duration_label' => ['Durée (texte libre)', 'text', 40],
