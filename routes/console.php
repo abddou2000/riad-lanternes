@@ -13,3 +13,6 @@ Schedule::call(fn () => app(ExpirePendingBookings::class)->handle())
 Schedule::command('queue:work --stop-when-empty --tries=3 --max-time=50')
     ->everyMinute()
     ->withoutOverlapping();
+
+// Calendriers Airbnb / Booking.com : import toutes les 15 minutes.
+Schedule::command('ical:sync')->everyFifteenMinutes()->withoutOverlapping();

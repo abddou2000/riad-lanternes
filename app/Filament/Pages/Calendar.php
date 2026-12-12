@@ -89,7 +89,7 @@ class Calendar extends Page
             ->values();
 
         $nights = RoomNight::query()
-            ->with(['bookingRoom.booking.guest', 'block'])
+            ->with(['bookingRoom.booking.guest', 'block.feed'])
             ->whereBetween('night', [$from->toDateString(), $to->toDateString()])
             ->get();
 
@@ -114,9 +114,9 @@ class Calendar extends Page
             } else {
                 $cells[$night->room_unit_id][$day] = [
                     'type' => 'block',
-                    'label' => 'Fermé',
+                    'label' => $night->block?->feed !== null ? $night->block->feed->name : 'Fermé',
                     'url' => null,
-                    'color' => '#9f1239',
+                    'color' => $night->block?->feed !== null ? '#7c3aed' : '#9f1239',
                     'title' => 'Blocage : '.($night->block?->reason ?? ''),
                 ];
             }

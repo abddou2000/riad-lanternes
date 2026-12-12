@@ -14,6 +14,7 @@
             <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#16a34a;border-radius:2px"></i> Confirmée</span>
             <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#2563eb;border-radius:2px"></i> Client présent</span>
             <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#6b7280;border-radius:2px"></i> Terminée</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#7c3aed;border-radius:2px"></i> Airbnb / Booking</span>
             <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#9f1239;border-radius:2px"></i> Fermée</span>
         </span>
     </div>

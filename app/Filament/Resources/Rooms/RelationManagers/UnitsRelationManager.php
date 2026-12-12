@@ -53,6 +53,9 @@ class UnitsRelationManager extends RelationManager
                         UnitStatus::Active => 'success', UnitStatus::Maintenance => 'warning', UnitStatus::Retired => 'gray'
                     }),
                 TextColumn::make('notes')->label('Note')->limit(40),
+                TextColumn::make('ical')->label('Lien calendrier (iCal)')->state(fn (RoomUnit $record) => 'Copier le lien')
+                    ->copyable()->copyableState(fn (RoomUnit $record) => $record->icalUrl())->color('primary')
+                    ->tooltip('Toutes les nuits occupées de cette unité, à coller dans Airbnb / Booking.com'),
             ])
             ->headerActions([CreateAction::make()->label('Ajouter une unité')])
             ->recordActions([

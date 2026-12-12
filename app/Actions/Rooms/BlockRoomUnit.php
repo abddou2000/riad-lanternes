@@ -17,16 +17,18 @@ use Illuminate\Support\Facades\DB;
  */
 final class BlockRoomUnit
 {
-    public function handle(RoomUnit $unit, StayPeriod $period, ?string $reason = null, ?int $userId = null): RoomBlock
+    public function handle(RoomUnit $unit, StayPeriod $period, ?string $reason = null, ?int $userId = null, ?int $feedId = null, ?string $externalUid = null): RoomBlock
     {
         try {
-            return DB::transaction(function () use ($unit, $period, $reason, $userId): RoomBlock {
+            return DB::transaction(function () use ($unit, $period, $reason, $userId, $feedId, $externalUid): RoomBlock {
                 $block = RoomBlock::query()->create([
                     'room_unit_id' => $unit->id,
                     'starts_on' => $period->checkIn,
                     'ends_on' => $period->checkOut,
                     'reason' => $reason,
                     'created_by' => $userId,
+                    'ical_feed_id' => $feedId,
+                    'external_uid' => $externalUid,
                 ]);
                 RoomNight::query()->insert(array_map(fn (string $d) => [
                     'room_unit_id' => $unit->id, 'night' => $d, 'booking_room_id' => null,

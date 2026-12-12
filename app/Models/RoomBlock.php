@@ -19,13 +19,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable $ends_on
  * @property string|null $reason
  * @property int|null $created_by
+ * @property int|null $ical_feed_id
+ * @property string|null $external_uid
+ * @property-read IcalFeed|null $feed
  * @property-read RoomUnit $unit
  */
 class RoomBlock extends Model
 {
     use LogsActivity;
 
-    protected $fillable = ['room_unit_id', 'starts_on', 'ends_on', 'reason', 'created_by'];
+    protected $fillable = ['room_unit_id', 'starts_on', 'ends_on', 'reason', 'created_by', 'ical_feed_id', 'external_uid'];
 
     protected function casts(): array
     {
@@ -36,6 +39,12 @@ class RoomBlock extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(RoomUnit::class, 'room_unit_id');
+    }
+
+    /** @return BelongsTo<IcalFeed, $this> */
+    public function feed(): BelongsTo
+    {
+        return $this->belongsTo(IcalFeed::class, 'ical_feed_id');
     }
 
     /** @return HasMany<RoomNight, $this> */
