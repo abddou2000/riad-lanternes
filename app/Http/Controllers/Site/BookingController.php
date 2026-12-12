@@ -122,7 +122,7 @@ final class BookingController extends Controller
     public function show(Request $request, string $reference): View
     {
         $booking = Booking::query()->where('reference', $reference)->with(['guest', 'rooms', 'extras'])->firstOrFail();
-        abort_unless(hash_equals($booking->public_token, (string) $request->query('t')), 404);
+        abort_unless(is_string($t = $request->query('t')) && hash_equals($booking->public_token, $t), 404);
 
         return view('pages.booking.show', ['booking' => $booking]);
     }

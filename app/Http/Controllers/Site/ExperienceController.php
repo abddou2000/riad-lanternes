@@ -54,7 +54,7 @@ final class ExperienceController extends Controller
     public function booking(Request $request, string $reference): View
     {
         $b = ExperienceBooking::query()->where('reference', $reference)->with(['guest', 'experience'])->firstOrFail();
-        abort_unless(hash_equals($b->public_token, (string) $request->query('t')), 404);
+        abort_unless(is_string($t = $request->query('t')) && hash_equals($b->public_token, $t), 404);
 
         return view('pages.experiences.booking', ['booking' => $b]);
     }

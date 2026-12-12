@@ -29,7 +29,7 @@ final class PrintController extends Controller
     public function confirmation(Request $request, string $reference): View
     {
         $booking = Booking::query()->where('reference', $reference)->with(['guest', 'rooms', 'extras'])->firstOrFail();
-        abort_unless(hash_equals($booking->public_token, (string) $request->query('t')), 404);
+        abort_unless(is_string($t = $request->query('t')) && hash_equals($booking->public_token, $t), 404);
 
         return view('print.confirmation', ['booking' => $booking]);
     }

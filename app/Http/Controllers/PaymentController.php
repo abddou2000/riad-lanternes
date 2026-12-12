@@ -24,7 +24,7 @@ final class PaymentController extends Controller
     public function start(Request $request, string $reference, PaymentService $service): View|RedirectResponse
     {
         $booking = Booking::query()->where('reference', $reference)->with('guest')->firstOrFail();
-        abort_unless(hash_equals($booking->public_token, (string) $request->query('t')), 404);
+        abort_unless(is_string($t = $request->query('t')) && hash_equals($booking->public_token, $t), 404);
         $back = lroute('booking.show', ['reference' => $booking->reference, 't' => $booking->public_token]);
         if (! $service->canPay($booking)) {
             return redirect()->to($back);
