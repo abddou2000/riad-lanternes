@@ -12,9 +12,13 @@ Cahier des charges : `cahier-des-charges.md` (dossier projet `sites/riad-lantern
 | 3 | Admin Filament (FR), rôles Admin / Réception, réglages, tableau de bord | ✅ |
 | 4 | Schéma BDD : 20 tables, FK, `CHECK`, `UNIQUE`, seeders du thème | ✅ |
 | 5 | Moteur de réservation transactionnel, expiration, changement de dates, blocages | ✅ |
-| 6–9 | Calendrier visuel, exports CSV, e-mails de confirmation/annulation, tests navigateur, mise en ligne | à faire |
+| 6 | **Planning** chambres × jours (admin → Réservations → Planning) | ✅ |
+| 7 | E-mails au client : confirmée, annulée, expirée, dates modifiées (envoyés seulement après succès) | ✅ |
+| 8 | Changer l'unité d'une réservation, **exports Excel/CSV** (réservations, clients), **journal d'activité** | ✅ |
+| 9 | QA : tests navigateur sans erreur JS, en-têtes de sécurité, `sitemap.xml` / `robots.txt`, guide admin, sauvegardes | ✅ |
+| — | Mise en ligne Hostinger | attend l'accord du client |
 
-68 tests automatiques (PHPUnit sur MariaDB réelle), dont 2 tests de **concurrence** :
+83 tests automatiques (PHPUnit sur MariaDB réelle), dont 2 tests de **concurrence** :
 6 à 8 processus réservent la même chambre au même moment → une seule réservation par unité passe.
 
 ## Garanties anti-bug de la base
@@ -53,3 +57,14 @@ php artisan test                # base de test : lanternes_test (phpunit.xml)
 - Liste réelle des chambres, prix et **nombre d'unités** par chambre → **Chambres**.
 - Menus et prix (le déjeuner est un exemple) → **Menus**.
 - Avis : ceux du thème sont des exemples → **Avis**.
+
+## Sauvegardes (production)
+
+- Base : `mysqldump --single-transaction --routines lanternes | gzip > backup-$(date +%F).sql.gz` chaque nuit (cron Hostinger), garder 30 jours, copier hors serveur (Google Drive / autre).
+- Photos : sauvegarder `storage/app/public` (photos des chambres envoyées depuis l'admin).
+- Test de restauration au moins une fois par trimestre sur une base vide (`gunzip < backup.sql.gz | mysql lanternes_restore`).
+- Le fichier `.env` (clés, mots de passe) se garde à part, jamais dans Git.
+
+## Guide
+
+Guide d'utilisation de l'admin pour la réception : `GUIDE-ADMIN.md`.

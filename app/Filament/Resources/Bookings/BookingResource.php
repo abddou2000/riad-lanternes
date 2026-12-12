@@ -90,7 +90,7 @@ class BookingResource extends Resource
                 ]),
             ]),
             Section::make('Chambres et montant')->columnSpanFull()->schema([
-                RepeatableEntry::make('rooms')->label('')->columns(4)->schema([
+                RepeatableEntry::make('rooms')->hiddenLabel()->columns(4)->schema([
                     TextEntry::make('room_name')->label('Chambre'),
                     TextEntry::make('unit.code')->label('Unité'),
                     TextEntry::make('nights')->label('Nuits'),
@@ -105,7 +105,7 @@ class BookingResource extends Resource
                 TextEntry::make('total_cents')->label('Total du séjour')->formatStateUsing(fn (int $state) => self::money($state))->size('lg')->weight('bold'),
             ]),
             Section::make('Historique')->columnSpanFull()->collapsed()->schema([
-                RepeatableEntry::make('history')->label('')->columns(4)->schema([
+                RepeatableEntry::make('history')->hiddenLabel()->columns(4)->schema([
                     TextEntry::make('created_at')->label('Date')->dateTime('d/m/Y H:i'),
                     TextEntry::make('to_status')->label('Statut')->formatStateUsing(fn (BookingStatus $state) => $state->label()),
                     TextEntry::make('user.name')->label('Par')->placeholder('Système / client'),
