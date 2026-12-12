@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Actions\Booking\ExpirePendingBookings;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Demandes non confirmées à temps : expiration + libération des nuits (cron Hostinger : php artisan schedule:run chaque minute).
+Schedule::call(fn () => app(ExpirePendingBookings::class)->handle())
+    ->name('bookings:expire')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();
