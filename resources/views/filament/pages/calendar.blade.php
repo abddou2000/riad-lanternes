@@ -2,8 +2,19 @@
     $days = $this->days();
     ['units' => $units, 'cells' => $cells] = $this->grid();
     $todayStr = now()->toDateString();
+    $dayKeys = array_map(fn ($d) => $d->toDateString(), $days);
 @endphp
 <x-filament-panels::page>
+    {{-- styles communs une seule fois (au lieu de les répéter dans chaque case : page 3x plus légère) --}}
+    <style>
+        .pl-cell{padding:2px;text-align:center}
+        .pl-cell>a,.pl-cell>span{display:block;border-radius:4px;padding:.3rem .15rem}
+        .pl-cell>a{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:3.4rem}
+        .pl-cell>span.b{color:#fff}
+        .pl-cell>span.e{opacity:.25}
+        .pl-row{border-top:1px solid rgba(127,127,127,.2)}
+        .pl-unit{position:sticky;left:0;text-align:left;padding:.4rem .5rem;font-weight:500;background:var(--gray-50,#f9fafb);color:#111}
+    </style>
     <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
         <x-filament::button color="gray" size="sm" wire:click="shift(-7)" icon="heroicon-m-chevron-left">7 jours</x-filament::button>
         <x-filament::button color="gray" size="sm" wire:click="today">Aujourd'hui</x-filament::button>
@@ -33,24 +44,14 @@
             </thead>
             <tbody>
                 @forelse ($units as $unit)
-                    <tr style="border-top:1px solid rgba(127,127,127,.2)">
-                        <th style="position:sticky;left:0;text-align:left;padding:.4rem .5rem;font-weight:500;background:var(--gray-50,#f9fafb);color:#111">
+                    <tr class="pl-row">
+                        <th class="pl-unit">
                             {{ $unit->room?->name ?? '—' }} <span style="opacity:.6">· {{ $unit->code }}</span>
                             @if ($unit->status->value !== 'active')<br><span style="color:#b45309">{{ $unit->status->label() }}</span>@endif
                         </th>
-                        @foreach ($days as $d)
-                            @php $c = $cells[$unit->id][$d->toDateString()] ?? null; @endphp
-                            <td style="padding:2px;text-align:center">
-                                @if ($c)
-                                    @if ($c['url'])
-                                        <a href="{{ $c['url'] }}" title="{{ $c['title'] }}" style="display:block;background:{{ $c['color'] }};color:#fff;border-radius:4px;padding:.3rem .15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:3.4rem">{{ $c['label'] }}</a>
-                                    @else
-                                        <span title="{{ $c['title'] }}" style="display:block;background:{{ $c['color'] }};color:#fff;border-radius:4px;padding:.3rem .15rem">{{ $c['label'] }}</span>
-                                    @endif
-                                @else
-                                    <span style="display:block;padding:.3rem .15rem;opacity:.25">·</span>
-                                @endif
-                            </td>
+                        @foreach ($dayKeys as $dk)
+                            @php $c = $cells[$unit->id][$dk] ?? null; @endphp
+                            <td class="pl-cell">@if ($c)@if ($c['url'])<a href="{{ $c['url'] }}" title="{{ $c['title'] }}" style="background:{{ $c['color'] }}">{{ $c['label'] }}</a>@else<span class="b" title="{{ $c['title'] }}" style="background:{{ $c['color'] }}">{{ $c['label'] }}</span>@endif @else<span class="e">·</span>@endif</td>
                         @endforeach
                     </tr>
                 @empty

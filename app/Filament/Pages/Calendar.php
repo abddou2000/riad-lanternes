@@ -94,6 +94,7 @@ class Calendar extends Page
             ->get();
 
         $cells = [];
+        $urls = []; // une URL par réservation (pas une par nuit)
         foreach ($nights as $night) {
             $day = $night->night->toDateString();
             if ($night->bookingRoom !== null) {
@@ -102,7 +103,7 @@ class Calendar extends Page
                 $cells[$night->room_unit_id][$day] = [
                     'type' => 'booking',
                     'label' => $booking->guest->last_name,
-                    'url' => BookingResource::getUrl('view', ['record' => $booking]),
+                    'url' => $urls[$booking->id] ??= BookingResource::getUrl('view', ['record' => $booking]),
                     'color' => match ($status) {
                         BookingStatus::Pending => '#f59e0b',
                         BookingStatus::Confirmed => '#16a34a',

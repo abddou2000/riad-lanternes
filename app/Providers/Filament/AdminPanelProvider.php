@@ -38,7 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseTransactions()
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             // navigation sans rechargement complet (CSS/JS gardés en mémoire)
-            ->spa()
+            ->spa(hasPrefetching: true) // la page suivante se prépare au survol du menu
             ->spaUrlExceptions(fn (): array => [url('/admin/factures/*')])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

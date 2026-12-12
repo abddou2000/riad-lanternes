@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Support\Settings;
 use Carbon\CarbonImmutable;
+use Filament\Tables\Table;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -25,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Dates immuables partout : pas d'effet de bord sur les dates de séjour.
         Date::use(CarbonImmutable::class);
+
+        // Recherche dans les tableaux de l'admin : réponse 250 ms après la frappe (500 ms par défaut).
+        Table::configureUsing(fn (Table $table) => $table->searchDebounce('250ms'));
 
         // Hors production : lazy loading (N+1), attributs inconnus et affectation silencieuse = exception.
         Model::shouldBeStrict(! $this->app->isProduction());
