@@ -38,13 +38,15 @@ final class BookingController extends Controller
         $period = $request->period();
         $results = collect();
         if ($period !== null) {
-            $results = $this->availability->availableRooms($period, $request->adults(), $request->children())
-                ->load(['media', 'activeUnits'])
-                ->map(fn (Room $room) => [
-                    'room' => $room,
-                    'quote' => $this->pricing->quote($room, $period),
-                    'left' => $this->availability->freeUnits($room, $period)->count(),
-                ]);
+            $rooms = $this->availability->availableRooms($period, $request->adults(), $request->children())->load(['media', 'activeUnits']);
+            // 2 requêtes pour toutes les chambres (au lieu de 2 par chambre)
+            $quotes = $this->pricing->quoteMany($rooms, $period);
+            $left = $this->availability->freeUnitCounts($rooms->modelKeys(), $period);
+            $results = $rooms->map(fn (Room $room) => [
+                'room' => $room,
+                'quote' => $quotes[$room->id],
+                'left' => $left[$room->id] ?? 0,
+            ]);
             $wanted = $request->validated('room');
             if ($wanted) {
                 $results = $results->sortBy(fn (array $r) => $r['room']->slug === $wanted ? 0 : 1)->values();

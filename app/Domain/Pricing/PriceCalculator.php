@@ -7,15 +7,17 @@ namespace App\Domain\Pricing;
 use App\Domain\Availability\StayPeriod;
 use App\Models\Room;
 use App\Models\RoomRate;
+use Illuminate\Support\Collection;
 
 /**
  * Calcule le prix côté serveur, nuit par nuit : tarif saisonnier s'il couvre la nuit, sinon prix de base.
  */
 final class PriceCalculator
 {
-    public function quote(Room $room, StayPeriod $period): Quote
+    /** @param Collection<int, RoomRate>|null $rates tarifs déjà chargés (évite une requête par chambre) */
+    public function quote(Room $room, StayPeriod $period, ?Collection $rates = null): Quote
     {
-        $rates = RoomRate::query()
+        $rates ??= RoomRate::query()
             ->where('room_id', $room->id)
             ->where('starts_on', '<', $period->checkOut->toDateString())
             ->where('ends_on', '>', $period->checkIn->toDateString())
@@ -33,5 +35,25 @@ final class PriceCalculator
         }
 
         return new Quote($prices, $minNights);
+    }
+
+    /**
+     * Devis de plusieurs chambres en une seule requête.
+     *
+     * @param  iterable<Room>  $rooms
+     * @return array<int, Quote> room_id => devis
+     */
+    public function quoteMany(iterable $rooms, StayPeriod $period): array
+    {
+        $rooms = collect($rooms);
+        $all = RoomRate::query()
+            ->whereIn('room_id', $rooms->pluck('id'))
+            ->where('starts_on', '<', $period->checkOut->toDateString())
+            ->where('ends_on', '>', $period->checkIn->toDateString())
+            ->orderBy('starts_on')
+            ->get()
+            ->groupBy('room_id');
+
+        return $rooms->mapWithKeys(fn (Room $r) => [$r->id => $this->quote($r, $period, $all->get($r->id, collect()))])->all();
     }
 }

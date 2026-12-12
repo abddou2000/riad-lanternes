@@ -36,6 +36,27 @@ final class AvailabilityService
             ->get();
     }
 
+    /**
+     * Nombre d'unités libres par chambre, en une requête.
+     *
+     * @param  list<int>  $roomIds
+     * @return array<int, int> room_id => unités libres
+     */
+    public function freeUnitCounts(array $roomIds, StayPeriod $period): array
+    {
+        return RoomUnit::query()
+            ->whereIn('room_id', $roomIds)
+            ->where('status', UnitStatus::Active->value)
+            ->whereDoesntHave('nights', fn (Builder $q) => $q
+                ->where('night', '>=', $period->checkIn->toDateString())
+                ->where('night', '<', $period->checkOut->toDateString()))
+            ->selectRaw('room_id, COUNT(*) as c')
+            ->groupBy('room_id')
+            ->pluck('c', 'room_id')
+            ->map(fn ($c) => (int) $c)
+            ->all();
+    }
+
     public function isAvailable(Room $room, StayPeriod $period): bool
     {
         return $this->freeUnits($room, $period)->isNotEmpty();

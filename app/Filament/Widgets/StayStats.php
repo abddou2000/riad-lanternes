@@ -16,6 +16,9 @@ class StayStats extends StatsOverviewWidget
 {
     protected static ?int $sort = 1;
 
+    // affiché directement avec la page : évite un aller-retour serveur par widget
+    protected static ?bool $isLazyLoaded = false;
+
     protected function getStats(): array
     {
         $today = today()->toDateString();

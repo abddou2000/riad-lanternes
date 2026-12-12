@@ -41,6 +41,10 @@ php artisan test --testsuite Functional  # parcours clients, réception, admin, 
 BASE_URL=http://127.0.0.1:8000 ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run e2e   # navigateur (npx playwright install chromium)
 ```
 
+Sprints vitesse (P1-P3) : page « Réserver » de 17 à 5 requêtes SQL, tableau de bord en un seul appel,
+admin en navigation sans rechargement (mode SPA), index ajoutés, liste « Demandes à confirmer » paginée,
+et un test `PerformanceBudgetTest` qui échoue si une page dépasse son budget de requêtes ou de poids.
+
 Bugs trouvés par les sprints de tests et corrigés : pages de réservation inutilisables sur téléphone
 (grille forcée en ligne), lien de réservation trafiqué → erreur 500 au lieu de « introuvable »,
 suppression groupée des clients possible en théorie (fermée).
@@ -74,6 +78,8 @@ php artisan test                # base de test : lanternes_test (phpunit.xml)
 - Racine web → dossier `public/`. Lancer `php artisan storage:link`.
 - Cron chaque minute : `php /chemin/artisan schedule:run` (expiration des demandes + envoi des e-mails).
 - `APP_ENV=production`, `APP_DEBUG=false`. Les commandes destructrices (`migrate:fresh`) sont bloquées en production.
+- **Vitesse** (à chaque mise en ligne) : `composer install --no-dev -o`, `php artisan optimize`, `php artisan filament:optimize`.
+  OPcache doit être actif (c'est le cas par défaut chez Hostinger). Après un changement du `.env` : relancer `php artisan optimize`.
 - Le même cron lance aussi `ical:sync` (Airbnb / Booking.com) toutes les 15 minutes.
 
 ## Paiement en ligne (optionnel)

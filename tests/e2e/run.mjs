@@ -113,8 +113,8 @@ await scenario('Réception : connexion, confirmer la demande, la voir au plannin
   await p.click('button[type=submit]');
   await p.waitForURL('**/admin');
   await p.goto(BASE + '/admin/bookings');
-  await p.fill('input[type=search]', refs.fr);
-  await p.waitForTimeout(1200);
+  // champ de recherche du tableau (pas la recherche globale en haut)
+  await p.locator('.fi-ta input[type=search]').fill(refs.fr);
   await p.locator('table tbody tr', { hasText: refs.fr }).first().click();
   await p.waitForURL('**/admin/bookings/*');
   await p.getByRole('button', { name: 'Confirmer' }).first().click();

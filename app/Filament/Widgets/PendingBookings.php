@@ -16,6 +16,9 @@ class PendingBookings extends TableWidget
 {
     protected static ?int $sort = 2;
 
+    // affiché directement avec la page : évite un aller-retour serveur par widget
+    protected static ?bool $isLazyLoaded = false;
+
     protected int|string|array $columnSpan = 'full';
 
     protected static ?string $heading = 'Demandes à confirmer';
@@ -25,7 +28,7 @@ class PendingBookings extends TableWidget
         return $table
             ->query(Booking::query()->where('status', BookingStatus::Pending->value)->with(['guest', 'rooms'])->orderBy('expires_at'))
             ->emptyStateHeading('Aucune demande en attente')
-            ->paginated(false)
+            ->paginated([5, 10, 25])->defaultPaginationPageOption(5) // jamais toute la liste d'un coup
             ->columns([
                 TextColumn::make('reference')->label('Réf.')->weight('bold'),
                 TextColumn::make('guest')->label('Client')->state(fn (Booking $b) => $b->guest->full_name),
