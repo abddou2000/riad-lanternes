@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Typographie v2 (2026-12-13) — remplace Gloock + Hanken Grotesk, jugées « IA ».
+   Titres : Marcellus — capitales romaines gravées, comme les inscriptions
+   sculptées au-dessus des portes de la médina.
+   Texte : Jost — géométrique années 30, comme la maison de 1932.
+   Arabe (noms des chambres, repas) : Aref Ruqaa — calligraphie ruqʿa.
+   ========================================================================== */
+:root{--fd:"Marcellus","Trajan Pro",Georgia,serif;--fb:"Jost","Futura","Century Gothic",system-ui,sans-serif;--far:"Aref Ruqaa","Amiri",serif}
+body{font-weight:400;letter-spacing:.005em}
+h1,h2,h3{letter-spacing:0;text-wrap:balance;font-kerning:normal}
+h1{line-height:1.02}
+p{text-wrap:pretty}
+.kick,.p-hero .crumbs{letter-spacing:.22em}
+.btn{font-weight:500;letter-spacing:.04em}
+.stats b,.r-price,.price{font-variant-numeric:lining-nums tabular-nums}
+:lang(ar),.rc .rc-ar,.meal .m-ar{font-family:var(--far)!important;letter-spacing:0!important;font-weight:700}
+.rc .rc-ar{font-size:3.4rem;line-height:1.2}
+.meal .m-ar{font-size:3.4rem;line-height:1.2}
+/* Nom du riad : inscription en capitales espacées */
+.site-header .brand{text-transform:uppercase;letter-spacing:.2em;font-size:1rem}
+.site-footer .ft-brand{text-transform:uppercase;letter-spacing:.14em;font-size:1.6rem}
+.kick:lang(ar){font-size:2.4rem!important;line-height:1.2;text-transform:none}

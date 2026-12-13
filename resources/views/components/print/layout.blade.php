@@ -8,11 +8,11 @@
 <style>
   :root{--ink:#14110f;--mut:#6b625a;--acc:#b5562e;--line:#e4ddd3}
   *{box-sizing:border-box}
-  body{margin:0;background:#f4eee2;color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{margin:0;background:#f4eee2;color:var(--ink);font:15px/1.5 Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
   .sheet{max-width:820px;margin:32px auto;background:#fff;padding:56px 60px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
   header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
-  h1{font:400 2rem Gloock,Georgia,serif;margin:0 0 4px}
-  .brand{font:400 1.5rem Gloock,Georgia,serif;margin:0}
+  h1{font:400 2rem Marcellus,Georgia,serif;margin:0 0 4px}
+  .brand{font:400 1.5rem Marcellus,Georgia,serif;margin:0}
   .mut{color:var(--mut)} .acc{color:var(--acc)} small{font-size:.82rem}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
   .grid h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
