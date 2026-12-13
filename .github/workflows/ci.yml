@@ -51,3 +51,5 @@ jobs:
           npx playwright install --with-deps chromium
           sleep 3
           BASE_URL=http://127.0.0.1:8000 npm run e2e
+          sleep 61 # anti-spam : 6 demandes par minute
+          BASE_URL=http://127.0.0.1:8000 npm run e2e:plus

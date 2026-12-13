@@ -19,6 +19,7 @@ use App\Models\Booking;
 use App\Models\Experience;
 use App\Models\Room;
 use App\Models\RoomNight;
+use App\Support\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\BuildsBookings;
@@ -59,6 +60,35 @@ class BookingEngineTest extends TestCase
         $this->book($room, $this->future(10), $this->future(13));
         $b = $this->book($room, $this->future(13), $this->future(15));
         $this->assertSame(BookingStatus::Pending, $b->status);
+    }
+
+    public function test_back_to_back_works_when_the_later_stay_is_booked_first(): void
+    {
+        $room = Room::factory()->withUnits(1)->create();
+        $this->book($room, $this->future(13), $this->future(15));
+        $b = $this->book($room, $this->future(10), $this->future(13));
+        $this->assertSame(BookingStatus::Pending, $b->status);
+        $this->assertTrue(app(AvailabilityService::class)->isAvailable($room, new StayPeriod($this->future(15), $this->future(16))));
+    }
+
+    public function test_search_respects_adult_and_total_capacity_exactly(): void
+    {
+        $family = Room::factory()->withUnits(1)->create(['max_adults' => 2, 'max_children' => 1, 'max_guests' => 3]);
+        $kids = Room::factory()->withUnits(1)->create(['max_adults' => 1, 'max_children' => 2, 'max_guests' => 3]);
+        $p = new StayPeriod($this->future(10), $this->future(12));
+        $ids = fn (int $a, int $c) => app(AvailabilityService::class)->availableRooms($p, $a, $c)->pluck('id')->sort()->values()->all();
+        $this->assertSame([$family->id], $ids(2, 1), 'pile à la capacité : proposée ; 2 adultes : pas la chambre à 1 adulte');
+        $this->assertSame([], $ids(2, 2), 'une personne de trop');
+        $this->assertSame([], $ids(3, 0));
+        $this->assertSame(collect([$family->id, $kids->id])->sort()->values()->all(), $ids(1, 2));
+    }
+
+    public function test_pending_hold_duration_comes_from_the_settings(): void
+    {
+        app(Settings::class)->set(['pending_hold_hours' => 6]);
+        $room = Room::factory()->withUnits(1)->create();
+        $b = $this->book($room, $this->future(10), $this->future(12));
+        $this->assertEqualsWithDelta(now()->addHours(6)->timestamp, $b->expires_at->timestamp, 5);
     }
 
     public function test_second_unit_is_used_when_first_is_taken(): void
@@ -184,8 +214,16 @@ class BookingEngineTest extends TestCase
         $b = $this->book($room, $this->future(10), $this->future(13)); // 1000 + 1500 + 1500
         $this->assertSame(400000, $b->total_cents);
 
-        $this->expectException(BookingException::class);
-        $this->book($room, $this->future(12), $this->future(13)); // 1 nuit < min 2 (et déjà prise)
+        // autre chambre libre avec la même saison : refus dû UNIQUEMENT au minimum de nuits
+        $free = Room::factory()->withUnits(1)->create(['base_price_cents' => 100000]);
+        $free->rates()->create(['starts_on' => $this->future(11), 'ends_on' => $this->future(13), 'price_cents' => 150000, 'min_nights' => 2]);
+        try {
+            $this->book($free, $this->future(12), $this->future(13));
+            $this->fail('1 nuit acceptée alors que la saison en demande 2');
+        } catch (BookingException $e) {
+            $this->assertStringContainsString('au moins 2 nuits', $e->getMessage());
+        }
+        $this->assertSame(2, $this->book($free, $this->future(11), $this->future(13))->rooms->first()->nights);
     }
 
     public function test_extras_are_priced_server_side(): void

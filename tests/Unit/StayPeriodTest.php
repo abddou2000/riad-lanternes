@@ -27,7 +27,14 @@ class StayPeriodTest extends TestCase
         $b = new StayPeriod('2027-04-13', '2027-04-15');
         $c = new StayPeriod('2027-04-12', '2027-04-14');
         $this->assertFalse($a->overlaps($b));
+        $this->assertFalse($b->overlaps($a), 'dans les deux sens');
         $this->assertTrue($a->overlaps($c));
+        $this->assertTrue($c->overlaps($a));
+    }
+
+    public function test_exactly_thirty_nights_is_allowed(): void
+    {
+        $this->assertSame(30, (new StayPeriod('2027-04-01', '2027-05-01'))->nightsCount());
     }
 
     public function test_checkout_before_checkin_is_rejected(): void

@@ -8,6 +8,7 @@ use App\Actions\Experiences\SetExperienceBookingStatus;
 use App\Domain\Booking\BookingException;
 use App\Filament\Resources\ExperienceBookings\Pages\ListExperienceBookings;
 use App\Filament\Support\FrenchLabels;
+use App\Filament\Support\ReceptionCannotDelete;
 use App\Models\ExperienceBooking;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -24,7 +25,7 @@ use Filament\Tables\Table;
  */
 class ExperienceBookingResource extends Resource
 {
-    use FrenchLabels;
+    use FrenchLabels, ReceptionCannotDelete;
 
     protected static ?string $model = ExperienceBooking::class;
 

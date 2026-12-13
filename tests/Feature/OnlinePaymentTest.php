@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Domain\Payments\CmiGateway;
+use App\Domain\Payments\PaymentService;
 use App\Domain\Payments\StripeGateway;
 use App\Enums\BookingStatus;
+use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\Room;
 use App\Support\Settings;
@@ -43,6 +45,21 @@ class OnlinePaymentTest extends TestCase
     private function showUrl($b): string
     {
         return route('booking.show', ['reference' => $b->reference, 't' => $b->public_token]);
+    }
+
+    public function test_deposit_is_rounded_up_to_the_dirham_but_never_above_the_total(): void
+    {
+        $service = app(PaymentService::class);
+        $b = new Booking;
+        $b->total_cents = 105050; // 1 050,50 MAD
+        app(Settings::class)->set(['deposit_percent' => 30]);
+        $this->assertSame(31600, $service->depositCents($b)); // 315,15 → 316 MAD
+        app(Settings::class)->set(['deposit_percent' => 100]);
+        $this->assertSame(105050, $service->depositCents($b), 'jamais plus que le total');
+        app(Settings::class)->set(['deposit_percent' => 250]);
+        $this->assertSame(105050, $service->depositCents($b));
+        app(Settings::class)->set(['deposit_percent' => -10]);
+        $this->assertSame(0, $service->depositCents($b));
     }
 
     public function test_disabled_by_default_no_button_no_payment(): void

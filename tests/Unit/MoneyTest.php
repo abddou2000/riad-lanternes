@@ -26,6 +26,12 @@ class MoneyTest extends TestCase
         Money::mad(-1);
     }
 
+    public function test_multiplying_by_a_negative_factor_is_rejected_even_for_zero(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        Money::mad(0)->multiply(-1);
+    }
+
     public function test_currencies_cannot_be_mixed(): void
     {
         $this->expectException(InvalidArgumentException::class);

@@ -10,6 +10,7 @@ use App\Filament\Resources\IcalFeeds\Pages\CreateIcalFeed;
 use App\Filament\Resources\IcalFeeds\Pages\EditIcalFeed;
 use App\Filament\Resources\IcalFeeds\Pages\ListIcalFeeds;
 use App\Filament\Support\FrenchLabels;
+use App\Filament\Support\ReceptionCannotDelete;
 use App\Models\IcalFeed;
 use App\Models\RoomUnit;
 use BackedEnum;
@@ -34,7 +35,7 @@ use Filament\Tables\Table;
  */
 class IcalFeedResource extends Resource
 {
-    use FrenchLabels;
+    use FrenchLabels, ReceptionCannotDelete;
 
     protected static ?string $model = IcalFeed::class;
 
@@ -112,6 +113,7 @@ class IcalFeedResource extends Resource
                     }),
                 EditAction::make(),
                 Action::make('remove')->label('Supprimer')->icon(Heroicon::OutlinedTrash)->color('danger')->requiresConfirmation()
+                    ->visible(fn (IcalFeed $record): bool => static::canDelete($record))
                     ->modalDescription('Les blocages à venir créés par ce calendrier seront libérés.')
                     ->action(fn (IcalFeed $record) => app(DeleteIcalFeed::class)->handle($record)),
             ]);

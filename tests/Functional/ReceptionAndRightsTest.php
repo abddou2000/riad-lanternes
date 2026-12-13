@@ -6,13 +6,18 @@ use App\Actions\Billing\IssueInvoice;
 use App\Enums\BookingStatus;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
+use App\Filament\Resources\ExperienceBookings\ExperienceBookingResource;
 use App\Filament\Resources\Guests\GuestResource;
+use App\Filament\Resources\IcalFeeds\IcalFeedResource;
+use App\Filament\Resources\IcalFeeds\Pages\ListIcalFeeds;
 use App\Models\Booking;
 use App\Models\BookingStatusHistory;
 use App\Models\Experience;
+use App\Models\IcalFeed;
 use App\Models\Invoice;
 use App\Models\Menu;
 use App\Models\Room;
+use App\Models\RoomUnit;
 use App\Models\User;
 use App\Notifications\BookingUpdated;
 use Filament\Facades\Filament;
@@ -132,5 +137,19 @@ class ReceptionAndRightsTest extends TestCase
         $this->assertFalse(GuestResource::canDeleteAny());
         $this->assertSame(BookingStatus::Pending, $b->fresh()->status);
         $this->assertSame(1, Booking::query()->count());
+    }
+
+    public function test_reception_cannot_delete_an_external_calendar_but_the_admin_can(): void
+    {
+        $feed = IcalFeed::query()->create(['room_unit_id' => RoomUnit::query()->value('id'), 'name' => 'Airbnb', 'url' => 'https://www.airbnb.com/calendar/ical/1.ics', 'is_active' => true]);
+
+        $this->actingAs(User::factory()->create(['role' => 'reception']));
+        $this->assertFalse(IcalFeedResource::canDelete($feed));
+        $this->assertFalse(ExperienceBookingResource::canDeleteAny());
+        Livewire::test(ListIcalFeeds::class)->assertTableActionHidden('remove', $feed)->assertTableActionVisible('sync', $feed);
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $this->assertTrue(IcalFeedResource::canDelete($feed));
+        Livewire::test(ListIcalFeeds::class)->assertTableActionVisible('remove', $feed);
     }
 }

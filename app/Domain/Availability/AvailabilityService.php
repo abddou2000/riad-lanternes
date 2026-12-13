@@ -18,17 +18,14 @@ use Illuminate\Database\Eloquent\Collection;
 final class AvailabilityService
 {
     /** @return Collection<int, RoomUnit> unités libres, la moins utilisée d'abord */
-    public function freeUnits(Room $room, StayPeriod $period, ?int $exceptBookingRoomId = null): Collection
+    public function freeUnits(Room $room, StayPeriod $period): Collection
     {
         return RoomUnit::query()
             ->where('room_id', $room->id)
             ->where('status', UnitStatus::Active->value)
-            ->whereDoesntHave('nights', function (Builder $q) use ($period, $exceptBookingRoomId): void {
+            ->whereDoesntHave('nights', function (Builder $q) use ($period): void {
                 $q->where('night', '>=', $period->checkIn->toDateString())
                     ->where('night', '<', $period->checkOut->toDateString());
-                if ($exceptBookingRoomId !== null) {
-                    $q->where(fn (Builder $w) => $w->whereNull('booking_room_id')->orWhere('booking_room_id', '<>', $exceptBookingRoomId));
-                }
             })
             ->withCount('nights')
             ->orderBy('nights_count')
