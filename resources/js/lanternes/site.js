@@ -54,7 +54,7 @@
         b.setAttribute('aria-pressed', light ? 'true' : 'false');
         b.setAttribute('aria-label', label);
         b.title = label;
-        if (meta) meta.content = light ? '#f5eee1' : '#0c1220';
+        if (meta) meta.content = light ? '#ffffff' : '#0c1220';
     };
     b.addEventListener('click', () => {
         if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
