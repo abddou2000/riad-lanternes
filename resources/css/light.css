@@ -37,3 +37,5 @@ html[data-theme=light] .theme-tg .i-sun{display:block}
 html[data-theme=light] .theme-tg .i-moon{display:none}
 .site-header .nav-toggle{order:4}
 @media (max-width:900px){.site-header .brand{margin-right:auto}}
+html[data-theme=light] .site-header:not(.hd-solid){background:linear-gradient(rgba(12,18,32,.6),rgba(12,18,32,0))}
+html[data-theme=light] .site-header:has(.nav.open){background:none}

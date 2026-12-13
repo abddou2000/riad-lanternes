@@ -89,7 +89,7 @@ class ExperienceResource extends Resource
             ->defaultSort('position')
             ->reorderable('position')
             ->columns([
-                ImageColumn::make('photo')->label('')->state(fn (Experience $e) => $e->getFirstMediaUrl('photo', 's') ?: null),
+                ImageColumn::make('photo')->label('')->state(fn (Experience $e) => $e->getFirstMediaUrl('photo', 's') ?: null)->extraImgAttributes(fn (Experience $record): array => ['alt' => 'Photo '.$record->title]),
                 TextColumn::make('title')->label('Titre')->searchable(),
                 TextColumn::make('price_cents')->label('Prix')->formatStateUsing(fn (int $state, Experience $e) => Money::mad($state)->format().' '.$e->price_unit->label()),
                 TextColumn::make('duration')->label('Durée')->state(fn (Experience $e) => $e->durationText()),

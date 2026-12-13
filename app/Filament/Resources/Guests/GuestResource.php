@@ -54,8 +54,8 @@ class GuestResource extends Resource
         return $table->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('full_name')->label('Client')->state(fn (Guest $g) => $g->full_name)->searchable(['first_name', 'last_name']),
-                TextColumn::make('email')->label('E-mail')->searchable()->copyable(),
-                TextColumn::make('phone')->label('Téléphone')->searchable(),
+                TextColumn::make('email')->label('E-mail')->searchable(),
+                TextColumn::make('phone')->label('Téléphone')->searchable()->placeholder('—'),
                 TextColumn::make('country')->label('Pays'),
                 TextColumn::make('bookings_count')->counts('bookings')->label('Séjours'),
             ])

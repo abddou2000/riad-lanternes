@@ -52,7 +52,7 @@ const site = (en) => {
   ];
 };
 
-for (const [vp, tag, mobile] of [[{ width: 1440, height: 900 }, 'pc', false], [{ width: 390, height: 844 }, 'mobile', true]]) {
+for (const [vp, tag, mobile] of [[{ width: 1440, height: 900 }, 'pc', false], [{ width: 820, height: 1180 }, 'tablette', true], [{ width: 390, height: 844 }, 'mobile', true]]) {
   for (const en of [false, true]) {
     const ctx = await browser.newContext({ viewport: vp });
     if (process.env.THEME) await ctx.addInitScript(t => localStorage.setItem('site-theme', t), process.env.THEME); // THEME=light : balayage en mode clair

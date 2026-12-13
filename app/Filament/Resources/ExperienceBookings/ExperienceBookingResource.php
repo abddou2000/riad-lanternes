@@ -71,7 +71,7 @@ class ExperienceBookingResource extends Resource
             ->modifyQueryUsing(fn ($query) => $query->with('guest'))
             ->defaultSort('date')
             ->columns([
-                TextColumn::make('reference')->label('Référence')->searchable()->copyable(),
+                TextColumn::make('reference')->label('Référence')->searchable(),
                 TextColumn::make('date')->label('Date')->date('D d/m/Y')->sortable()->description(fn (ExperienceBooking $r) => $r->time_slot),
                 TextColumn::make('label')->label('Expérience'),
                 TextColumn::make('people')->label('Pers.'),

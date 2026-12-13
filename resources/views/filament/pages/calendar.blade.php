@@ -23,11 +23,11 @@
         <x-filament::button color="gray" size="sm" wire:click="shift(7)" icon="heroicon-m-chevron-right" icon-position="after">7 jours</x-filament::button>
         <input type="date" wire:model.live="start" aria-label="Début" style="border:1px solid #d1d5db;border-radius:.5rem;padding:.25rem .5rem;font-size:.875rem;background:transparent">
         <span style="margin-left:auto;display:flex;gap:.75rem;font-size:.75rem;flex-wrap:wrap">
-            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#f59e0b;border-radius:2px"></i> À confirmer</span>
-            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#16a34a;border-radius:2px"></i> Confirmée</span>
-            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#2563eb;border-radius:2px"></i> Client présent</span>
-            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#6b7280;border-radius:2px"></i> Terminée</span>
-            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#7c3aed;border-radius:2px"></i> Airbnb / Booking</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#b45309;border-radius:2px"></i> À confirmer</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#15803d;border-radius:2px"></i> Confirmée</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#1d4ed8;border-radius:2px"></i> Client présent</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#4b5563;border-radius:2px"></i> Terminée</span>
+            <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#6d28d9;border-radius:2px"></i> Airbnb / Booking</span>
             <span><i style="display:inline-block;width:.7rem;height:.7rem;background:#9f1239;border-radius:2px"></i> Fermée</span>
         </span>
     </div>

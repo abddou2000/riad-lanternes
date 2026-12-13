@@ -15,7 +15,7 @@ async function scenario(name, viewport, fn) {
   const ctx = await browser.newContext({ viewport, locale: name.includes('EN') ? 'en-GB' : 'fr-FR' });
   const page = await ctx.newPage();
   const problems = [];
-  page.on('pageerror', (e) => problems.push('JS: ' + e.message));
+  page.on('pageerror', (e) => problems.push('JS: ' + e.message + ' @ ' + page.url().replace(BASE, '') + (process.env.E2E_STACK ? ' ' + (e.stack || '').split('\n').slice(1, 3).join(' | ') : '')));
   page.on('console', (m) => m.type() === 'error' && problems.push('console: ' + m.text()));
   page.on('response', (r) => r.status() >= 400 && r.url().startsWith(BASE) && !r.url().includes('favicon') && problems.push(`${r.status()} ${r.url()}`));
   const t0 = Date.now();

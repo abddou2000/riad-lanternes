@@ -73,7 +73,7 @@ class BookingResource extends Resource
         return $schema->components([
             Grid::make(3)->columnSpanFull()->schema([
                 Section::make('Séjour')->columnSpan(2)->columns(3)->schema([
-                    TextEntry::make('reference')->label('Référence')->copyable()->weight('bold'),
+                    TextEntry::make('reference')->label('Référence')->weight('bold'),
                     TextEntry::make('status')->label('Statut')->badge()->formatStateUsing(fn (BookingStatus $state) => $state->label())->color(fn (BookingStatus $state) => $state->color()),
                     TextEntry::make('source')->label('Source')->formatStateUsing(fn (BookingSource $state) => $state->label()),
                     TextEntry::make('check_in')->label('Arrivée')->date('l d/m/Y'),
@@ -87,8 +87,9 @@ class BookingResource extends Resource
                 ]),
                 Section::make('Client')->columnSpan(1)->schema([
                     TextEntry::make('guest.full_name')->label('Nom')->state(fn (Booking $b) => $b->guest->full_name),
-                    TextEntry::make('guest.email')->label('E-mail')->copyable(),
-                    TextEntry::make('guest.phone')->label('Téléphone')->copyable()
+                    TextEntry::make('guest.email')->label('E-mail')
+                        ->url(fn (Booking $b) => $b->guest->email ? 'mailto:'.$b->guest->email : null),
+                    TextEntry::make('guest.phone')->label('Téléphone')
                         ->url(fn (Booking $b) => $b->guest->phone ? 'https://wa.me/'.preg_replace('/\D/', '', $b->guest->phone) : null, true),
                     TextEntry::make('guest.country')->label('Pays')->placeholder('—'),
                 ]),
@@ -136,7 +137,7 @@ class BookingResource extends Resource
             ->defaultSort('check_in')
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['guest', 'rooms']))
             ->columns([
-                TextColumn::make('reference')->label('Réf.')->searchable()->copyable()->weight('bold'),
+                TextColumn::make('reference')->label('Réf.')->searchable()->weight('bold'),
                 TextColumn::make('guest.last_name')->label('Client')->state(fn (Booking $b) => $b->guest->full_name)
                     ->searchable(query: fn (Builder $query, string $search) => $query->whereHas('guest', fn ($g) => $g->where('last_name', 'like', "%{$search}%")->orWhere('first_name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"))),
                 TextColumn::make('rooms_list')->label('Chambre(s)')->state(fn (Booking $b) => $b->rooms->pluck('room_name')->implode(', ')),

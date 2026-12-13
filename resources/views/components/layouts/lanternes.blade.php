@@ -43,7 +43,7 @@
     <a href="{{ lroute('explore') }}">{{ __('Explorer') }}</a>
     <a href="{{ lroute('infos') }}">{{ __('Infos') }}</a>
     <a class="btn btn--primary" data-magnetic href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }}</a>
-    <a class="lang" href="{{ switch_locale_url($locale === 'en' ? 'fr' : 'en') }}" hreflang="{{ $locale === 'en' ? 'fr' : 'en' }}" lang="{{ $locale === 'en' ? 'fr' : 'en' }}" aria-label="{{ $locale === 'en' ? 'Version française' : 'English version' }}">{{ $locale === 'en' ? 'FR' : 'EN' }}</a>
+    <a class="lang" href="{{ switch_locale_url($locale === 'en' ? 'fr' : 'en') }}" hreflang="{{ $locale === 'en' ? 'fr' : 'en' }}" lang="{{ $locale === 'en' ? 'fr' : 'en' }}">{{ $locale === 'en' ? 'FR' : 'EN' }}<span class="sr"> – {{ $locale === 'en' ? 'Version française' : 'English version' }}</span></a>
   </nav>
   <button class="theme-tg" type="button" data-theme-toggle aria-pressed="false" data-l-dark="{{ __('Passer en mode sombre') }}" data-l-light="{{ __('Passer en mode clair') }}" aria-label="{{ __('Passer en mode clair') }}" title="{{ __('Passer en mode clair') }}"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>

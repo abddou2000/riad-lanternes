@@ -115,7 +115,7 @@ class RoomResource extends Resource
             ->defaultSort('position')
             ->reorderable('position')
             ->columns([
-                ImageColumn::make('photo')->label('')->state(fn (Room $r) => $r->getFirstMediaUrl('photos', 's') ?: null),
+                ImageColumn::make('photo')->label('')->state(fn (Room $r) => $r->getFirstMediaUrl('photos', 's') ?: null)->extraImgAttributes(fn (Room $record): array => ['alt' => 'Photo '.$record->name]),
                 TextColumn::make('name')->label('Nom')->searchable()->description(fn (Room $r) => $r->type),
                 TextColumn::make('active_units_count')->counts('activeUnits')->label('Unités actives')->badge(),
                 TextColumn::make('max_guests')->label('Pers. max'),

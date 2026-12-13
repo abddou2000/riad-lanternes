@@ -105,10 +105,10 @@ class Calendar extends Page
                     'label' => $booking->guest->last_name,
                     'url' => $urls[$booking->id] ??= BookingResource::getUrl('view', ['record' => $booking]),
                     'color' => match ($status) {
-                        BookingStatus::Pending => '#f59e0b',
-                        BookingStatus::Confirmed => '#16a34a',
-                        BookingStatus::CheckedIn => '#2563eb',
-                        default => '#6b7280',
+                        BookingStatus::Pending => '#b45309',
+                        BookingStatus::Confirmed => '#15803d',
+                        BookingStatus::CheckedIn => '#1d4ed8',
+                        default => '#4b5563',
                     },
                     'title' => "{$booking->reference} · {$booking->guest->full_name} · {$status->label()}",
                 ];
@@ -117,7 +117,7 @@ class Calendar extends Page
                     'type' => 'block',
                     'label' => $night->block?->feed !== null ? $night->block->feed->name : 'Fermé',
                     'url' => null,
-                    'color' => $night->block?->feed !== null ? '#7c3aed' : '#9f1239',
+                    'color' => $night->block?->feed !== null ? '#6d28d9' : '#9f1239',
                     'title' => 'Blocage : '.($night->block?->reason ?? ''),
                 ];
             }

@@ -28,7 +28,15 @@ class AppServiceProvider extends ServiceProvider
         Date::use(CarbonImmutable::class);
 
         // Recherche dans les tableaux de l'admin : réponse 250 ms après la frappe (500 ms par défaut).
-        Table::configureUsing(fn (Table $table) => $table->searchDebounce('250ms'));
+        // Bouton « Filtre » : son nom accessible reprend le nombre affiché dans la pastille (WCAG 2.5.3).
+        Table::configureUsing(fn (Table $table) => $table
+            ->searchDebounce('250ms')
+            ->filtersTriggerAction(fn (\Filament\Actions\Action $action) => $action->label(
+                fn (\Filament\Actions\Action $action): string => 'Filtres actifs : '.$action->getTable()->getActiveFiltersCount()
+            )));
+
+        // Cellule vide = « — » : sinon le lien de la ligne n'a aucun texte pour les lecteurs d'écran.
+        \Filament\Tables\Columns\TextColumn::configureUsing(fn (\Filament\Tables\Columns\TextColumn $column) => $column->placeholder('—'));
 
         // Hors production : lazy loading (N+1), attributs inconnus et affectation silencieuse = exception.
         Model::shouldBeStrict(! $this->app->isProduction());

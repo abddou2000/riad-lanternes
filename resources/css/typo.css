@@ -20,3 +20,5 @@ p{text-wrap:pretty}
 .site-header .brand{text-transform:uppercase;letter-spacing:.2em;font-size:1rem}
 .site-footer .ft-brand{text-transform:uppercase;letter-spacing:.14em;font-size:1.6rem}
 .kick:lang(ar){font-size:2.4rem!important;line-height:1.2;text-transform:none}
+/* Titres animés ligne par ligne : la descente de Marcellus (g, p, q) dépasse la ligne, on agrandit le masque */
+[data-split] .sl{padding-bottom:.16em;margin-bottom:-.16em}
