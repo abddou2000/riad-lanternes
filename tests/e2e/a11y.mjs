@@ -17,13 +17,13 @@ const scan = async (page, where) => {
 const paths = (en) => {
   const p = en ? '/en' : '';
   const m = en ? { rooms: '/rooms', table: '/dining', exp: '/experiences', explore: '/explore', infos: '/info', book: '/book' } : { rooms: '/chambres', table: '/table', exp: '/experiences', explore: '/explorer', infos: '/infos', book: '/reserver' };
-  return [p || '/', p + m.rooms, `${p}${m.rooms}/${'nouara'}`, p + m.table, p + m.exp, `${p}${m.exp}/${'hammam-prive'}`, p + m.explore, p + m.infos, p + m.book];
+  return [p + '/page-introuvable', p || '/', p + m.rooms, `${p}${m.rooms}/${'nouara'}`, p + m.table, p + m.exp, `${p}${m.exp}/${'hammam-prive'}`, p + m.explore, p + m.infos, p + m.book];
 };
 for (const theme of ['dark', 'light']) for (const en of [false, true]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   await ctx.addInitScript(t => localStorage.setItem('site-theme', t), theme);
   const page = await ctx.newPage();
-  for (const u of paths(en)) { const r = await page.goto(BASE + u, { waitUntil: 'networkidle' }); if (r.status() !== 200) { console.log('HTTP', r.status(), u); continue; } await scan(page, `${theme} ${u}`); }
+  for (const u of paths(en)) { const r = await page.goto(BASE + u, { waitUntil: 'networkidle' }); if (r.status() !== (u.endsWith('/page-introuvable') ? 404 : 200)) { console.log('HTTP', r.status(), u); continue; } await scan(page, `${theme} ${u}`); }
   await ctx.close();
 }
 // admin

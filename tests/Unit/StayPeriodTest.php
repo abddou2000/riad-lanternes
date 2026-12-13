@@ -48,4 +48,12 @@ class StayPeriodTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         StayPeriod::fromNights('2027-04-10', StayPeriod::MAX_NIGHTS + 1);
     }
+
+    public function test_equality(): void
+    {
+        $a = new StayPeriod('2027-04-10', '2027-04-12');
+        $this->assertTrue($a->equals(new StayPeriod('2027-04-10', '2027-04-12')));
+        $this->assertFalse($a->equals(new StayPeriod('2027-04-10', '2027-04-13')));
+        $this->assertFalse($a->equals(new StayPeriod('2027-04-09', '2027-04-12')));
+    }
 }

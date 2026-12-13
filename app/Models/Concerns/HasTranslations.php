@@ -34,19 +34,6 @@ trait HasTranslations
         return is_string($t) && trim($t) !== '' ? $t : $value;
     }
 
-    public function translation(string $locale, string $key): ?string
-    {
-        $t = $this->translationsArray()[$locale][$key] ?? null;
-
-        return is_string($t) && trim($t) !== '' ? $t : null;
-    }
-
-    /** @return list<string> */
-    public function translatableFields(): array
-    {
-        return $this->translatable;
-    }
-
     /** @return array<string, array<string, mixed>> */
     private function translationsArray(): array
     {

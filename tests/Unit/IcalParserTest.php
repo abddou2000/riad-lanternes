@@ -102,4 +102,12 @@ class IcalParserTest extends TestCase
     {
         $this->assertSame([], $this->parse("BEGIN:VCALENDAR\r\nEND:VCALENDAR"));
     }
+
+    public function test_lines_without_colon_are_ignored(): void
+    {
+        $in = CarbonImmutable::today()->addDays(10)->format('Ymd');
+        $out = CarbonImmutable::today()->addDays(12)->format('Ymd');
+        $events = $this->parse("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nligne cassée sans deux-points\r\nUID:z\r\nDTSTART;VALUE=DATE:$in\r\nDTEND;VALUE=DATE:$out\r\nEND:VEVENT\r\nEND:VCALENDAR");
+        $this->assertCount(1, $events);
+    }
 }

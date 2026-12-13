@@ -9,18 +9,18 @@ const browser = await chromium.launch(process.env.CHROME ? { executablePath: pro
 const issues = []; let checked = 0;
 const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 
-async function check(page, url, label, { mobile = false } = {}) {
+async function check(page, url, label, { mobile = false, expect = 200 } = {}) {
   const errs = [];
   const onErr = (e) => errs.push('JS ' + e.message);
-  const onCon = (m) => m.type() === 'error' && errs.push('console ' + m.text().slice(0, 160));
-  const onRes = (r) => r.status() >= 400 && !r.url().includes('favicon') && errs.push(`${r.status()} ${r.url().replace(BASE, '')}`);
+  const onCon = (m) => m.type() === 'error' && !(expect !== 200 && m.text().includes(`status of ${expect}`)) && errs.push('console ' + m.text().slice(0, 160));
+  const onRes = (r) => r.status() >= 400 && r.status() !== expect && !r.url().includes('favicon') && errs.push(`${r.status()} ${r.url().replace(BASE, '')}`);
   page.on('pageerror', onErr); page.on('console', onCon); page.on('response', onRes);
   let status = 0;
   try {
     const res = await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 30000 });
     status = res?.status() ?? 0;
     await page.waitForTimeout(400);
-    if (status >= 400) errs.push('HTTP ' + status);
+    if (status !== expect) errs.push('HTTP ' + status);
     const broken = await page.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.src && !i.src.startsWith('data:')).map(i => i.src));
     broken.forEach(b => errs.push('image cassée ' + b.replace(location.origin, '')));
     if (mobile) {
@@ -58,6 +58,7 @@ for (const [vp, tag, mobile] of [[{ width: 1440, height: 900 }, 'pc', false], [{
     if (process.env.THEME) await ctx.addInitScript(t => localStorage.setItem('site-theme', t), process.env.THEME); // THEME=light : balayage en mode clair
     const page = await ctx.newPage();
     for (const [u, l] of site(en)) await check(page, u, `site-${en ? 'en' : 'fr'}-${tag}-${l}`, { mobile });
+    await check(page, en ? '/en/page-introuvable' : '/page-introuvable', `site-${en ? 'en' : 'fr'}-${tag}-404`, { mobile, expect: 404 });
     await ctx.close();
   }
 }

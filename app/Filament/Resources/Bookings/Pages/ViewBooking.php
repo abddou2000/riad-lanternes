@@ -41,6 +41,15 @@ class ViewBooking extends ViewRecord
         $this->reloadRecord();
     }
 
+    /**
+     * À chaque clic, Livewire relit la réservation en base mais ne recharge pas toujours les relations imbriquées
+     * (ex. l'auteur d'une ligne d'historique ajoutée entre-temps par un collègue) : on les complète ici.
+     */
+    public function hydrate(): void
+    {
+        $this->record->loadMissing(['guest', 'rooms.unit', 'extras', 'history.user', 'invoice', 'payments']);
+    }
+
     private function reloadRecord(): void
     {
         $this->record->refresh()->load(['guest', 'rooms.unit', 'extras', 'history.user', 'invoice', 'payments']);

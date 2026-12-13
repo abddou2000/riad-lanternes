@@ -78,30 +78,4 @@ final class AvailabilityService
             })
             ->get();
     }
-
-    /**
-     * Occupation par jour pour le calendrier : [date => nb d'unités libres].
-     *
-     * @return array<string,int>
-     */
-    public function freeUnitsPerNight(Room $room, StayPeriod $period): array
-    {
-        $total = $room->units()->where('status', UnitStatus::Active->value)->count();
-        $taken = RoomUnit::query()
-            ->join('room_nights', 'room_nights.room_unit_id', '=', 'room_units.id')
-            ->where('room_units.room_id', $room->id)
-            ->where('room_units.status', UnitStatus::Active->value)
-            ->where('room_nights.night', '>=', $period->checkIn->toDateString())
-            ->where('room_nights.night', '<', $period->checkOut->toDateString())
-            ->selectRaw('room_nights.night as d, COUNT(*) as c')
-            ->groupBy('room_nights.night')
-            ->pluck('c', 'd');
-
-        $out = [];
-        foreach ($period->nightDates() as $d) {
-            $out[$d] = max(0, $total - (int) ($taken[$d] ?? 0));
-        }
-
-        return $out;
-    }
 }

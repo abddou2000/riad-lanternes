@@ -25,7 +25,7 @@ jobs:
         with:
           php-version: '8.3'
           extensions: mbstring, intl, pdo_mysql, gd, zip, exif
-          coverage: none
+          coverage: pcov
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -36,8 +36,8 @@ jobs:
         run: vendor/bin/pint --test
       - name: Analyse statique (Larastan)
         run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
-      - name: Tests (MariaDB réelle)
-        run: php artisan test
+      - name: Tests (MariaDB réelle) + couverture minimale 98 %
+        run: php artisan test --coverage --min=98
       - run: npm ci && npm run build
       - name: Tests navigateur (Chrome, PC + mobile)
         env:

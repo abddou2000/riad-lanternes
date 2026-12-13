@@ -34,6 +34,9 @@ class ExperienceBooking extends Model
 {
     use LogsActivity;
 
+    /** Devise unique du riad (contrainte en base) : connue dès la création, avant toute relecture. */
+    protected $attributes = ['currency' => 'MAD'];
+
     public const STATUSES = ['pending' => 'À confirmer', 'confirmed' => 'Confirmée', 'completed' => 'Terminée', 'cancelled' => 'Annulée'];
 
     /** Statuts qui comptent dans la capacité du jour. */

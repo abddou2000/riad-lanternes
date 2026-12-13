@@ -37,4 +37,17 @@ class MoneyTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         Money::mad(100)->add(new Money(100, 'EUR'));
     }
+
+    public function test_equality_compares_amount_and_currency(): void
+    {
+        $this->assertTrue(Money::mad(100)->equals(Money::mad(100)));
+        $this->assertFalse(Money::mad(100)->equals(Money::mad(101)));
+        $this->assertFalse(Money::mad(100)->equals(new Money(100, 'EUR')));
+    }
+
+    public function test_currency_must_be_a_three_letter_code(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new Money(100, 'DIRHAM');
+    }
 }

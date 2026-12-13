@@ -47,6 +47,9 @@ class Booking extends Model
 {
     use HasFactory, LogsActivity;
 
+    /** Devise unique du riad (contrainte en base) : connue dès la création, avant toute relecture. */
+    protected $attributes = ['currency' => 'MAD'];
+
     protected $fillable = [
         'reference', 'guest_id', 'status', 'check_in', 'check_out', 'adults', 'children',
         'rooms_total_cents', 'extras_total_cents', 'total_cents', 'currency', 'source', 'arrival_time',
@@ -126,10 +129,5 @@ class Booking extends Model
     public function total(): Money
     {
         return new Money($this->total_cents, $this->currency);
-    }
-
-    public function guestsCount(): int
-    {
-        return $this->adults + $this->children;
     }
 }

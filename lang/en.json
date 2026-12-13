@@ -267,5 +267,14 @@
     "à pied": "on foot",
     "à pied.": "on foot.",
     "Passer en mode sombre": "Switch to dark mode",
-    "Passer en mode clair": "Switch to light mode"
+    "Passer en mode clair": "Switch to light mode",
+    "Accès refusé": "Access denied",
+    "Page introuvable": "Page not found",
+    "Page expirée": "Page expired",
+    "Trop de demandes": "Too many requests",
+    "Vous n'avez pas accès à cette page.": "You do not have access to this page.",
+    "Cette page n'existe pas ou a été déplacée.": "This page does not exist or has moved.",
+    "La page est restée ouverte trop longtemps. Rechargez-la puis recommencez.": "This page was open for too long. Reload it and try again.",
+    "Merci de patienter une minute avant de réessayer.": "Please wait a minute before trying again.",
+    "Retour à l'accueil": "Back to home"
 }
