@@ -41,3 +41,25 @@
         }));
     });
 })();
+
+// Mode clair / sombre : choix mémorisé dans le navigateur (localStorage « site-theme », distinct du réglage de l'admin).
+(() => {
+    const b = document.querySelector('[data-theme-toggle]');
+    if (!b) return;
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name=theme-color]');
+    const sync = () => {
+        const light = root.dataset.theme === 'light';
+        const label = light ? b.dataset.lDark : b.dataset.lLight;
+        b.setAttribute('aria-pressed', light ? 'true' : 'false');
+        b.setAttribute('aria-label', label);
+        b.title = label;
+        if (meta) meta.content = light ? '#f5eee1' : '#0c1220';
+    };
+    b.addEventListener('click', () => {
+        if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+        try { localStorage.setItem('site-theme', root.dataset.theme === 'light' ? 'light' : 'dark'); } catch (e) {}
+        sync();
+    });
+    sync();
+})();

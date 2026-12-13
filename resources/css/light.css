@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Mode clair — « Lanternes au jour » : parchemin chaud, encre de nuit, laiton.
+   Activé par html[data-theme=light] (bouton dans l'en-tête, choix mémorisé).
+   Les bandeaux photo (accueil, haut de page, bloc « Réserver en direct ») restent « de nuit » pour garder
+   l'identité du thème validé et la lisibilité du texte sur photo.
+   ========================================================================== */
+html[data-theme=light]{color-scheme:light;--bg:#f5eee1;--fg:#1c2233;--mut:#5b5243;--acc:#94570b;--acc-fg:#1a1206;--acc-h:#1c2233;--acc-hfg:#f5eee1;--line:rgba(28,34,51,.17);--hd-bg:rgba(245,238,225,.92);--hd-fg:#f2e6cf}
+html[data-theme=light] .btn--primary{background:#e3a44a;color:#1a1206}
+html[data-theme=light] .btn--primary:hover{background:#1c2233;color:#f5eee1}
+
+/* Zones qui restent de nuit (photos sombres) */
+html[data-theme=light] :is(.hero,.p-hero,.book-s){--bg:#0c1220;--fg:#f2e6cf;--mut:#b9ad98;--acc:#e3a44a;--line:rgba(242,230,207,.16);background:#0c1220;color:var(--fg)}
+
+/* En-tête : clair sur photo, encre une fois fixé ou menu mobile ouvert */
+html[data-theme=light] .site-header.hd-solid,
+html[data-theme=light] .site-header:has(.nav.open){color:var(--fg)}
+
+/* Fonds secondaires */
+html[data-theme=light] :is(.sec--alt,.medina-s){background:#ebe0cb}
+html[data-theme=light] .panel{background:rgba(255,251,243,.88)}
+html[data-theme=light] .rc .rc-badge{color:#f2e6cf}
+html[data-theme=light] .rc .rc-im img{filter:brightness(.82) saturate(.9)}
+html[data-theme=light] .rc:hover .rc-im img,html[data-theme=light] .rc.lit .rc-im img{filter:none}
+
+/* Formulaires et messages */
+html[data-theme=light] .fields .err{color:#a3341a}
+html[data-theme=light] .fields [aria-invalid=true]{border-bottom-color:#a3341a}
+html[data-theme=light] .alert--err{border-color:rgba(163,52,26,.45);background:rgba(163,52,26,.07);color:#7a2410}
+
+/* Bouton de bascule */
+.theme-tg{order:3;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:transform .4s}
+.theme-tg:hover{transform:rotate(-18deg)}
+.theme-tg svg{width:20px;height:20px}
+.theme-tg .i-sun{display:none}
+html[data-theme=light] .theme-tg .i-sun{display:block}
+html[data-theme=light] .theme-tg .i-moon{display:none}
+.site-header .nav-toggle{order:4}
+@media (max-width:900px){.site-header .brand{margin-right:auto}}

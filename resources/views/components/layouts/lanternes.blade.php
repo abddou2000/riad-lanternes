@@ -23,6 +23,7 @@
 <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($desc), 200) }}">
 <meta property="og:image" content="{{ $ogImage ?? asset('images/lanternes/og.jpg') }}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c1220">
+<script>try{if(localStorage.getItem('site-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f5eee1'}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b5562e%22/%3E%3Cpath%20d%3D%22M54.0%2C32.0%20L43.8%2C36.9%20L47.6%2C47.6%20L36.9%2C43.8%20L32.0%2C54.0%20L27.1%2C43.8%20L16.4%2C47.6%20L20.2%2C36.9%20L10.0%2C32.0%20L20.2%2C27.1%20L16.4%2C16.4%20L27.1%2C20.2%20L32.0%2C10.0%20L36.9%2C20.2%20L47.6%2C16.4%20L43.8%2C27.1%20Z%22%20fill%3D%22%23f4eee2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +45,7 @@
     <a class="btn btn--primary" data-magnetic href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }}</a>
     <a class="lang" href="{{ switch_locale_url($locale === 'en' ? 'fr' : 'en') }}" hreflang="{{ $locale === 'en' ? 'fr' : 'en' }}" lang="{{ $locale === 'en' ? 'fr' : 'en' }}" aria-label="{{ $locale === 'en' ? 'Version française' : 'English version' }}">{{ $locale === 'en' ? 'FR' : 'EN' }}</a>
   </nav>
+  <button class="theme-tg" type="button" data-theme-toggle aria-pressed="false" data-l-dark="{{ __('Passer en mode sombre') }}" data-l-light="{{ __('Passer en mode clair') }}" aria-label="{{ __('Passer en mode clair') }}" title="{{ __('Passer en mode clair') }}"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
 <main id="main">
 {{ $slot }}

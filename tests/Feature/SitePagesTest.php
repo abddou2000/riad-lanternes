@@ -26,6 +26,15 @@ class SitePagesTest extends TestCase
         }
     }
 
+    public function test_theme_toggle_is_on_every_page_in_both_languages(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee('Passer en mode clair')
+            ->assertSee("localStorage.getItem('site-theme')", false);
+        $this->get('/en')->assertOk()->assertSee('Switch to light mode');
+    }
+
     public function test_home_is_driven_by_the_database(): void
     {
         $this->get('/')->assertSee('Le soir, on allume')->assertSee('Nouara')->assertSee('Sept chambres')->assertSee('Hammam privé')->assertSee('Jemaa el-Fna');

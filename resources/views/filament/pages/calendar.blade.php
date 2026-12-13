@@ -13,6 +13,8 @@
         .pl-cell>span.b{color:#fff}
         .pl-cell>span.e{opacity:.25}
         .pl-row{border-top:1px solid rgba(127,127,127,.2)}
+        .dark .pl-unit{background:#18181b;color:#f4f4f5}
+        .dark [data-testid=planning] input[type=date],.dark input[type=date]{color-scheme:dark}
         .pl-unit{position:sticky;left:0;text-align:left;padding:.4rem .5rem;font-weight:500;background:var(--gray-50,#f9fafb);color:#111}
     </style>
     <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
@@ -34,9 +36,9 @@
         <table style="border-collapse:collapse;font-size:.75rem;min-width:100%">
             <thead>
                 <tr>
-                    <th style="position:sticky;left:0;z-index:1;text-align:left;padding:.5rem;min-width:11rem;background:var(--gray-50,#f9fafb);color:#111">Chambre · unité</th>
+                    <th class="pl-unit" style="z-index:1;padding:.5rem;min-width:11rem">Chambre · unité</th>
                     @foreach ($days as $d)
-                        <th style="padding:.35rem .2rem;min-width:3.2rem;text-align:center;font-weight:500;{{ $d->toDateString() === $todayStr ? 'background:#fef3c7;color:#111' : '' }}{{ $d->isWeekend() ? ';opacity:.75' : '' }}">
+                        <th style="padding:.35rem .2rem;min-width:3.2rem;text-align:center;font-weight:500;{{ $d->toDateString() === $todayStr ? 'background:#fef3c7;color:#111;border-radius:.3rem' : '' }}{{ $d->isWeekend() ? ';opacity:.75' : '' }}">
                             {{ $d->locale('fr')->isoFormat('dd') }}<br><strong>{{ $d->format('d/m') }}</strong>
                         </th>
                     @endforeach
