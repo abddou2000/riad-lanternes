@@ -60,6 +60,7 @@ class ReceptionAndRightsTest extends TestCase
             '/admin/experiences' => false, '/admin/experiences/create' => false, '/admin/experiences/'.Experience::query()->value('slug').'/edit' => false,
             '/admin/menus' => false, '/admin/menus/create' => false, '/admin/menus/'.Menu::query()->value('id').'/edit' => false,
             '/admin/places' => false, '/admin/reviews' => false, '/admin/faqs' => false,
+            '/admin/gallery-photos' => false, '/admin/gallery-photos/create' => false,
             '/admin/users' => false, '/admin/journal' => false, '/admin/reglages' => false,
         ];
     }

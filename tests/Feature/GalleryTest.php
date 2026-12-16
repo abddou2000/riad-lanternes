@@ -41,9 +41,19 @@ class GalleryTest extends TestCase
 
     public function test_seeder_fills_the_gallery_once_with_captioned_photos_in_both_languages(): void
     {
+        $items = json_decode((string) file_get_contents(database_path('seeders/media/galerie/manifest.json')), true);
+        $this->assertCount(140, $items, 'la galerie livrée compte 140 photos');
+        $this->assertCount(140, array_unique(array_column($items, 'file')));
+        foreach ($items as $it) {
+            $this->assertFileExists(database_path('seeders/media/galerie/'.$it['file']));
+            $this->assertNotNull(\App\Enums\GalleryCategory::tryFrom($it['category']), $it['file']);
+            $this->assertNotEmpty($it['title']);
+            $this->assertNotEmpty($it['title_en'] ?? null, $it['file']);
+        }
+
         $this->seed(GallerySeeder::class);
         $n = GalleryPhoto::query()->count();
-        $this->assertGreaterThan(30, $n);
+        $this->assertSame(8, $n, 'en tests, le seeder se limite à 8 photos (vitesse)');
         $this->assertSame($n, GalleryPhoto::query()->whereHas('media')->count(), 'chaque fiche a sa photo');
         $first = GalleryPhoto::query()->published()->firstOrFail();
         $this->assertNotEmpty($first->getFirstMedia('photo')->getCustomProperty('width'));

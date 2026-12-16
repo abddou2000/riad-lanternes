@@ -26,6 +26,11 @@ class GallerySeeder extends Seeder
         /** @var list<array{file:string, category:string, title:string, title_en?:string, real?:bool, credit?:string}> $items */
         $items = json_decode((string) file_get_contents(database_path(self::DIR.'manifest.json')), true, flags: JSON_THROW_ON_ERROR);
 
+        // En tests, quelques photos suffisent : convertir les 140 prendrait ~80 s par test qui seed.
+        if (app()->runningUnitTests()) {
+            $items = array_slice($items, 0, 8);
+        }
+
         foreach (array_values($items) as $pos => $it) {
             $file = database_path(self::DIR.$it['file']);
             if (! is_file($file)) {
