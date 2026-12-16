@@ -19,5 +19,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(RiadContentSeeder::class);
         $this->call(EnglishContentSeeder::class);
+        $this->call(GallerySeeder::class);
     }
 }

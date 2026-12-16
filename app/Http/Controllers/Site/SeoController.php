@@ -17,7 +17,7 @@ final class SeoController extends Controller
     public function sitemap(): Response
     {
         /** @var list<array{0:string, 1:mixed, 2:?string}> $pages  route, paramètres, lastmod */
-        $pages = array_map(fn (string $r) => [$r, [], null], ['home', 'rooms.index', 'table', 'experiences.index', 'explore', 'infos', 'booking.search']);
+        $pages = array_map(fn (string $r) => [$r, [], null], ['home', 'rooms.index', 'table', 'experiences.index', 'explore', 'gallery', 'infos', 'booking.search']);
         Room::query()->published()->get(['slug', 'updated_at'])
             ->each(function (Room $r) use (&$pages): void {
                 $pages[] = ['rooms.show', $r, $r->updated_at?->toAtomString()];

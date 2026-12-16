@@ -55,7 +55,7 @@ class RouteInventoryTest extends TestCase
                 $p.'home' => [[], 200, $room->name], $p.'rooms.index' => [[], 200, $room->name],
                 $p.'rooms.show' => [['room' => $room->slug], 200, $room->name],
                 $p.'experiences.index' => [[], 200, null], $p.'experiences.show' => [['experience' => $x->slug], 200, null],
-                $p.'explore' => [[], 200, null], $p.'table' => [[], 200, null], $p.'infos' => [[], 200, null],
+                $p.'explore' => [[], 200, null], $p.'gallery' => [[], 200, 'data-gal'], $p.'table' => [[], 200, null], $p.'infos' => [[], 200, null],
                 $p.'legal' => [[], 200, null], $p.'privacy' => [[], 200, null],
                 $p.'booking.search' => [$search, 200, $room->name],
                 $p.'booking.details' => [$search + ['room' => $room->slug], 200, $room->name],

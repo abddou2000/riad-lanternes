@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Site;
 
+use App\Enums\GalleryCategory;
 use App\Enums\MealType;
 use App\Http\Controllers\Controller;
 use App\Models\Experience;
 use App\Models\Faq;
 use App\Models\Menu;
+use App\Models\GalleryPhoto;
 use App\Models\Place;
 use App\Models\Review;
 use App\Models\Room;
@@ -44,6 +46,16 @@ final class PageController extends Controller
     public function explore(): View
     {
         return view('pages.explore', ['places' => Place::query()->published()->get()]);
+    }
+
+    public function gallery(): View
+    {
+        $photos = GalleryPhoto::query()->published()->with('media')->get()
+            ->filter(fn (GalleryPhoto $p) => $p->hasMedia('photo'))->values();
+        $categories = collect(GalleryCategory::cases())
+            ->filter(fn (GalleryCategory $c) => $photos->contains(fn (GalleryPhoto $p) => $p->category === $c))->values();
+
+        return view('pages.gallery', ['photos' => $photos, 'categories' => $categories]);
     }
 
     public function infos(): View

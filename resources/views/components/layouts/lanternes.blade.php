@@ -40,6 +40,7 @@
     <a href="{{ lroute('rooms.index') }}">{{ __('Chambres') }}</a>
     <a href="{{ lroute('table') }}">{{ __('La table') }}</a>
     <a href="{{ lroute('experiences.index') }}">{{ __('Expériences') }}</a>
+    <a href="{{ lroute('gallery') }}">{{ __('Galerie') }}</a>
     <a href="{{ lroute('explore') }}">{{ __('Explorer') }}</a>
     <a href="{{ lroute('infos') }}">{{ __('Infos') }}</a>
     <a class="btn btn--primary" data-magnetic href="{{ lroute('booking.search') }}">{{ __('Vérifier mes dates') }}</a>

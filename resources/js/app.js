@@ -3,3 +3,4 @@ import './lanternes/globals.js';
 import './lanternes/site.js';
 import './lanternes/motion.js';
 import './lanternes/hero.js';
+import './lanternes/gallery.js';

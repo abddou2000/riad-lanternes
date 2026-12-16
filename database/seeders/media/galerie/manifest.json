@@ -1,0 +1,268 @@
+[
+ {
+  "file": "reel-00.webp",
+  "category": "chambres",
+  "title": "Chambre simple, zellige bleu",
+  "title_en": "Single room, blue zellige",
+  "real": true
+ },
+ {
+  "file": "reel-01.webp",
+  "category": "chambres",
+  "title": "Chambre Yasmine sous la lanterne",
+  "title_en": "The Yasmine room under the lantern",
+  "real": true
+ },
+ {
+  "file": "reel-03.webp",
+  "category": "chambres",
+  "title": "Lit double et tables de chevet",
+  "title_en": "Double bed and bedside tables",
+  "real": true
+ },
+ {
+  "file": "reel-06.webp",
+  "category": "chambres",
+  "title": "Chambre au bandeau bleu",
+  "title_en": "The room with the blue band",
+  "real": true
+ },
+ {
+  "file": "reel-08.webp",
+  "category": "chambres",
+  "title": "Commode en bois sculpté",
+  "title_en": "Carved wooden chest",
+  "real": true
+ },
+ {
+  "file": "reel-09.webp",
+  "category": "chambres",
+  "title": "Rideaux et lumière du matin",
+  "title_en": "Curtains and morning light",
+  "real": true
+ },
+ {
+  "file": "reel-11.webp",
+  "category": "chambres",
+  "title": "Chambre twin",
+  "title_en": "Twin room",
+  "real": true
+ },
+ {
+  "file": "reel-12.webp",
+  "category": "chambres",
+  "title": "Deux lits, tapis berbère",
+  "title_en": "Two beds, Berber rug",
+  "real": true
+ },
+ {
+  "file": "reel-14.webp",
+  "category": "chambres",
+  "title": "Chambre twin, appliques en laiton",
+  "title_en": "Twin room, brass sconces",
+  "real": true
+ },
+ {
+  "file": "reel-16.webp",
+  "category": "chambres",
+  "title": "Suite aux portes sculptées",
+  "title_en": "Suite with carved doors",
+  "real": true
+ },
+ {
+  "file": "reel-17.webp",
+  "category": "chambres",
+  "title": "La suite, lanterne allumée",
+  "title_en": "The suite, lantern lit",
+  "real": true
+ },
+ {
+  "file": "reel-18.webp",
+  "category": "chambres",
+  "title": "La suite le soir",
+  "title_en": "The suite at night",
+  "real": true
+ },
+ {
+  "file": "reel-19.webp",
+  "category": "chambres",
+  "title": "Linge blanc et appliques",
+  "title_en": "White linen and sconces",
+  "real": true
+ },
+ {
+  "file": "reel-21.webp",
+  "category": "salles-d-eau",
+  "title": "Arche en cèdre vers la salle d'eau",
+  "title_en": "Cedar arch to the bathroom",
+  "real": true
+ },
+ {
+  "file": "reel-22.webp",
+  "category": "salles-d-eau",
+  "title": "Salle d'eau en tadelakt",
+  "title_en": "Tadelakt bathroom",
+  "real": true
+ },
+ {
+  "file": "reel-23.webp",
+  "category": "salles-d-eau",
+  "title": "Douche et miroir ciselé",
+  "title_en": "Shower and chiselled mirror",
+  "real": true
+ },
+ {
+  "file": "gen-000.webp",
+  "category": "patio",
+  "title": "Le patio et son oranger",
+  "title_en": "The patio and its orange tree",
+  "real": false
+ },
+ {
+  "file": "gen-001.webp",
+  "category": "patio",
+  "title": "Le patio à la nuit tombée",
+  "title_en": "The patio at nightfall",
+  "real": false
+ },
+ {
+  "file": "gen-002.webp",
+  "category": "medina",
+  "title": "Le derb qui mène au riad",
+  "title_en": "The lane leading to the riad",
+  "real": false
+ },
+ {
+  "file": "gen-003.webp",
+  "category": "medina",
+  "title": "Excursion dans l'Atlas",
+  "title_en": "Day trip to the Atlas",
+  "real": false
+ },
+ {
+  "file": "gen-004.webp",
+  "category": "hammam",
+  "title": "Le hammam, lumière zénithale",
+  "title_en": "The hammam under skylights",
+  "real": false
+ },
+ {
+  "file": "gen-005.webp",
+  "category": "table",
+  "title": "Petit-déjeuner marocain",
+  "title_en": "Moroccan breakfast",
+  "real": false
+ },
+ {
+  "file": "gen-006.webp",
+  "category": "terrasse",
+  "title": "La terrasse au coucher du soleil",
+  "title_en": "The terrace at sunset",
+  "real": false
+ },
+ {
+  "file": "gen-007.webp",
+  "category": "details",
+  "title": "Zellige étoilé",
+  "title_en": "Star zellige",
+  "real": false
+ },
+ {
+  "file": "gen-008.webp",
+  "category": "chambres",
+  "title": "Suite ouverte sur la terrasse",
+  "title_en": "Suite opening onto the terrace",
+  "real": false
+ },
+ {
+  "file": "gen-009.webp",
+  "category": "chambres",
+  "title": "Chambre aux moucharabiehs",
+  "title_en": "Room with mashrabiya screens",
+  "real": false
+ },
+ {
+  "file": "gen-010.webp",
+  "category": "chambres",
+  "title": "Suite familiale",
+  "title_en": "Family suite",
+  "real": false
+ },
+ {
+  "file": "gen-011.webp",
+  "category": "salles-d-eau",
+  "title": "Douche en zellige vert",
+  "title_en": "Green zellige shower",
+  "real": false
+ },
+ {
+  "file": "gen-012.webp",
+  "category": "chambres",
+  "title": "Chambre Rommane",
+  "title_en": "The Rommane room",
+  "real": false
+ },
+ {
+  "file": "gen-013.webp",
+  "category": "details",
+  "title": "Porte cloutée, ombre de jasmin",
+  "title_en": "Studded door, jasmine shadow",
+  "real": false
+ },
+ {
+  "file": "gen-014.webp",
+  "category": "details",
+  "title": "Porte et lanterne",
+  "title_en": "Door and lantern",
+  "real": false
+ },
+ {
+  "file": "gen-015.webp",
+  "category": "hammam",
+  "title": "Porte du hammam",
+  "title_en": "The hammam door",
+  "real": false
+ },
+ {
+  "file": "gen-016.webp",
+  "category": "details",
+  "title": "Porte encadrée de zellige",
+  "title_en": "Door framed in zellige",
+  "real": false
+ },
+ {
+  "file": "gen-017.webp",
+  "category": "details",
+  "title": "Porte vert amande",
+  "title_en": "Almond-green door",
+  "real": false
+ },
+ {
+  "file": "gen-018.webp",
+  "category": "medina",
+  "title": "Ruelle de la médina le soir",
+  "title_en": "Medina alley at night",
+  "real": false
+ },
+ {
+  "file": "gen-019.webp",
+  "category": "medina",
+  "title": "Arche ocre de la médina",
+  "title_en": "Ochre arch in the medina",
+  "real": false
+ },
+ {
+  "file": "gen-020.webp",
+  "category": "details",
+  "title": "Porte sous la lanterne",
+  "title_en": "Door under the lantern",
+  "real": false
+ },
+ {
+  "file": "gen-021.webp",
+  "category": "details",
+  "title": "Ombre du moucharabieh",
+  "title_en": "Mashrabiya shadow",
+  "real": false
+ }
+]
