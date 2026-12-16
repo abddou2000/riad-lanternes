@@ -1,24 +1,28 @@
 /* ==========================================================================
-   Typographie v2 (2026-12-13) — remplace Gloock + Hanken Grotesk, jugées « IA ».
-   Titres : Marcellus — capitales romaines gravées, comme les inscriptions
-   sculptées au-dessus des portes de la médina.
-   Texte : Jost — géométrique années 30, comme la maison de 1932.
-   Arabe (noms des chambres, repas) : Aref Ruqaa — calligraphie ruqʿa.
+   Typographie v3 (2026-12-16) — remplace Marcellus + Jost (v2).
+   Titres : Bodoni Moda — didone à fort contraste (pleins épais, déliés fins),
+   la typo des palaces et des magazines de voyage ; son italique sert
+   les mots en laiton (« lumières », « douces »), comme une lanterne qui s'allume.
+   Axe optique (opsz) : déliés plus fins en très grand, plus robustes en petit.
+   Texte : Figtree — sans-serif chaleureuse et très lisible, calme à côté du Bodoni.
+   Arabe (noms des chambres, repas) : Aref Ruqaa — calligraphie ruqʿa (inchangé).
    ========================================================================== */
-:root{--fd:"Marcellus","Trajan Pro",Georgia,serif;--fb:"Jost","Futura","Century Gothic",system-ui,sans-serif;--far:"Aref Ruqaa","Amiri",serif}
-body{font-weight:400;letter-spacing:.005em}
-h1,h2,h3{letter-spacing:0;text-wrap:balance;font-kerning:normal}
-h1{line-height:1.02}
+:root{--fd:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--fb:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--far:"Aref Ruqaa","Amiri",serif}
+body{font-weight:400;letter-spacing:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.015em;text-wrap:balance;font-kerning:normal;font-optical-sizing:auto}
+h1{line-height:1.02;letter-spacing:-.025em}
+h1 em,h2 em{font-style:italic;font-weight:400;letter-spacing:-.01em}
+h3{letter-spacing:-.005em}
 p{text-wrap:pretty}
-.kick,.p-hero .crumbs{letter-spacing:.22em}
-.btn{font-weight:500;letter-spacing:.04em}
-.stats b,.r-price,.price{font-variant-numeric:lining-nums tabular-nums}
-:lang(ar),.rc .rc-ar,.meal .m-ar{font-family:var(--far)!important;letter-spacing:0!important;font-weight:700}
+.kick,.p-hero .crumbs{letter-spacing:.2em}
+.btn{font-weight:600;letter-spacing:.02em}
+.stats b,.r-price,.price{font-variant-numeric:lining-nums tabular-nums;font-weight:500}
+:lang(ar),.rc .rc-ar,.meal .m-ar{font-family:var(--far)!important;letter-spacing:0!important;font-weight:700;font-style:normal!important}
 .rc .rc-ar{font-size:3.4rem;line-height:1.2}
 .meal .m-ar{font-size:3.4rem;line-height:1.2}
 /* Nom du riad : inscription en capitales espacées */
-.site-header .brand{text-transform:uppercase;letter-spacing:.2em;font-size:1rem}
-.site-footer .ft-brand{text-transform:uppercase;letter-spacing:.14em;font-size:1.6rem}
+.site-header .brand{text-transform:uppercase;letter-spacing:.18em;font-size:1.02rem;font-weight:600}
+.site-footer .ft-brand{text-transform:uppercase;letter-spacing:.12em;font-size:1.6rem;font-weight:500}
 .kick:lang(ar){font-size:2.4rem!important;line-height:1.2;text-transform:none}
-/* Titres animés ligne par ligne : la descente de Marcellus (g, p, q) dépasse la ligne, on agrandit le masque */
-[data-split] .sl{padding-bottom:.16em;margin-bottom:-.16em}
+/* Titres animés ligne par ligne : on agrandit le masque pour les descendantes (g, p, q) et l'italique */
+[data-split] .sl{padding-bottom:.18em;margin-bottom:-.18em;padding-right:.06em}
