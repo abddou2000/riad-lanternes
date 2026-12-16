@@ -23,7 +23,7 @@ class GallerySeeder extends Seeder
         if (GalleryPhoto::query()->exists()) {
             return;
         }
-        /** @var list<array{file:string, category:string, title:string, title_en?:string, real?:bool}> $items */
+        /** @var list<array{file:string, category:string, title:string, title_en?:string, real?:bool, credit?:string}> $items */
         $items = json_decode((string) file_get_contents(database_path(self::DIR.'manifest.json')), true, flags: JSON_THROW_ON_ERROR);
 
         foreach (array_values($items) as $pos => $it) {
@@ -39,7 +39,7 @@ class GallerySeeder extends Seeder
                 'translations' => isset($it['title_en']) ? ['en' => ['title' => $it['title_en']]] : null,
             ]);
             $photo->addMedia($file)->preservingOriginal()
-                ->withCustomProperties(AddGalleryPhotos::dimensions($file) + ['illustration' => ! ($it['real'] ?? false)])
+                ->withCustomProperties(AddGalleryPhotos::dimensions($file) + ['illustration' => ! ($it['real'] ?? false)] + (isset($it['credit']) ? ['credit' => $it['credit']] : []))
                 ->toMediaCollection('photo');
         }
     }

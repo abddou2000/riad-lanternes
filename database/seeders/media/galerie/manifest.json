@@ -1,114 +1,16 @@
 [
  {
+  "file": "gen-007.webp",
+  "category": "details",
+  "title": "Zellige étoilé",
+  "title_en": "Star zellige",
+  "real": false
+ },
+ {
   "file": "reel-00.webp",
   "category": "chambres",
   "title": "Chambre simple, zellige bleu",
   "title_en": "Single room, blue zellige",
-  "real": true
- },
- {
-  "file": "reel-01.webp",
-  "category": "chambres",
-  "title": "Chambre Yasmine sous la lanterne",
-  "title_en": "The Yasmine room under the lantern",
-  "real": true
- },
- {
-  "file": "reel-03.webp",
-  "category": "chambres",
-  "title": "Lit double et tables de chevet",
-  "title_en": "Double bed and bedside tables",
-  "real": true
- },
- {
-  "file": "reel-06.webp",
-  "category": "chambres",
-  "title": "Chambre au bandeau bleu",
-  "title_en": "The room with the blue band",
-  "real": true
- },
- {
-  "file": "reel-08.webp",
-  "category": "chambres",
-  "title": "Commode en bois sculpté",
-  "title_en": "Carved wooden chest",
-  "real": true
- },
- {
-  "file": "reel-09.webp",
-  "category": "chambres",
-  "title": "Rideaux et lumière du matin",
-  "title_en": "Curtains and morning light",
-  "real": true
- },
- {
-  "file": "reel-11.webp",
-  "category": "chambres",
-  "title": "Chambre twin",
-  "title_en": "Twin room",
-  "real": true
- },
- {
-  "file": "reel-12.webp",
-  "category": "chambres",
-  "title": "Deux lits, tapis berbère",
-  "title_en": "Two beds, Berber rug",
-  "real": true
- },
- {
-  "file": "reel-14.webp",
-  "category": "chambres",
-  "title": "Chambre twin, appliques en laiton",
-  "title_en": "Twin room, brass sconces",
-  "real": true
- },
- {
-  "file": "reel-16.webp",
-  "category": "chambres",
-  "title": "Suite aux portes sculptées",
-  "title_en": "Suite with carved doors",
-  "real": true
- },
- {
-  "file": "reel-17.webp",
-  "category": "chambres",
-  "title": "La suite, lanterne allumée",
-  "title_en": "The suite, lantern lit",
-  "real": true
- },
- {
-  "file": "reel-18.webp",
-  "category": "chambres",
-  "title": "La suite le soir",
-  "title_en": "The suite at night",
-  "real": true
- },
- {
-  "file": "reel-19.webp",
-  "category": "chambres",
-  "title": "Linge blanc et appliques",
-  "title_en": "White linen and sconces",
-  "real": true
- },
- {
-  "file": "reel-21.webp",
-  "category": "salles-d-eau",
-  "title": "Arche en cèdre vers la salle d'eau",
-  "title_en": "Cedar arch to the bathroom",
-  "real": true
- },
- {
-  "file": "reel-22.webp",
-  "category": "salles-d-eau",
-  "title": "Salle d'eau en tadelakt",
-  "title_en": "Tadelakt bathroom",
-  "real": true
- },
- {
-  "file": "reel-23.webp",
-  "category": "salles-d-eau",
-  "title": "Douche et miroir ciselé",
-  "title_en": "Shower and chiselled mirror",
   "real": true
  },
  {
@@ -119,31 +21,10 @@
   "real": false
  },
  {
-  "file": "gen-001.webp",
-  "category": "patio",
-  "title": "Le patio à la nuit tombée",
-  "title_en": "The patio at nightfall",
-  "real": false
- },
- {
   "file": "gen-002.webp",
   "category": "medina",
   "title": "Le derb qui mène au riad",
   "title_en": "The lane leading to the riad",
-  "real": false
- },
- {
-  "file": "gen-003.webp",
-  "category": "medina",
-  "title": "Excursion dans l'Atlas",
-  "title_en": "Day trip to the Atlas",
-  "real": false
- },
- {
-  "file": "gen-004.webp",
-  "category": "hammam",
-  "title": "Le hammam, lumière zénithale",
-  "title_en": "The hammam under skylights",
   "real": false
  },
  {
@@ -161,46 +42,18 @@
   "real": false
  },
  {
-  "file": "gen-007.webp",
-  "category": "details",
-  "title": "Zellige étoilé",
-  "title_en": "Star zellige",
+  "file": "gen-004.webp",
+  "category": "hammam",
+  "title": "Le hammam, lumière zénithale",
+  "title_en": "The hammam under skylights",
   "real": false
  },
  {
-  "file": "gen-008.webp",
-  "category": "chambres",
-  "title": "Suite ouverte sur la terrasse",
-  "title_en": "Suite opening onto the terrace",
-  "real": false
- },
- {
-  "file": "gen-009.webp",
-  "category": "chambres",
-  "title": "Chambre aux moucharabiehs",
-  "title_en": "Room with mashrabiya screens",
-  "real": false
- },
- {
-  "file": "gen-010.webp",
-  "category": "chambres",
-  "title": "Suite familiale",
-  "title_en": "Family suite",
-  "real": false
- },
- {
-  "file": "gen-011.webp",
+  "file": "reel-21.webp",
   "category": "salles-d-eau",
-  "title": "Douche en zellige vert",
-  "title_en": "Green zellige shower",
-  "real": false
- },
- {
-  "file": "gen-012.webp",
-  "category": "chambres",
-  "title": "Chambre Rommane",
-  "title_en": "The Rommane room",
-  "real": false
+  "title": "Arche en cèdre vers la salle d'eau",
+  "title_en": "Cedar arch to the bathroom",
+  "real": true
  },
  {
   "file": "gen-013.webp",
@@ -210,11 +63,41 @@
   "real": false
  },
  {
-  "file": "gen-014.webp",
-  "category": "details",
-  "title": "Porte et lanterne",
-  "title_en": "Door and lantern",
+  "file": "reel-01.webp",
+  "category": "chambres",
+  "title": "Chambre Yasmine sous la lanterne",
+  "title_en": "The Yasmine room under the lantern",
+  "real": true
+ },
+ {
+  "file": "gen-001.webp",
+  "category": "patio",
+  "title": "Le patio à la nuit tombée",
+  "title_en": "The patio at nightfall",
   "real": false
+ },
+ {
+  "file": "gen-003.webp",
+  "category": "medina",
+  "title": "Excursion dans l'Atlas",
+  "title_en": "Day trip to the Atlas",
+  "real": false
+ },
+ {
+  "file": "unsplash-064.webp",
+  "category": "table",
+  "title": "Thé à la menthe",
+  "title_en": "Mint tea",
+  "real": false,
+  "credit": "unsplash:1750859468404-db01cc8c59c2"
+ },
+ {
+  "file": "unsplash-088.webp",
+  "category": "terrasse",
+  "title": "Terrasse au soleil",
+  "title_en": "Sunny terrace",
+  "real": false,
+  "credit": "unsplash:1527534079274-21dc9147f3d0"
  },
  {
   "file": "gen-015.webp",
@@ -224,10 +107,130 @@
   "real": false
  },
  {
+  "file": "reel-22.webp",
+  "category": "salles-d-eau",
+  "title": "Salle d'eau en tadelakt",
+  "title_en": "Tadelakt bathroom",
+  "real": true
+ },
+ {
+  "file": "gen-014.webp",
+  "category": "details",
+  "title": "Porte et lanterne",
+  "title_en": "Door and lantern",
+  "real": false
+ },
+ {
+  "file": "reel-03.webp",
+  "category": "chambres",
+  "title": "Lit double et tables de chevet",
+  "title_en": "Double bed and bedside tables",
+  "real": true
+ },
+ {
+  "file": "unsplash-026.webp",
+  "category": "patio",
+  "title": "Le patio au calme",
+  "title_en": "The quiet patio",
+  "real": false,
+  "credit": "unsplash:1750859464437-b66433efd869"
+ },
+ {
+  "file": "gen-018.webp",
+  "category": "medina",
+  "title": "Ruelle de la médina le soir",
+  "title_en": "Medina alley at night",
+  "real": false
+ },
+ {
+  "file": "unsplash-065.webp",
+  "category": "table",
+  "title": "Petit-déjeuner du riad",
+  "title_en": "Riad breakfast",
+  "real": false,
+  "credit": "unsplash:1591299089616-c9604047b1a6"
+ },
+ {
+  "file": "unsplash-089.webp",
+  "category": "terrasse",
+  "title": "Coucher de soleil",
+  "title_en": "Sunset",
+  "real": false,
+  "credit": "unsplash:1771681208474-df56bf7a4db5"
+ },
+ {
+  "file": "unsplash-096.webp",
+  "category": "hammam",
+  "title": "Hammam et vapeur",
+  "title_en": "Hammam steam",
+  "real": false,
+  "credit": "unsplash:1706036957257-1be06faf7486"
+ },
+ {
+  "file": "reel-23.webp",
+  "category": "salles-d-eau",
+  "title": "Douche et miroir ciselé",
+  "title_en": "Shower and chiselled mirror",
+  "real": true
+ },
+ {
   "file": "gen-016.webp",
   "category": "details",
   "title": "Porte encadrée de zellige",
   "title_en": "Door framed in zellige",
+  "real": false
+ },
+ {
+  "file": "reel-06.webp",
+  "category": "chambres",
+  "title": "Chambre au bandeau bleu",
+  "title_en": "The room with the blue band",
+  "real": true
+ },
+ {
+  "file": "unsplash-027.webp",
+  "category": "patio",
+  "title": "Colonnes et zellige",
+  "title_en": "Columns and zellige",
+  "real": false,
+  "credit": "unsplash:1761828122922-5a839ada5b76"
+ },
+ {
+  "file": "gen-019.webp",
+  "category": "medina",
+  "title": "Arche ocre de la médina",
+  "title_en": "Ochre arch in the medina",
+  "real": false
+ },
+ {
+  "file": "unsplash-066.webp",
+  "category": "table",
+  "title": "Tajine du jour",
+  "title_en": "Tagine of the day",
+  "real": false,
+  "credit": "unsplash:1518439532222-5dcc881e74b8"
+ },
+ {
+  "file": "unsplash-090.webp",
+  "category": "terrasse",
+  "title": "Terrasse fleurie",
+  "title_en": "Terrace in bloom",
+  "real": false,
+  "credit": "unsplash:1758621710061-9c6e18b96f5f"
+ },
+ {
+  "file": "unsplash-097.webp",
+  "category": "hammam",
+  "title": "Bassin du hammam",
+  "title_en": "Hammam pool",
+  "real": false,
+  "credit": "unsplash:1714648775477-a15cc5aed21f"
+ },
+ {
+  "file": "gen-011.webp",
+  "category": "salles-d-eau",
+  "title": "Douche en zellige vert",
+  "title_en": "Green zellige shower",
   "real": false
  },
  {
@@ -238,18 +241,59 @@
   "real": false
  },
  {
-  "file": "gen-018.webp",
-  "category": "medina",
-  "title": "Ruelle de la médina le soir",
-  "title_en": "Medina alley at night",
-  "real": false
+  "file": "reel-08.webp",
+  "category": "chambres",
+  "title": "Commode en bois sculpté",
+  "title_en": "Carved wooden chest",
+  "real": true
  },
  {
-  "file": "gen-019.webp",
+  "file": "unsplash-028.webp",
+  "category": "patio",
+  "title": "Bassin du patio",
+  "title_en": "Patio pool",
+  "real": false,
+  "credit": "unsplash:1759250451654-72ab594ba2c9"
+ },
+ {
+  "file": "unsplash-046.webp",
   "category": "medina",
-  "title": "Arche ocre de la médina",
-  "title_en": "Ochre arch in the medina",
-  "real": false
+  "title": "Ruelle de la médina",
+  "title_en": "Medina alley",
+  "real": false,
+  "credit": "unsplash:1771148886150-fe1784951a68"
+ },
+ {
+  "file": "unsplash-067.webp",
+  "category": "table",
+  "title": "Pâtisseries maison",
+  "title_en": "Homemade pastries",
+  "real": false,
+  "credit": "unsplash:1541168350939-a118c5c13b4d"
+ },
+ {
+  "file": "unsplash-091.webp",
+  "category": "terrasse",
+  "title": "Vue sur la Koutoubia",
+  "title_en": "View of the Koutoubia",
+  "real": false,
+  "credit": "unsplash:1702211374779-792e3df71b59"
+ },
+ {
+  "file": "unsplash-098.webp",
+  "category": "hammam",
+  "title": "Rituel du savon noir",
+  "title_en": "Black soap ritual",
+  "real": false,
+  "credit": "unsplash:1714648775497-9f54f75eb3ea"
+ },
+ {
+  "file": "unsplash-101.webp",
+  "category": "salles-d-eau",
+  "title": "Vasque en tadelakt",
+  "title_en": "Tadelakt basin",
+  "real": false,
+  "credit": "unsplash:1659614536075-2cf8f82cf9db"
  },
  {
   "file": "gen-020.webp",
@@ -259,10 +303,782 @@
   "real": false
  },
  {
+  "file": "reel-09.webp",
+  "category": "chambres",
+  "title": "Rideaux et lumière du matin",
+  "title_en": "Curtains and morning light",
+  "real": true
+ },
+ {
+  "file": "unsplash-029.webp",
+  "category": "patio",
+  "title": "Galerie sous les arcs",
+  "title_en": "Arched gallery",
+  "real": false,
+  "credit": "unsplash:1792072857608-d038ee15bd29"
+ },
+ {
+  "file": "unsplash-047.webp",
+  "category": "medina",
+  "title": "Souk aux épices",
+  "title_en": "Spice souk",
+  "real": false,
+  "credit": "unsplash:1779032969957-31b96ad01ea3"
+ },
+ {
+  "file": "unsplash-068.webp",
+  "category": "table",
+  "title": "Dîner aux bougies",
+  "title_en": "Candlelit dinner",
+  "real": false,
+  "credit": "unsplash:1567708415681-d1d249e182eb"
+ },
+ {
+  "file": "unsplash-092.webp",
+  "category": "terrasse",
+  "title": "Terrasse au soleil",
+  "title_en": "Sunny terrace",
+  "real": false,
+  "credit": "unsplash:1675782357250-8329a7677819"
+ },
+ {
+  "file": "unsplash-099.webp",
+  "category": "hammam",
+  "title": "Hammam et vapeur",
+  "title_en": "Hammam steam",
+  "real": false,
+  "credit": "unsplash:1714648775473-7fe6e5627f75"
+ },
+ {
   "file": "gen-021.webp",
   "category": "details",
   "title": "Ombre du moucharabieh",
   "title_en": "Mashrabiya shadow",
   "real": false
+ },
+ {
+  "file": "reel-11.webp",
+  "category": "chambres",
+  "title": "Chambre twin",
+  "title_en": "Twin room",
+  "real": true
+ },
+ {
+  "file": "unsplash-030.webp",
+  "category": "patio",
+  "title": "Lumière du matin",
+  "title_en": "Morning light",
+  "real": false,
+  "credit": "unsplash:1750859513748-90ad9625f1ae"
+ },
+ {
+  "file": "unsplash-048.webp",
+  "category": "medina",
+  "title": "Poteries du souk",
+  "title_en": "Souk pottery",
+  "real": false,
+  "credit": "unsplash:1706794831005-e0cbae755fae"
+ },
+ {
+  "file": "unsplash-069.webp",
+  "category": "table",
+  "title": "Épices et saveurs",
+  "title_en": "Spices and flavours",
+  "real": false,
+  "credit": "unsplash:1574810134700-b6ba48d151a0"
+ },
+ {
+  "file": "unsplash-093.webp",
+  "category": "terrasse",
+  "title": "Coucher de soleil",
+  "title_en": "Sunset",
+  "real": false,
+  "credit": "unsplash:1782666052449-f51fe1cf388c"
+ },
+ {
+  "file": "unsplash-100.webp",
+  "category": "hammam",
+  "title": "Bassin du hammam",
+  "title_en": "Hammam pool",
+  "real": false,
+  "credit": "unsplash:1740744931699-11d1db68c0d4"
+ },
+ {
+  "file": "unsplash-000.webp",
+  "category": "details",
+  "title": "Zellige en étoile",
+  "title_en": "Star zellige",
+  "real": false,
+  "credit": "unsplash:1757009400553-48283071014c"
+ },
+ {
+  "file": "reel-12.webp",
+  "category": "chambres",
+  "title": "Deux lits, tapis berbère",
+  "title_en": "Two beds, Berber rug",
+  "real": true
+ },
+ {
+  "file": "unsplash-031.webp",
+  "category": "patio",
+  "title": "Orangers du patio",
+  "title_en": "Patio orange trees",
+  "real": false,
+  "credit": "unsplash:1758621664490-d144666a1488"
+ },
+ {
+  "file": "unsplash-049.webp",
+  "category": "medina",
+  "title": "Place au crépuscule",
+  "title_en": "Square at dusk",
+  "real": false,
+  "credit": "unsplash:1782666052404-ec3c7fc56bfd"
+ },
+ {
+  "file": "unsplash-070.webp",
+  "category": "table",
+  "title": "Thé à la menthe",
+  "title_en": "Mint tea",
+  "real": false,
+  "credit": "unsplash:1793981409169-9338dbf8e8bb"
+ },
+ {
+  "file": "unsplash-094.webp",
+  "category": "terrasse",
+  "title": "Terrasse fleurie",
+  "title_en": "Terrace in bloom",
+  "real": false,
+  "credit": "unsplash:1527854665458-95230125ed91"
+ },
+ {
+  "file": "unsplash-001.webp",
+  "category": "details",
+  "title": "Fontaine murale",
+  "title_en": "Wall fountain",
+  "real": false,
+  "credit": "unsplash:1750859537685-24f071b0ae8f"
+ },
+ {
+  "file": "reel-14.webp",
+  "category": "chambres",
+  "title": "Chambre twin, appliques en laiton",
+  "title_en": "Twin room, brass sconces",
+  "real": true
+ },
+ {
+  "file": "unsplash-032.webp",
+  "category": "patio",
+  "title": "Le patio au calme",
+  "title_en": "The quiet patio",
+  "real": false,
+  "credit": "unsplash:1750859479417-54383840d7e7"
+ },
+ {
+  "file": "unsplash-050.webp",
+  "category": "medina",
+  "title": "Toits de Marrakech",
+  "title_en": "Marrakech rooftops",
+  "real": false,
+  "credit": "unsplash:1769717476849-672b259cf7df"
+ },
+ {
+  "file": "unsplash-071.webp",
+  "category": "table",
+  "title": "Petit-déjeuner du riad",
+  "title_en": "Riad breakfast",
+  "real": false,
+  "credit": "unsplash:1763571494240-e88c4ae18742"
+ },
+ {
+  "file": "unsplash-095.webp",
+  "category": "terrasse",
+  "title": "Vue sur la Koutoubia",
+  "title_en": "View of the Koutoubia",
+  "real": false,
+  "credit": "unsplash:1771681208418-907e3ac3fa9b"
+ },
+ {
+  "file": "unsplash-002.webp",
+  "category": "details",
+  "title": "Lanterne ciselée",
+  "title_en": "Chiselled lantern",
+  "real": false,
+  "credit": "unsplash:1771148885678-6e9eead7e8dc"
+ },
+ {
+  "file": "reel-16.webp",
+  "category": "chambres",
+  "title": "Suite aux portes sculptées",
+  "title_en": "Suite with carved doors",
+  "real": true
+ },
+ {
+  "file": "unsplash-033.webp",
+  "category": "patio",
+  "title": "Colonnes et zellige",
+  "title_en": "Columns and zellige",
+  "real": false,
+  "credit": "unsplash:1783869251087-66c331cb474c"
+ },
+ {
+  "file": "unsplash-051.webp",
+  "category": "medina",
+  "title": "Jardin bleu",
+  "title_en": "Blue garden",
+  "real": false,
+  "credit": "unsplash:1706541367069-cfef96070d5c"
+ },
+ {
+  "file": "unsplash-072.webp",
+  "category": "table",
+  "title": "Tajine du jour",
+  "title_en": "Tagine of the day",
+  "real": false,
+  "credit": "unsplash:1773209927898-a0a7e0a13125"
+ },
+ {
+  "file": "unsplash-003.webp",
+  "category": "details",
+  "title": "Porte cloutée",
+  "title_en": "Studded door",
+  "real": false,
+  "credit": "unsplash:1660029713177-a9474780cfde"
+ },
+ {
+  "file": "reel-17.webp",
+  "category": "chambres",
+  "title": "La suite, lanterne allumée",
+  "title_en": "The suite, lantern lit",
+  "real": true
+ },
+ {
+  "file": "unsplash-034.webp",
+  "category": "patio",
+  "title": "Bassin du patio",
+  "title_en": "Patio pool",
+  "real": false,
+  "credit": "unsplash:1760727467352-2930cb4eacb6"
+ },
+ {
+  "file": "unsplash-052.webp",
+  "category": "medina",
+  "title": "Vanneries du souk",
+  "title_en": "Souk baskets",
+  "real": false,
+  "credit": "unsplash:1767396025166-1a135a68539f"
+ },
+ {
+  "file": "unsplash-073.webp",
+  "category": "table",
+  "title": "Pâtisseries maison",
+  "title_en": "Homemade pastries",
+  "real": false,
+  "credit": "unsplash:1761168955192-d710bf401325"
+ },
+ {
+  "file": "unsplash-004.webp",
+  "category": "details",
+  "title": "Plafond en cèdre",
+  "title_en": "Cedar ceiling",
+  "real": false,
+  "credit": "unsplash:1708823081954-1a9fd9266e9d"
+ },
+ {
+  "file": "reel-18.webp",
+  "category": "chambres",
+  "title": "La suite le soir",
+  "title_en": "The suite at night",
+  "real": true
+ },
+ {
+  "file": "unsplash-035.webp",
+  "category": "patio",
+  "title": "Galerie sous les arcs",
+  "title_en": "Arched gallery",
+  "real": false,
+  "credit": "unsplash:1761456306087-5f46fec09d28"
+ },
+ {
+  "file": "unsplash-053.webp",
+  "category": "medina",
+  "title": "Derb à l'ombre",
+  "title_en": "Shaded derb",
+  "real": false,
+  "credit": "unsplash:1677837488142-a85ffbffe408"
+ },
+ {
+  "file": "unsplash-074.webp",
+  "category": "table",
+  "title": "Dîner aux bougies",
+  "title_en": "Candlelit dinner",
+  "real": false,
+  "credit": "unsplash:1682370207954-c8a9cccaabb4"
+ },
+ {
+  "file": "unsplash-005.webp",
+  "category": "details",
+  "title": "Stuc sculpté",
+  "title_en": "Carved stucco",
+  "real": false,
+  "credit": "unsplash:1505576391880-b3f9d713dc4f"
+ },
+ {
+  "file": "reel-19.webp",
+  "category": "chambres",
+  "title": "Linge blanc et appliques",
+  "title_en": "White linen and sconces",
+  "real": true
+ },
+ {
+  "file": "unsplash-036.webp",
+  "category": "patio",
+  "title": "Lumière du matin",
+  "title_en": "Morning light",
+  "real": false,
+  "credit": "unsplash:1762537628442-4a086196e01c"
+ },
+ {
+  "file": "unsplash-054.webp",
+  "category": "medina",
+  "title": "Ruelle de la médina",
+  "title_en": "Medina alley",
+  "real": false,
+  "credit": "unsplash:1713607763620-dbfe9c10b3ff"
+ },
+ {
+  "file": "unsplash-075.webp",
+  "category": "table",
+  "title": "Épices et saveurs",
+  "title_en": "Spices and flavours",
+  "real": false,
+  "credit": "unsplash:1643019237176-8ae0859f1123"
+ },
+ {
+  "file": "unsplash-006.webp",
+  "category": "details",
+  "title": "Céramique de Fès",
+  "title_en": "Fez ceramics",
+  "real": false,
+  "credit": "unsplash:1775663472406-c3a809895ef6"
+ },
+ {
+  "file": "gen-008.webp",
+  "category": "chambres",
+  "title": "Suite ouverte sur la terrasse",
+  "title_en": "Suite opening onto the terrace",
+  "real": false
+ },
+ {
+  "file": "unsplash-037.webp",
+  "category": "patio",
+  "title": "Orangers du patio",
+  "title_en": "Patio orange trees",
+  "real": false,
+  "credit": "unsplash:1628642004970-1da51c8c7dec"
+ },
+ {
+  "file": "unsplash-055.webp",
+  "category": "medina",
+  "title": "Souk aux épices",
+  "title_en": "Spice souk",
+  "real": false,
+  "credit": "unsplash:1518978478775-2915324171f5"
+ },
+ {
+  "file": "unsplash-076.webp",
+  "category": "table",
+  "title": "Thé à la menthe",
+  "title_en": "Mint tea",
+  "real": false,
+  "credit": "unsplash:1517314626714-ac1b9a16515e"
+ },
+ {
+  "file": "unsplash-007.webp",
+  "category": "details",
+  "title": "Ombres de lanterne",
+  "title_en": "Lantern shadows",
+  "real": false,
+  "credit": "unsplash:1763998861638-c83bef652bd7"
+ },
+ {
+  "file": "gen-009.webp",
+  "category": "chambres",
+  "title": "Chambre aux moucharabiehs",
+  "title_en": "Room with mashrabiya screens",
+  "real": false
+ },
+ {
+  "file": "unsplash-038.webp",
+  "category": "patio",
+  "title": "Le patio au calme",
+  "title_en": "The quiet patio",
+  "real": false,
+  "credit": "unsplash:1570133435573-fcb96d98f69b"
+ },
+ {
+  "file": "unsplash-056.webp",
+  "category": "medina",
+  "title": "Poteries du souk",
+  "title_en": "Souk pottery",
+  "real": false,
+  "credit": "unsplash:1747601387800-69f88db0f1f1"
+ },
+ {
+  "file": "unsplash-077.webp",
+  "category": "table",
+  "title": "Petit-déjeuner du riad",
+  "title_en": "Riad breakfast",
+  "real": false,
+  "credit": "unsplash:1743193144380-385d284731db"
+ },
+ {
+  "file": "unsplash-008.webp",
+  "category": "details",
+  "title": "Arc polylobé",
+  "title_en": "Lobed arch",
+  "real": false,
+  "credit": "unsplash:1778752780895-2acda26b135e"
+ },
+ {
+  "file": "gen-010.webp",
+  "category": "chambres",
+  "title": "Suite familiale",
+  "title_en": "Family suite",
+  "real": false
+ },
+ {
+  "file": "unsplash-039.webp",
+  "category": "patio",
+  "title": "Colonnes et zellige",
+  "title_en": "Columns and zellige",
+  "real": false,
+  "credit": "unsplash:1570133435807-5feefeb2d196"
+ },
+ {
+  "file": "unsplash-057.webp",
+  "category": "medina",
+  "title": "Place au crépuscule",
+  "title_en": "Square at dusk",
+  "real": false,
+  "credit": "unsplash:1722180862276-970599009d51"
+ },
+ {
+  "file": "unsplash-009.webp",
+  "category": "details",
+  "title": "Mosaïque bleue",
+  "title_en": "Blue mosaic",
+  "real": false,
+  "credit": "unsplash:1762537628452-1ba35ae454e4"
+ },
+ {
+  "file": "gen-012.webp",
+  "category": "chambres",
+  "title": "Chambre Rommane",
+  "title_en": "The Rommane room",
+  "real": false
+ },
+ {
+  "file": "unsplash-040.webp",
+  "category": "patio",
+  "title": "Bassin du patio",
+  "title_en": "Patio pool",
+  "real": false,
+  "credit": "unsplash:1624804823268-7d5454caa8c8"
+ },
+ {
+  "file": "unsplash-058.webp",
+  "category": "medina",
+  "title": "Toits de Marrakech",
+  "title_en": "Marrakech rooftops",
+  "real": false,
+  "credit": "unsplash:1716146755954-4f197a5b6031"
+ },
+ {
+  "file": "unsplash-010.webp",
+  "category": "details",
+  "title": "Zellige en étoile",
+  "title_en": "Star zellige",
+  "real": false,
+  "credit": "unsplash:1628642393776-70a715f2cc40"
+ },
+ {
+  "file": "unsplash-078.webp",
+  "category": "chambres",
+  "title": "Chambre aux lanternes",
+  "title_en": "Lantern room",
+  "real": false,
+  "credit": "unsplash:1505577058444-a3dab90d4253"
+ },
+ {
+  "file": "unsplash-041.webp",
+  "category": "patio",
+  "title": "Galerie sous les arcs",
+  "title_en": "Arched gallery",
+  "real": false,
+  "credit": "unsplash:1668361635138-98fc110f0b7f"
+ },
+ {
+  "file": "unsplash-059.webp",
+  "category": "medina",
+  "title": "Jardin bleu",
+  "title_en": "Blue garden",
+  "real": false,
+  "credit": "unsplash:1674227051125-4b0d5184cf9f"
+ },
+ {
+  "file": "unsplash-011.webp",
+  "category": "details",
+  "title": "Fontaine murale",
+  "title_en": "Wall fountain",
+  "real": false,
+  "credit": "unsplash:1672753147005-9f56f4548216"
+ },
+ {
+  "file": "unsplash-079.webp",
+  "category": "chambres",
+  "title": "Suite sous l'arc",
+  "title_en": "Suite under the arch",
+  "real": false,
+  "credit": "unsplash:1544234674-d099c6efdb0d"
+ },
+ {
+  "file": "unsplash-042.webp",
+  "category": "patio",
+  "title": "Lumière du matin",
+  "title_en": "Morning light",
+  "real": false,
+  "credit": "unsplash:1602681797891-a1003186de8c"
+ },
+ {
+  "file": "unsplash-060.webp",
+  "category": "medina",
+  "title": "Vanneries du souk",
+  "title_en": "Souk baskets",
+  "real": false,
+  "credit": "unsplash:1674227053748-0b0d0ad0b7c9"
+ },
+ {
+  "file": "unsplash-012.webp",
+  "category": "details",
+  "title": "Lanterne ciselée",
+  "title_en": "Chiselled lantern",
+  "real": false,
+  "credit": "unsplash:1732832133237-d947499e75d2"
+ },
+ {
+  "file": "unsplash-080.webp",
+  "category": "chambres",
+  "title": "Lit et tadelakt",
+  "title_en": "Bed and tadelakt",
+  "real": false,
+  "credit": "unsplash:1527776702328-f127392d764f"
+ },
+ {
+  "file": "unsplash-043.webp",
+  "category": "patio",
+  "title": "Orangers du patio",
+  "title_en": "Patio orange trees",
+  "real": false,
+  "credit": "unsplash:1628962601069-ffe240250c35"
+ },
+ {
+  "file": "unsplash-061.webp",
+  "category": "medina",
+  "title": "Derb à l'ombre",
+  "title_en": "Shaded derb",
+  "real": false,
+  "credit": "unsplash:1772203151689-9aef3e0396be"
+ },
+ {
+  "file": "unsplash-013.webp",
+  "category": "details",
+  "title": "Porte cloutée",
+  "title_en": "Studded door",
+  "real": false,
+  "credit": "unsplash:1775259440675-2c4bfdf02418"
+ },
+ {
+  "file": "unsplash-081.webp",
+  "category": "chambres",
+  "title": "Coin lecture",
+  "title_en": "Reading corner",
+  "real": false,
+  "credit": "unsplash:1770872938037-390c2f1a987f"
+ },
+ {
+  "file": "unsplash-044.webp",
+  "category": "patio",
+  "title": "Le patio au calme",
+  "title_en": "The quiet patio",
+  "real": false,
+  "credit": "unsplash:1697028733028-e2a104b952b9"
+ },
+ {
+  "file": "unsplash-062.webp",
+  "category": "medina",
+  "title": "Ruelle de la médina",
+  "title_en": "Medina alley",
+  "real": false,
+  "credit": "unsplash:1512958789358-4effcbe171a0"
+ },
+ {
+  "file": "unsplash-014.webp",
+  "category": "details",
+  "title": "Plafond en cèdre",
+  "title_en": "Cedar ceiling",
+  "real": false,
+  "credit": "unsplash:1610578347582-fe8f1b106d1b"
+ },
+ {
+  "file": "unsplash-082.webp",
+  "category": "chambres",
+  "title": "Chambre au calme",
+  "title_en": "Quiet room",
+  "real": false,
+  "credit": "unsplash:1527781277828-b91cf323503a"
+ },
+ {
+  "file": "unsplash-045.webp",
+  "category": "patio",
+  "title": "Colonnes et zellige",
+  "title_en": "Columns and zellige",
+  "real": false,
+  "credit": "unsplash:1708804654353-7ef66cba7776"
+ },
+ {
+  "file": "unsplash-063.webp",
+  "category": "medina",
+  "title": "Souk aux épices",
+  "title_en": "Spice souk",
+  "real": false,
+  "credit": "unsplash:1692089265184-f0941cbe333c"
+ },
+ {
+  "file": "unsplash-015.webp",
+  "category": "details",
+  "title": "Stuc sculpté",
+  "title_en": "Carved stucco",
+  "real": false,
+  "credit": "unsplash:1778423618443-6a9c410a98ec"
+ },
+ {
+  "file": "unsplash-083.webp",
+  "category": "chambres",
+  "title": "Chambre aux lanternes",
+  "title_en": "Lantern room",
+  "real": false,
+  "credit": "unsplash:1657040899594-34f4b6739988"
+ },
+ {
+  "file": "unsplash-016.webp",
+  "category": "details",
+  "title": "Céramique de Fès",
+  "title_en": "Fez ceramics",
+  "real": false,
+  "credit": "unsplash:1762380371774-33cf970e5e8e"
+ },
+ {
+  "file": "unsplash-084.webp",
+  "category": "chambres",
+  "title": "Suite sous l'arc",
+  "title_en": "Suite under the arch",
+  "real": false,
+  "credit": "unsplash:1559841644-08984562005a"
+ },
+ {
+  "file": "unsplash-017.webp",
+  "category": "details",
+  "title": "Ombres de lanterne",
+  "title_en": "Lantern shadows",
+  "real": false,
+  "credit": "unsplash:1762380371959-96d7d36c09bd"
+ },
+ {
+  "file": "unsplash-085.webp",
+  "category": "chambres",
+  "title": "Lit et tadelakt",
+  "title_en": "Bed and tadelakt",
+  "real": false,
+  "credit": "unsplash:1759472659432-3232e42d04d2"
+ },
+ {
+  "file": "unsplash-018.webp",
+  "category": "details",
+  "title": "Arc polylobé",
+  "title_en": "Lobed arch",
+  "real": false,
+  "credit": "unsplash:1762380371879-422a56723231"
+ },
+ {
+  "file": "unsplash-086.webp",
+  "category": "chambres",
+  "title": "Coin lecture",
+  "title_en": "Reading corner",
+  "real": false,
+  "credit": "unsplash:1559841771-599b6eeaca62"
+ },
+ {
+  "file": "unsplash-019.webp",
+  "category": "details",
+  "title": "Mosaïque bleue",
+  "title_en": "Blue mosaic",
+  "real": false,
+  "credit": "unsplash:1665138624079-4451c471efc1"
+ },
+ {
+  "file": "unsplash-087.webp",
+  "category": "chambres",
+  "title": "Chambre au calme",
+  "title_en": "Quiet room",
+  "real": false,
+  "credit": "unsplash:1667054430237-2a2afe4cb863"
+ },
+ {
+  "file": "unsplash-020.webp",
+  "category": "details",
+  "title": "Zellige en étoile",
+  "title_en": "Star zellige",
+  "real": false,
+  "credit": "unsplash:1761940546615-1afd0b0fee08"
+ },
+ {
+  "file": "unsplash-021.webp",
+  "category": "details",
+  "title": "Fontaine murale",
+  "title_en": "Wall fountain",
+  "real": false,
+  "credit": "unsplash:1775259332529-3cfb6ab994de"
+ },
+ {
+  "file": "unsplash-022.webp",
+  "category": "details",
+  "title": "Lanterne ciselée",
+  "title_en": "Chiselled lantern",
+  "real": false,
+  "credit": "unsplash:1561084092-f409d06f91f3"
+ },
+ {
+  "file": "unsplash-023.webp",
+  "category": "details",
+  "title": "Porte cloutée",
+  "title_en": "Studded door",
+  "real": false,
+  "credit": "unsplash:1567981964337-06c83040df3f"
+ },
+ {
+  "file": "unsplash-024.webp",
+  "category": "details",
+  "title": "Plafond en cèdre",
+  "title_en": "Cedar ceiling",
+  "real": false,
+  "credit": "unsplash:1590250998460-ebbc33182ce7"
+ },
+ {
+  "file": "unsplash-025.webp",
+  "category": "details",
+  "title": "Stuc sculpté",
+  "title_en": "Carved stucco",
+  "real": false,
+  "credit": "unsplash:1761416182644-2d9d4f432563"
  }
 ]
