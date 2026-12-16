@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex">
 <title>{{ $title }}</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#14110f;--mut:#6b625a;--acc:#b5562e;--line:#e4ddd3}
   *{box-sizing:border-box}
-  body{margin:0;background:#f4eee2;color:var(--ink);font:15px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{margin:0;background:#f4eee2;color:var(--ink);font:15px/1.5 Raleway,system-ui,-apple-system,"Segoe UI",sans-serif}
   .sheet{max-width:820px;margin:32px auto;background:#fff;padding:56px 60px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
   header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
-  h1{font:500 2rem "Bodoni Moda",Georgia,serif;margin:0 0 4px}
-  .brand{font:500 1.5rem "Bodoni Moda",Georgia,serif;margin:0}
+  h1{font:600 2.2rem "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+  .brand{font:600 1.7rem "Cormorant Garamond",Georgia,serif;margin:0}
   .mut{color:var(--mut)} .acc{color:var(--acc)} small{font-size:.82rem}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
   .grid h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}

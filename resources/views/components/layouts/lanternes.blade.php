@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b5562e%22/%3E%3Cpath%20d%3D%22M54.0%2C32.0%20L43.8%2C36.9%20L47.6%2C47.6%20L36.9%2C43.8%20L32.0%2C54.0%20L27.1%2C43.8%20L16.4%2C47.6%20L20.2%2C36.9%20L10.0%2C32.0%20L20.2%2C27.1%20L16.4%2C16.4%20L27.1%2C20.2%20L32.0%2C10.0%20L36.9%2C20.2%20L47.6%2C16.4%20L43.8%2C27.1%20Z%22%20fill%3D%22%23f4eee2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Figtree:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 @vite(['resources/css/lanternes.css', 'resources/js/app.js'])
 {{ $head ?? '' }}
 </head>
