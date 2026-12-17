@@ -98,7 +98,15 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 .lamp{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ffd58a;box-shadow:0 0 30px 10px rgba(255,190,90,.55);pointer-events:none;opacity:0;transition:opacity .4s}
 .hero:hover .lamp{opacity:1}
 .intro{padding:clamp(100px,14vw,200px) 0 clamp(60px,8vw,120px)}
-.intro .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:center}
+.in-fig{margin:0}
+@media (max-width:900px){.in-fig{max-width:520px;margin-inline:auto 14px}.in-fig figcaption{margin-top:22px}}
+.in-fig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 6px 6px}
+.in-arch{display:block;position:relative;isolation:isolate}
+.in-arch::after{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid var(--acc);border-radius:999px 999px 6px 6px;opacity:.55;pointer-events:none;z-index:-1}
+.in-fig figcaption{margin-top:28px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.in-txt h2{margin:14px 0 28px}
+.in-txt .stats{margin-top:40px}
 .intro p.big{font:400 clamp(1.6rem,2.8vw,2.6rem)/1.25 var(--fd)}
 .intro p.big span{color:var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:24px}

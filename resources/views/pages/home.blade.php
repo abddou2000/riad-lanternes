@@ -33,9 +33,10 @@
 </section>
 
 <section class="intro" aria-labelledby="in-t"><div class="wrap">
- <div><p class="kick">{{ __('La maison') }}</p><h2 id="in-t" data-split>{{ $s->string('intro_title') }} <em>{{ $s->string('intro_title_em') }}</em></h2></div>
- <div><p class="big" data-split>{{ $s->string('intro_text') }} <span>{{ $s->string('intro_text_em') }}</span></p>
- <div class="stats" style="margin-top:40px"><div><b data-count="{{ $count }}">{{ $count }}</b><span>{{ __('chambres et suite') }}</span></div><div><b data-count="{{ (int) $s->get('minutes_to_square') }}">{{ (int) $s->get('minutes_to_square') }}</b><span>{{ __('min de Jemaa el-Fna') }}</span></div><div><b data-count="{{ $capacity }}">{{ $capacity }}</b><span>{{ __('hôtes au plus') }}</span></div></div></div>
+ <figure class="in-fig"><span class="in-arch"><img src="{{ asset('images/lanternes/patio.webp') }}" srcset="{{ asset('images/lanternes/patio-s.webp') }} 800w, {{ asset('images/lanternes/patio.webp') }} 1600w" sizes="(max-width:900px) 100vw, 45vw" width="1600" height="2000" loading="lazy" decoding="async" alt="{{ __('Le patio du riad, ses arcs et son oranger') }}"></span><figcaption>{{ __('Le patio, au cœur de la maison') }}</figcaption></figure>
+ <div class="in-txt"><p class="kick">{{ __('La maison') }}</p><h2 id="in-t" data-split>{{ $s->string('intro_title') }} <em>{{ $s->string('intro_title_em') }}</em></h2>
+ <p class="big" data-split>{{ $s->string('intro_text') }} <span>{{ $s->string('intro_text_em') }}</span></p>
+ <div class="stats"><div><b data-count="{{ $count }}">{{ $count }}</b><span>{{ __('chambres et suite') }}</span></div><div><b data-count="{{ (int) $s->get('minutes_to_square') }}">{{ (int) $s->get('minutes_to_square') }}</b><span>{{ __('min de Jemaa el-Fna') }}</span></div><div><b data-count="{{ $capacity }}">{{ $capacity }}</b><span>{{ __('hôtes au plus') }}</span></div></div></div>
 </div></section>
 
 <section class="rooms" id="chambres" aria-labelledby="ch-t">
